@@ -217,6 +217,6 @@ export default function Portfolio() {
       </div>
     </section>
     <section className="jp-section jp-about" id="jp-about" tabIndex={-1}><div className="jp-about-portrait"><div className="jp-headshot"><img src="/portfolio/photos/jack-lesser-peru.jpg" alt="Jack Lesser in the mountains of Peru" width="2048" height="1365" loading="lazy" /></div></div><div><h2>I’m Jack.</h2><p>I work across events, media, and community, from the first plan to the day it happens.</p><p>I’m interested in freedom technology and freedom from technology. Away from a screen, I teach yoga, travel, and take photographs.</p><Link href="/timeless">Notes, reading &amp; reflections ↗</Link></div></section>
-    <footer className="jp-footer" id="jp-contact"><div><div className="jp-eyebrow">Have something in mind?</div><p>Let’s talk.</p></div><a href="mailto:jacklesser44@gmail.com">jacklesser44@gmail.com ↗</a><small>Jack Lesser · <Link href="/resume">Résumé</Link></small></footer>
+    <footer className="jp-footer" id="jp-contact"><div><div className="jp-eyebrow">Have something in mind?</div><p>Let’s talk.</p></div><a href="mailto:jacklesser44@gmail.com">jacklesser44@gmail.com ↗</a><small>Jack Lesser · <a href="/documents/Jack_Lesser_2026_Resume.pdf">Résumé (PDF)</a></small></footer>
   </div>;
 }

@@ -31,7 +31,6 @@
   #jack-portfolio.jp-refined .jp-connect-trigger{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:14px}
   #jack-portfolio.jp-refined .jp-section-head{flex-direction:column;align-items:flex-start;gap:12px}
   #jack-portfolio.jp-refined .jp-gallery-context{max-width:100%;font-size:14px}
-  #jack-portfolio.jp-refined .jp-pillar-link{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:12px 0;font-size:14px}
   #jack-portfolio.jp-refined .jp-channel-link,
   #jack-portfolio.jp-refined .jp-watch{display:inline-flex;align-items:center;min-height:44px}
   #jack-portfolio.jp-refined .jp-footer>a{overflow-wrap:anywhere}
@@ -96,4 +95,60 @@
 
 @media (prefers-reduced-motion: reduce) {
   #jack-portfolio.jp-refined .jp-nav { transition: none; }
+}
+
+#jack-portfolio.jp-refined :is(#jp-pillars, .jp-capture) { padding-inline: 3%; }
+
+#jack-portfolio.jp-refined #jp-pillars .jp-eyebrow {
+  margin-bottom: .75rem;
+  font-size: .875rem;
+}
+
+#jack-portfolio.jp-refined #jp-pillars h2 {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+#jack-portfolio.jp-refined .jp-pillars {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+  gap: 2rem;
+}
+
+#jack-portfolio.jp-refined .jp-pillars article {
+  display: flex;
+  grid-row: auto;
+  padding-top: 1.25rem;
+}
+
+#jack-portfolio.jp-refined .jp-pillar-number { margin-bottom: .75rem; font-size: .875rem; }
+#jack-portfolio.jp-refined .jp-pillars h3 { margin-bottom: .375rem; font-size: clamp(2rem, 2.7vw, 2.625rem); }
+#jack-portfolio.jp-refined .jp-pillar-subtitle { margin-bottom: .875rem; font-size: 1.125rem; color: var(--ink); }
+#jack-portfolio.jp-refined .jp-pillars p { font-size: clamp(1.125rem, 1.55vw, 1.3125rem); line-height: 1.6; }
+
+#jack-portfolio.jp-refined .jp-pillar-link {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  margin-top: 1.25rem;
+  min-height: 2.75rem;
+  padding-block: .625rem;
+  font-size: 1.125rem;
+}
+
+@media (min-width: 60rem) {
+  #jack-portfolio.jp-refined .jp-pillars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(5, auto);
+    gap: 0 clamp(1.5rem, 3vw, 3rem);
+  }
+
+  #jack-portfolio.jp-refined .jp-pillars article {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+}
+
+@media (max-width: 600px) {
+  #jack-portfolio.jp-refined :is(#jp-pillars, .jp-capture) { padding-inline: 5%; }
 }

@@ -108,45 +108,45 @@ const pillars = [
 ];
 
 const ambientStars = [
-  { left: "6%", top: "8%", size: 2.2, opacity: 0.62, delay: "0.2s", duration: "7.8s" },
-  { left: "12%", top: "5.5%", size: 1.7, opacity: 0.55, delay: "1.1s", duration: "8.6s" },
-  { left: "18.5%", top: "12%", size: 2.1, opacity: 0.68, delay: "2.5s", duration: "7.2s" },
-  { left: "27%", top: "7.8%", size: 1.8, opacity: 0.52, delay: "0.6s", duration: "9s" },
-  { left: "35%", top: "10.5%", size: 2.4, opacity: 0.7, delay: "1.8s", duration: "7.4s" },
-  { left: "43%", top: "6.5%", size: 1.6, opacity: 0.5, delay: "2.2s", duration: "8.9s" },
-  { left: "52%", top: "11.8%", size: 2.2, opacity: 0.66, delay: "0.9s", duration: "7.7s" },
-  { left: "61%", top: "8.7%", size: 1.9, opacity: 0.58, delay: "1.4s", duration: "8.2s" },
-  { left: "69%", top: "5.2%", size: 2.1, opacity: 0.63, delay: "2.8s", duration: "7.9s" },
-  { left: "76.5%", top: "11.2%", size: 1.7, opacity: 0.54, delay: "0.4s", duration: "8.7s" },
-  { left: "84%", top: "7.5%", size: 2.3, opacity: 0.7, delay: "1.9s", duration: "7.1s" },
-  { left: "92%", top: "10.4%", size: 1.8, opacity: 0.57, delay: "0.7s", duration: "8.4s" },
-  { left: "9%", top: "24%", size: 1.6, opacity: 0.44, delay: "2.1s", duration: "9.1s" },
-  { left: "21%", top: "29%", size: 2, opacity: 0.5, delay: "1.2s", duration: "8s" },
-  { left: "28%", top: "24%", size: 1.5, opacity: 0.42, delay: "0.3s", duration: "8.8s" },
-  { left: "16%", top: "35%", size: 1.8, opacity: 0.48, delay: "2.7s", duration: "7.5s" },
-  { left: "82%", top: "28%", size: 1.7, opacity: 0.46, delay: "1.5s", duration: "8.3s" },
-  { left: "72%", top: "31%", size: 1.9, opacity: 0.52, delay: "0.8s", duration: "7.6s" },
-  { left: "87%", top: "25%", size: 1.6, opacity: 0.43, delay: "2.3s", duration: "8.9s" },
-  { left: "14%", top: "46%", size: 1.7, opacity: 0.4, delay: "1s", duration: "8.5s" },
-  { left: "29%", top: "52%", size: 1.9, opacity: 0.45, delay: "2.4s", duration: "7.8s" },
-  { left: "11%", top: "58%", size: 1.5, opacity: 0.38, delay: "0.5s", duration: "9.2s" },
-  { left: "86%", top: "60%", size: 1.8, opacity: 0.42, delay: "1.6s", duration: "8.1s" },
-  { left: "78%", top: "40%", size: 1.6, opacity: 0.39, delay: "2.9s", duration: "9s" },
-  { left: "81%", top: "53%", size: 1.9, opacity: 0.44, delay: "0.9s", duration: "7.9s" },
-  { left: "93%", top: "47%", size: 1.5, opacity: 0.36, delay: "1.9s", duration: "8.7s" },
-  { left: "7%", top: "68%", size: 1.6, opacity: 0.34, delay: "2.6s", duration: "8.6s" },
-  { left: "19%", top: "76%", size: 1.8, opacity: 0.38, delay: "0.6s", duration: "9.3s" },
-  { left: "38%", top: "71%", size: 1.5, opacity: 0.33, delay: "1.8s", duration: "8.4s" },
-  { left: "52%", top: "82%", size: 1.7, opacity: 0.36, delay: "2.2s", duration: "7.7s" },
-  { left: "67%", top: "73%", size: 1.9, opacity: 0.39, delay: "1.1s", duration: "8.2s" },
-  { left: "79%", top: "86%", size: 1.6, opacity: 0.34, delay: "2.8s", duration: "9s" },
-  { left: "91%", top: "78%", size: 1.7, opacity: 0.35, delay: "0.4s", duration: "8.8s" },
+  { left: "6%", top: "8%", size: 2.2, opacity: 0.62, delay: "0.2s" },
+  { left: "12%", top: "5.5%", size: 1.7, opacity: 0.55, delay: "1.1s" },
+  { left: "18.5%", top: "12%", size: 2.1, opacity: 0.68, delay: "2.5s" },
+  { left: "27%", top: "7.8%", size: 1.8, opacity: 0.52, delay: "0.6s" },
+  { left: "35%", top: "10.5%", size: 2.4, opacity: 0.7, delay: "1.8s" },
+  { left: "43%", top: "6.5%", size: 1.6, opacity: 0.5, delay: "2.2s" },
+  { left: "52%", top: "11.8%", size: 2.2, opacity: 0.66, delay: "0.9s" },
+  { left: "61%", top: "8.7%", size: 1.9, opacity: 0.58, delay: "1.4s" },
+  { left: "69%", top: "5.2%", size: 2.1, opacity: 0.63, delay: "2.8s" },
+  { left: "76.5%", top: "11.2%", size: 1.7, opacity: 0.54, delay: "0.4s" },
+  { left: "84%", top: "7.5%", size: 2.3, opacity: 0.7, delay: "1.9s" },
+  { left: "92%", top: "10.4%", size: 1.8, opacity: 0.57, delay: "0.7s" },
+  { left: "9%", top: "24%", size: 1.6, opacity: 0.44, delay: "2.1s" },
+  { left: "21%", top: "29%", size: 2, opacity: 0.5, delay: "1.2s" },
+  { left: "28%", top: "24%", size: 1.5, opacity: 0.42, delay: "0.3s" },
+  { left: "16%", top: "35%", size: 1.8, opacity: 0.48, delay: "2.7s" },
+  { left: "82%", top: "28%", size: 1.7, opacity: 0.46, delay: "1.5s" },
+  { left: "72%", top: "31%", size: 1.9, opacity: 0.52, delay: "0.8s" },
+  { left: "87%", top: "25%", size: 1.6, opacity: 0.43, delay: "2.3s" },
+  { left: "14%", top: "46%", size: 1.7, opacity: 0.4, delay: "1s" },
+  { left: "29%", top: "52%", size: 1.9, opacity: 0.45, delay: "2.4s" },
+  { left: "11%", top: "58%", size: 1.5, opacity: 0.38, delay: "0.5s" },
+  { left: "86%", top: "60%", size: 1.8, opacity: 0.42, delay: "1.6s" },
+  { left: "78%", top: "40%", size: 1.6, opacity: 0.39, delay: "2.9s" },
+  { left: "81%", top: "53%", size: 1.9, opacity: 0.44, delay: "0.9s" },
+  { left: "93%", top: "47%", size: 1.5, opacity: 0.36, delay: "1.9s" },
+  { left: "7%", top: "68%", size: 1.6, opacity: 0.34, delay: "2.6s" },
+  { left: "19%", top: "76%", size: 1.8, opacity: 0.38, delay: "0.6s" },
+  { left: "38%", top: "71%", size: 1.5, opacity: 0.33, delay: "1.8s" },
+  { left: "52%", top: "82%", size: 1.7, opacity: 0.36, delay: "2.2s" },
+  { left: "67%", top: "73%", size: 1.9, opacity: 0.39, delay: "1.1s" },
+  { left: "79%", top: "86%", size: 1.6, opacity: 0.34, delay: "2.8s" },
+  { left: "91%", top: "78%", size: 1.7, opacity: 0.35, delay: "0.4s" },
 ];
 
 const shootingStars = [
-  { left: "8%", top: "6%", delay: "2s", duration: "11s", length: 130 },
-  { left: "64%", top: "9%", delay: "6.5s", duration: "13s", length: 150 },
-  { left: "82%", top: "62%", delay: "10s", duration: "16s", length: 120 },
+  { left: "8%", top: "6%", delay: "2s", length: 130 },
+  { left: "64%", top: "9%", delay: "0.6s", length: 150 },
+  { left: "82%", top: "62%", delay: "1s", length: 120 },
 ];
 
 export default function Home() {
@@ -170,8 +170,7 @@ export default function Home() {
               opacity: star.opacity,
               boxShadow: `0 0 ${star.size * 6}px rgba(255,255,255,0.24)`,
               animationDelay: star.delay,
-              animationDuration: star.duration,
-            }}
+              }}
           />
         ))}
 
@@ -184,8 +183,7 @@ export default function Home() {
               top: star.top,
               width: `${star.length}px`,
               animationDelay: star.delay,
-              animationDuration: star.duration,
-            }}
+              }}
           />
         ))}
 
@@ -278,7 +276,7 @@ export default function Home() {
                   className="animate-fade-in rounded-xl border border-white/[0.08] bg-[rgba(9,9,12,0.55)] p-5 backdrop-blur-[12px] transition duration-300 hover:border-white/[0.14] hover:bg-[rgba(9,9,12,0.65)] sm:p-6"
                   style={{ animationDelay: `${(index + 1) * 120}ms` }}
                 >
-                  <p className="text-[0.65rem] font-medium uppercase tracking-[0.36em] text-[rgba(184,137,90,0.6)]">
+                  <p className="text-sm font-medium uppercase tracking-[0.36em] text-[var(--color-accent-ember)]">
                     {item.label}
                   </p>
                   <p className="mt-3 max-w-sm text-sm leading-6 text-[var(--color-text-secondary)]">
@@ -319,7 +317,7 @@ export default function Home() {
       <section id="reviews" className="relative z-10 border-t border-white/[0.06]">
         <Container className="py-12 sm:py-16 md:py-20">
           <div className="mb-8 sm:mb-10">
-            <p className="text-[0.65rem] font-medium uppercase tracking-[0.36em] text-[rgba(184,137,90,0.6)]">
+            <p className="text-sm font-medium uppercase tracking-[0.36em] text-[var(--color-accent-ember)]">
               Timeless
             </p>
             <h2 className="mt-4 font-[family-name:var(--font-cormorant)] text-3xl leading-tight text-[var(--color-text-primary)] sm:text-4xl sm:leading-none md:text-5xl">
@@ -333,7 +331,7 @@ export default function Home() {
             href="/shelf"
             className="group mt-12 flex flex-col items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.02] px-6 py-10 text-center transition-colors hover:border-[rgba(217,165,114,0.35)] hover:bg-white/[0.04] sm:mt-16"
           >
-            <p className="text-[0.65rem] font-medium uppercase tracking-[0.36em] text-[rgba(184,137,90,0.6)]">
+            <p className="text-sm font-medium uppercase tracking-[0.36em] text-[var(--color-accent-ember)]">
               New
             </p>
             <span className="font-[family-name:var(--font-cormorant)] text-3xl italic leading-tight text-[var(--color-text-primary)] sm:text-4xl">

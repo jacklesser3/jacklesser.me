@@ -213,33 +213,7 @@
 
     .hero-meta span { display: flex; align-items: center; gap: 0.4rem; }
 
-    .home-link {
-      position: fixed;
-      top: 1.25rem;
-      left: 1.25rem;
-      z-index: 1000;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.8rem 1rem;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 999px;
-      background: rgba(8,9,12,0.72);
-      color: var(--white);
-      text-decoration: none;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      backdrop-filter: blur(12px);
-      transition: border-color 0.3s, transform 0.3s, color 0.3s;
-    }
 
-    .home-link:hover {
-      color: var(--accent);
-      border-color: rgba(85,152,255,0.45);
-      transform: translateY(-1px);
-    }
 
     .section-number {
       font-size: clamp(0.55rem, 1.2vh, 0.7rem);
@@ -313,7 +287,7 @@
 
     .talk-point:hover { border-color: rgba(85,152,255,0.30); }
     .talk-point-icon { font-size: clamp(1rem, 2.2vh, 1.5rem); margin-bottom: clamp(0.2rem, 0.8vh, 0.5rem); }
-    .talk-point h4 { font-size: clamp(0.75rem, 1.9vh, 1rem); font-weight: 700; margin-bottom: clamp(0.15rem, 0.6vh, 0.4rem); color: #fff; }
+    .talk-point h3 { font-size: clamp(0.75rem, 1.9vh, 1rem); font-weight: 700; margin-bottom: clamp(0.15rem, 0.6vh, 0.4rem); color: #fff; }
     .talk-point p { font-size: clamp(0.68rem, 1.7vh, 0.88rem); color: var(--muted); line-height: 1.45; }
 
     .full-quote {
@@ -363,7 +337,7 @@
     .fw-dot { width: clamp(8px, 1.8vh, 14px); height: clamp(8px, 1.8vh, 14px); border-radius: 50%; flex-shrink: 0; }
     .fw-connector { width: 2px; flex-grow: 1; background: rgba(255,255,255,0.08); }
     .fw-content { padding-bottom: clamp(0.35rem, 1.8vh, 1.5rem); }
-    .fw-content h4 { font-size: clamp(0.78rem, 2vh, 1.05rem); font-weight: 700; color: #fff; margin-bottom: clamp(0.05rem, 0.5vh, 0.3rem); }
+    .fw-content h3 { font-size: clamp(0.78rem, 2vh, 1.05rem); font-weight: 700; color: #fff; margin-bottom: clamp(0.05rem, 0.5vh, 0.3rem); }
     .fw-content p { font-size: clamp(0.68rem, 1.7vh, 0.88rem); color: var(--muted); line-height: 1.45; }
 
     .compare {
@@ -402,44 +376,9 @@
 
     .compare-card li:last-child { border: none; }
 
-    .nav-dots {
-      position: fixed;
-      right: 1.5rem;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      z-index: 100;
-    }
 
-    .nav-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.15);
-      cursor: pointer;
-      transition: all 0.3s;
-      border: none;
-    }
 
-    .nav-dot:hover, .nav-dot.active {
-      background: var(--accent);
-      transform: scale(1.5);
-    }
 
-    .arrow-hint {
-      position: fixed;
-      bottom: 1.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.7rem;
-      color: rgba(255,255,255,0.15);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      z-index: 100;
-      transition: opacity 0.5s;
-    }
 
     .closing {
       height: 100vh;
@@ -500,12 +439,6 @@
         padding: 3rem 1.25rem;
       }
       .hero { padding: 5rem 1.25rem 4rem; }
-      .home-link {
-        top: 0.875rem;
-        left: 0.875rem;
-        padding: 0.55rem 0.75rem;
-        font-size: 0.65rem;
-      }
       .hero-meta { gap: 1.25rem; flex-wrap: wrap; }
       .section-title { font-size: clamp(1.5rem, 6vw, 2rem); }
       .talk-points { grid-template-columns: 1fr !important; gap: 0.75rem !important; }
@@ -516,18 +449,27 @@
       footer { padding: 3rem 1.25rem; }
     }
   </style>
+  <link rel="stylesheet" href="/editorial-accessibility.css" />
+  <script src="/editorial-video.js" defer></script>
 </head>
 <body>
 
-  <a class="home-link" href="/">&#8592; Home</a>
+  <nav class="editorial-nav" aria-label="Article contents">
+    <a href="/">&#8592; Home</a>
+    <a href="#hero">Intro</a>
+    <a href="#t1">1. Quiet Operators</a>
+    <a href="#t2">2. The Founder’s Job</a>
+    <a href="#t3">3. Role Models &amp; the Summit</a>
+    <a href="#t4">4. Every Goal Is Equal</a>
+    <a href="#close">Close</a>
+  </nav>
 
-  <nav class="nav-dots" id="navDots"></nav>
-  <div class="arrow-hint" id="arrowHint">&larr; &rarr; arrow keys to navigate</div>
+  <main>
 
   <!-- ═══════════════════════════════════════ -->
   <!-- HERO -->
   <!-- ═══════════════════════════════════════ -->
-  <div class="hero" id="hero">
+  <div class="hero" id="hero" tabindex="-1">
     <div class="hero-grid">
       <div class="hero-left">
         <div class="hero-label">Modern Wisdom #619 &mdash; 4 Key Takeaways</div>
@@ -541,11 +483,11 @@
       </div>
       <div class="hero-video" id="heroVideo">
         <img class="video-thumb" src="/ego-in-between-thumbnail.jpg" alt="Confidence, Humility &amp; the Ego In Between &mdash; a Timeless reflection on Ben Francis" />
-        <div class="video-overlay" onclick="playVideo()">
-          <div class="play-btn">
+        <button type="button" class="video-overlay" aria-label="Play Ben Francis x Chris Williamson &mdash; 4 Key Takeaways" data-video="bj4iFGQW4GU">
+          <span class="play-btn" aria-hidden="true">
             <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M6.5 3.5L16 10L6.5 16.5V3.5Z" fill="#5598ff"/></svg>
-          </div>
-        </div>
+          </span>
+        </button>
       </div>
     </div>
   </div>
@@ -563,9 +505,9 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t1">
+  <div class="page" id="t1" tabindex="-1">
     <div class="section-number" style="color:var(--accent);">01 &mdash; Quiet Operators</div>
-    <div class="section-title">The Best in the Room Are Better People Than You Think</div>
+    <h2 class="section-title">The Best in the Room Are Better People Than You Think</h2>
 
     <div class="quote-card">
       <div class="quote-text">&ldquo;They tend to be better people than you&rsquo;d think. And <strong>bad people, in my experience, aren&rsquo;t able to maintain relationships over really prolonged periods of time.</strong>&rdquo;</div>
@@ -575,17 +517,17 @@
     <div class="talk-points">
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F4D0;</div>
-        <h4>The Basics, Mastered</h4>
+        <h3>The Basics, Mastered</h3>
         <p>Organized, articulate, intelligent. The unglamorous fundamentals that everyone expects of a great operator &mdash; and almost no one actually maintains. The traits are obvious. The consistency isn&rsquo;t.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F91D;</div>
-        <h4>Small Disciplines, Compounded</h4>
+        <h3>Small Disciplines, Compounded</h3>
         <p>Shopify&rsquo;s Harley stands up at 8:59 on the dot, shakes every hand, remembers every name &mdash; then leaves to call his family and prep for tomorrow. &ldquo;Those little things over a long period really add up.&rdquo;</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F4DA;</div>
-        <h4>Always Still Learning</h4>
+        <h3>Always Still Learning</h3>
         <p>He runs a company many times Gymshark&rsquo;s size, yet treats every conversation as a chance to learn. No &ldquo;here&rsquo;s the small fry, I know everything.&rdquo; The good ones never close that door.</p>
       </div>
     </div>
@@ -604,9 +546,9 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t2">
+  <div class="page" id="t2" tabindex="-1">
     <div class="section-number" style="color:var(--accent2);">02 &mdash; The Founder&rsquo;s Job</div>
-    <div class="section-title">Bet the House Early, Hire Past Yourself Later</div>
+    <h2 class="section-title">Bet the House Early, Hire Past Yourself Later</h2>
 
     <div class="quote-card c2">
       <div class="quote-text">&ldquo;Zero to ten million, you essentially do what the hell you want. No time for discussion, no data to back up your thinking. <strong>You force your business into success.</strong>&rdquo;</div>
@@ -620,7 +562,7 @@
           <div class="fw-connector"></div>
         </div>
         <div class="fw-content">
-          <h4>0 &rarr; &pound;10M &mdash; Dictatorial</h4>
+          <h3>0 &rarr; &pound;10M &mdash; Dictatorial</h3>
           <p>No time, no data, nothing to lose. You ignore the doubters and bet the entire house on going again &mdash; and again. &ldquo;I&rsquo;ve made zero mistakes&rdquo; is usually a sign you should&rsquo;ve risked more.</p>
         </div>
       </div>
@@ -630,7 +572,7 @@
           <div class="fw-connector"></div>
         </div>
         <div class="fw-content">
-          <h4>&pound;10M &rarr; &pound;50M &mdash; Momentum</h4>
+          <h3>&pound;10M &rarr; &pound;50M &mdash; Momentum</h3>
           <p>Now there&rsquo;s something to lose, but adrenaline carries you. You&rsquo;re hiring real people &mdash; and the moment you start ignoring them, the &ldquo;do what I want&rdquo; approach quietly stops working.</p>
         </div>
       </div>
@@ -640,7 +582,7 @@
           <div class="fw-connector" style="background:transparent;"></div>
         </div>
         <div class="fw-content">
-          <h4>&pound;50M &rarr; Scale &mdash; Inspire</h4>
+          <h3>&pound;50M &rarr; Scale &mdash; Inspire</h3>
           <p>The bigger it gets, the more you rely on others and the less you&rsquo;re in the detail. The job turns intellectual and social, not adrenal. &ldquo;My way or the highway&rdquo; has a hard expiry date.</p>
         </div>
       </div>
@@ -665,9 +607,9 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t3">
+  <div class="page" id="t3" tabindex="-1">
     <div class="section-number" style="color:var(--accent5);">03 &mdash; Role Models &amp; the Summit</div>
-    <div class="section-title">Everyone Needs a Role Model &mdash; and the Summit Is Hollow</div>
+    <h2 class="section-title">Everyone Needs a Role Model &mdash; and the Summit Is Hollow</h2>
 
     <div class="quote-card c5">
       <div class="quote-text">&ldquo;I&rsquo;d rather have 1% of their wealth with a wonderful family life. <strong>The full package matters far more to me than a numerical financial figure.</strong>&rdquo;</div>
@@ -677,17 +619,17 @@
     <div class="talk-points">
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F9ED;</div>
-        <h4>Everyone Needs a Role Model</h4>
+        <h3>Everyone Needs a Role Model</h3>
         <p>&ldquo;You pick different people for different things.&rdquo; No single archetype has it all &mdash; fitness from one, intellect from another. The point is to have them, not to find one who does everything.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F3C1;</div>
-        <h4>The &ldquo;Now What?&rdquo;</h4>
+        <h3>The &ldquo;Now What?&rdquo;</h3>
         <p>Get the six-pack, hit the financial figure &mdash; and the problems are still there. &ldquo;I&rsquo;m happy with my body, and I still have problems.&rdquo; The summit is hollow if you thought it was the cure.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F4C8;</div>
-        <h4>Role Models Are Returning</h4>
+        <h3>Role Models Are Returning</h3>
         <p>&ldquo;Point me to a great male role model &mdash; now I can think of three or four. A few years ago, I couldn&rsquo;t.&rdquo; A hopeful read on masculinity in 2023.</p>
       </div>
     </div>
@@ -706,9 +648,9 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t4">
+  <div class="page" id="t4" tabindex="-1">
     <div class="section-number" style="color:var(--accent6);">04 &mdash; Every Goal Is Equal</div>
-    <div class="section-title">Improvement, in Any Direction</div>
+    <h2 class="section-title">Improvement, in Any Direction</h2>
 
     <div class="quote-card c6">
       <div class="quote-text">&ldquo;A skinny kid in the UK who wants to build muscle &mdash; his ambition is no better than an American girl who wants to lose thirty pounds. <strong>Everyone wants to develop. Everyone&rsquo;s goal is equal.</strong>&rdquo;</div>
@@ -747,95 +689,21 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- CLOSING -->
   <!-- ═══════════════════════════════════════ -->
-  <div class="closing" id="close">
+  <div class="closing" id="close" tabindex="-1">
     <blockquote style="font-family:'Playfair Display',serif; font-size:clamp(1.5rem,3.5vw,2.5rem); font-weight:700; color:#fff; max-width:800px; text-align:center; line-height:1.4;">
       &ldquo;What are you going to do about it?&rdquo;
     </blockquote>
     <p style="color:var(--muted); margin-top:1.5rem; font-size:0.85rem; letter-spacing:0.15em; text-transform:uppercase;">Ben Francis &mdash; the question from his father that shaped him</p>
   </div>
 
+  </main>
+
   <footer>
     <p>Source: <a href="https://www.youtube.com/watch?v=QfKwidYQW6M" target="_blank">Modern Wisdom #619 &mdash; Ben Francis: Gymshark CEO Explains His Strategy For Global Success</a></p>
     <p style="margin-top:0.5rem;">All quotes attributed to Ben Francis &amp; Chris Williamson</p>
   </footer>
 
-  <script>
-    function playVideo() {
-      const container = document.getElementById('heroVideo');
-      container.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/bj4iFGQW4GU?autoplay=1&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&controls=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-    }
 
-    const pages = [
-      { id: 'hero', label: 'Intro' },
-      { id: 't1-quote', label: '' },
-      { id: 't1', label: '1. Quiet Operators' },
-      { id: 't2-quote', label: '' },
-      { id: 't2', label: '2. The Founder’s Job' },
-      { id: 't3-quote', label: '' },
-      { id: 't3', label: '3. Role Models & the Summit' },
-      { id: 't4-quote', label: '' },
-      { id: 't4', label: '4. Every Goal Is Equal' },
-      { id: 'close', label: 'Close' },
-    ];
-
-    let currentPage = 0;
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        if (currentPage < pages.length - 1) {
-          currentPage++;
-          document.getElementById(pages[currentPage].id).scrollIntoView({ behavior: 'smooth' });
-        }
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        if (currentPage > 0) {
-          currentPage--;
-          document.getElementById(pages[currentPage].id).scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    });
-
-    const nav = document.getElementById('navDots');
-    pages.forEach((s, i) => {
-      if (!s.label) return;
-      const dot = document.createElement('button');
-      dot.className = 'nav-dot';
-      dot.title = s.label;
-      dot.dataset.target = s.id;
-      dot.dataset.index = i;
-      dot.addEventListener('click', () => {
-        currentPage = i;
-        document.getElementById(s.id).scrollIntoView({ behavior: 'smooth' });
-      });
-      nav.appendChild(dot);
-    });
-
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const idx = pages.findIndex(p => p.id === entry.target.id);
-          if (idx !== -1) currentPage = idx;
-          document.querySelectorAll('.nav-dot').forEach(d => d.classList.remove('active'));
-          const dot = document.querySelector(`.nav-dot[data-target="${entry.target.id}"]`);
-          if (dot) dot.classList.add('active');
-        }
-      });
-    }, { threshold: 0.3 });
-
-    pages.forEach(s => {
-      const el = document.getElementById(s.id);
-      if (el) observer.observe(el);
-    });
-
-    let hintShown = true;
-    document.addEventListener('keydown', () => {
-      if (hintShown) {
-        document.getElementById('arrowHint').style.opacity = '0';
-        hintShown = false;
-      }
-    }, { once: false });
-  </script>
 
 </body>
 </html>

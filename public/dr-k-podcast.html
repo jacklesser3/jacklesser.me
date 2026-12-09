@@ -219,33 +219,7 @@
       50% { transform: translateY(8px); }
     }
 
-    .home-link {
-      position: fixed;
-      top: 1.25rem;
-      left: 1.25rem;
-      z-index: 1000;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.8rem 1rem;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 999px;
-      background: rgba(10,10,15,0.72);
-      color: var(--white);
-      text-decoration: none;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      backdrop-filter: blur(12px);
-      transition: border-color 0.3s, transform 0.3s, color 0.3s;
-    }
 
-    .home-link:hover {
-      color: var(--accent);
-      border-color: rgba(245,158,11,0.45);
-      transform: translateY(-1px);
-    }
 
     /* ─── SECTION ELEMENTS ─── */
     .section-number {
@@ -321,7 +295,7 @@
 
     .talk-point:hover { border-color: rgba(139,92,246,0.3); }
     .talk-point-icon { font-size: clamp(1rem, 2.2vh, 1.5rem); margin-bottom: clamp(0.2rem, 0.8vh, 0.5rem); }
-    .talk-point h4 { font-size: clamp(0.75rem, 1.9vh, 1rem); font-weight: 700; margin-bottom: clamp(0.15rem, 0.6vh, 0.4rem); color: #fff; }
+    .talk-point h3 { font-size: clamp(0.75rem, 1.9vh, 1rem); font-weight: 700; margin-bottom: clamp(0.15rem, 0.6vh, 0.4rem); color: #fff; }
     .talk-point p { font-size: clamp(0.68rem, 1.7vh, 0.88rem); color: var(--muted); line-height: 1.45; }
 
     /* ─── FULL-WIDTH QUOTE ─── */
@@ -372,7 +346,7 @@
     .fw-dot { width: clamp(8px, 1.8vh, 14px); height: clamp(8px, 1.8vh, 14px); border-radius: 50%; flex-shrink: 0; }
     .fw-connector { width: 2px; flex-grow: 1; background: rgba(255,255,255,0.08); }
     .fw-content { padding-bottom: clamp(0.35rem, 1.8vh, 1.5rem); }
-    .fw-content h4 { font-size: clamp(0.78rem, 2vh, 1.05rem); font-weight: 700; color: #fff; margin-bottom: clamp(0.05rem, 0.5vh, 0.3rem); }
+    .fw-content h3 { font-size: clamp(0.78rem, 2vh, 1.05rem); font-weight: 700; color: #fff; margin-bottom: clamp(0.05rem, 0.5vh, 0.3rem); }
     .fw-content p { font-size: clamp(0.68rem, 1.7vh, 0.88rem); color: var(--muted); line-height: 1.45; }
 
     /* ─── COMPARISON ─── */
@@ -412,46 +386,9 @@
 
     .compare-card li:last-child { border: none; }
 
-    /* ─── NAV DOTS ─── */
-    .nav-dots {
-      position: fixed;
-      right: 1.5rem;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      z-index: 100;
-    }
 
-    .nav-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.15);
-      cursor: pointer;
-      transition: all 0.3s;
-      border: none;
-    }
 
-    .nav-dot:hover, .nav-dot.active {
-      background: var(--accent);
-      transform: scale(1.5);
-    }
 
-    /* ─── ARROW HINT ─── */
-    .arrow-hint {
-      position: fixed;
-      bottom: 1.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.7rem;
-      color: rgba(255,255,255,0.15);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      z-index: 100;
-      transition: opacity 0.5s;
-    }
 
     /* ─── CLOSING ─── */
     .closing {
@@ -516,12 +453,6 @@
         padding: 3rem 1.25rem;
       }
       .hero { padding: 5rem 1.25rem 4rem; }
-      .home-link {
-        top: 0.875rem;
-        left: 0.875rem;
-        padding: 0.55rem 0.75rem;
-        font-size: 0.65rem;
-      }
       .hero-meta { gap: 1.25rem; flex-wrap: wrap; }
       .section-title { font-size: clamp(1.5rem, 6vw, 2rem); }
       .talk-points { grid-template-columns: 1fr !important; gap: 0.75rem !important; }
@@ -532,18 +463,28 @@
       footer { padding: 3rem 1.25rem; }
     }
   </style>
+  <link rel="stylesheet" href="/editorial-accessibility.css" />
+  <script src="/editorial-video.js" defer></script>
 </head>
 <body>
 
-  <a class="home-link" href="/">&#8592; Home</a>
+  <nav class="editorial-nav" aria-label="Article contents">
+    <a href="/">&#8592; Home</a>
+    <a href="#hero">Intro</a>
+    <a href="#t1">1. Vidya vs Gnan</a>
+    <a href="#t2">2. Attention</a>
+    <a href="#t3">3. The Framework</a>
+    <a href="#t4">4. Dharma</a>
+    <a href="#t5">5. Shakti &amp; Samadhi</a>
+    <a href="#close">Close</a>
+  </nav>
 
-  <nav class="nav-dots" id="navDots"></nav>
-  <div class="arrow-hint" id="arrowHint">&larr; &rarr; arrow keys to navigate</div>
+  <main>
 
   <!-- ═══════════════════════════════════════ -->
   <!-- HERO -->
   <!-- ═══════════════════════════════════════ -->
-  <div class="hero" id="hero">
+  <div class="hero" id="hero" tabindex="-1">
     <div class="hero-grid">
       <div class="hero-left">
         <div class="hero-label">Know Thyself Podcast &mdash; 5 Key Takeaways</div>
@@ -557,11 +498,11 @@
       </div>
       <div class="hero-video" id="heroVideo">
         <img class="video-thumb" src="https://img.youtube.com/vi/KIE9spazZCk/maxresdefault.jpg" alt="Dr. K x Andr&eacute; Duqum &mdash; Know Thyself" />
-        <div class="video-overlay" onclick="playVideo()">
-          <div class="play-btn">
+        <button type="button" class="video-overlay" aria-label="Play Dr. K x Andre Duqum &mdash; 5 Key Takeaways" data-video="KIE9spazZCk">
+          <span class="play-btn" aria-hidden="true">
             <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M6.5 3.5L16 10L6.5 16.5V3.5Z" fill="#f59e0b"/></svg>
-          </div>
-        </div>
+          </span>
+        </button>
       </div>
     </div>
   </div>
@@ -579,9 +520,9 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t1">
+  <div class="page" id="t1" tabindex="-1">
     <div class="section-number" style="color:var(--accent);">01 &mdash; Vidya vs G&ntilde;&aacute;n</div>
-    <div class="section-title">Information Doesn&rsquo;t Change You. Understanding Does.</div>
+    <h2 class="section-title">Information Doesn&rsquo;t Change You. Understanding Does.</h2>
 
     <div class="quote-card">
       <div class="quote-text">&ldquo;<strong>Information doesn&rsquo;t change behavior.</strong> The moment that you have g&ntilde;&aacute;n, the moment that you understand something, <strong>you have no choice but to change.</strong>&rdquo;</div>
@@ -628,9 +569,9 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t2">
+  <div class="page" id="t2" tabindex="-1">
     <div class="section-number" style="color:var(--accent4);">02 &mdash; Attention</div>
-    <div class="section-title">Your One Resource Is Being Farmed</div>
+    <h2 class="section-title">Your One Resource Is Being Farmed</h2>
 
     <div class="quote-card red">
       <div class="quote-text">&ldquo;You as a human being have <strong>one resource</strong>, which is probably the most valuable thing you have in your whole life, which is <strong>your attention</strong>. If you can focus your attention on a book, you will get an A. If you can focus your attention on work, you will make money.&rdquo;</div>
@@ -640,17 +581,17 @@
     <div class="talk-points">
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F4F1;</div>
-        <h4>The Elevator Effect</h4>
+        <h3>The Elevator Effect</h3>
         <p>Tech concentrates our attention for us. But the more we take the elevator, the weaker our legs get. We&rsquo;re outsourcing focus and atrophying the muscle.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F4A4;</div>
-        <h4>Idle Time Isn&rsquo;t Idle</h4>
+        <h3>Idle Time Isn&rsquo;t Idle</h3>
         <p>When your brain is &ldquo;idle,&rdquo; it&rsquo;s doing emotional processing and consolidating memory. As idle time decreases, we stop processing the emotions of every day. That&rsquo;s why depression and loneliness are exploding.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F501;</div>
-        <h4>The Opiate Cycle</h4>
+        <h3>The Opiate Cycle</h3>
         <p>Anxiety &rarr; can&rsquo;t control thoughts &rarr; pick up phone &rarr; temporary relief &rarr; weaker attention &rarr; more anxiety. Identical to the cycle of opiate addiction.</p>
       </div>
     </div>
@@ -669,9 +610,9 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t3">
+  <div class="page" id="t3" tabindex="-1">
     <div class="section-number" style="color:var(--accent2);">03 &mdash; The Framework</div>
-    <div class="section-title">The 0 &rarr; 100 Model of Human Growth</div>
+    <h2 class="section-title">The 0 &rarr; 100 Model of Human Growth</h2>
 
     <div class="framework">
       <div class="fw-step">
@@ -680,7 +621,7 @@
           <div class="fw-connector"></div>
         </div>
         <div class="fw-content">
-          <h4>&minus;100 &rarr; 0 &nbsp;|&nbsp; Healing Pathology</h4>
+          <h3>&minus;100 &rarr; 0 &nbsp;|&nbsp; Healing Pathology</h3>
           <p>Depression, suicidality, cognitive distortions. This is a <strong>malfunction of the mind</strong>. Requires clinical treatment &mdash; therapy, possibly medication. Fix what is broken first.</p>
         </div>
       </div>
@@ -690,7 +631,7 @@
           <div class="fw-connector"></div>
         </div>
         <div class="fw-content">
-          <h4>0 &rarr; 50 &nbsp;|&nbsp; Shadow Work</h4>
+          <h3>0 &rarr; 50 &nbsp;|&nbsp; Shadow Work</h3>
           <p>Reintegrating the parts of yourself you amputated to succeed. &ldquo;Shadow work is about reintegrating the parts of ourselves that we lopped off in order to get as far as we have.&rdquo;</p>
         </div>
       </div>
@@ -700,7 +641,7 @@
           <div class="fw-connector"></div>
         </div>
         <div class="fw-content">
-          <h4>50 &rarr; 75 &nbsp;|&nbsp; Ego Work</h4>
+          <h3>50 &rarr; 75 &nbsp;|&nbsp; Ego Work</h3>
           <p>Getting control of the ego (ahamkara). The slippery trap: &ldquo;The thought that I&rsquo;ve conquered my ego <strong>is ego</strong>. That&rsquo;s its mechanism of tricking you.&rdquo;</p>
         </div>
       </div>
@@ -710,7 +651,7 @@
           <div class="fw-connector" style="background:transparent;"></div>
         </div>
         <div class="fw-content">
-          <h4>75 &rarr; 100 &nbsp;|&nbsp; Spiritual Development</h4>
+          <h3>75 &rarr; 100 &nbsp;|&nbsp; Spiritual Development</h3>
           <p>Karma dissolution, shakti accumulation, samadhi. Doing things with no expectation &mdash; not even a <em>good</em> expectation. True equanimity.</p>
         </div>
       </div>
@@ -735,9 +676,9 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t4">
+  <div class="page" id="t4" tabindex="-1">
     <div class="section-number" style="color:var(--accent5);">04 &mdash; Dharma</div>
-    <div class="section-title">The Antidote to Willpower</div>
+    <h2 class="section-title">The Antidote to Willpower</h2>
 
     <div class="quote-card green">
       <div class="quote-text">&ldquo;The core of the problem is that men have become <strong>spiritually bereft</strong>. They long for discipline. They want willpower. <strong>None of that stuff is going to save them.</strong>&rdquo;</div>
@@ -747,17 +688,17 @@
     <div class="talk-points">
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F9ED;</div>
-        <h4>Shoulds vs Dharma</h4>
+        <h3>Shoulds vs Dharma</h3>
         <p>Shoulds come from societal conditioning and create anxiety. Dharma comes from within &mdash; it&rsquo;s a feeling, not a thought. &ldquo;I don&rsquo;t have discipline. I don&rsquo;t have willpower. I don&rsquo;t think you need it.&rdquo;</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x2696;&#xFE0F;</div>
-        <h4>Wants &amp; Shoulds Are Twins</h4>
+        <h3>Wants &amp; Shoulds Are Twins</h3>
         <p>&ldquo;Once you get rid of the shoulds, the wants will go away too &mdash; because they&rsquo;re created as avoidance of a should.&rdquo; Both dissolve when dharma emerges.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F336;&#xFE0F;</div>
-        <h4>Poison Before Ambrosia</h4>
+        <h3>Poison Before Ambrosia</h3>
         <p>Like churning the ocean in Hindu mythology &mdash; poison comes up first. Finding your dharma starts with boredom and discomfort. On the other side is fulfillment.</p>
       </div>
     </div>
@@ -776,9 +717,9 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t5">
+  <div class="page" id="t5" tabindex="-1">
     <div class="section-number" style="color:var(--accent3);">05 &mdash; Shakti &amp; Samadhi</div>
-    <div class="section-title">Spiritual Energy Compounds &mdash; Then Everything Changes</div>
+    <h2 class="section-title">Spiritual Energy Compounds &mdash; Then Everything Changes</h2>
 
     <div class="quote-card cyan">
       <div class="quote-text">&ldquo;Imagine I have a field and there&rsquo;s a river. I start digging an irrigation ditch. The first <strong>99 feet</strong> I dig, there&rsquo;s zero water irrigating the field. That last bit of earth &mdash; suddenly one unit of effort <strong>irrigates my entire field</strong>.&rdquo;</div>
@@ -788,17 +729,17 @@
     <div class="talk-points">
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F56F;&#xFE0F;</div>
-        <h4>Trataka (Candle Gazing)</h4>
+        <h3>Trataka (Candle Gazing)</h3>
         <p>Stare at a candle flame 1&ndash;5 min without blinking, then close eyes. Trains focus, feels challenging in a non-boring way, and secretly cleanses the ajna (third eye) chakra.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F31F;</div>
-        <h4>Samadhi = Temporary Enlightenment</h4>
+        <h3>Samadhi = Temporary Enlightenment</h3>
         <p>Bliss + freedom + knowledge. Default mode network completely deactivated. Ego dissolved. &ldquo;One-pointedness of attention feels good. Complete one-pointedness feels <em>blissful</em>. That&rsquo;s what we call samadhi.&rdquo;</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F9EA;</div>
-        <h4>Dopamine vs Serotonin</h4>
+        <h3>Dopamine vs Serotonin</h3>
         <p>Happiness from external things = dopamine (builds tolerance, never enough). Contentment from within = serotonin. They&rsquo;re inversely related. Enlightenment is serotonergic.</p>
       </div>
     </div>
@@ -809,102 +750,21 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- CLOSING -->
   <!-- ═══════════════════════════════════════ -->
-  <div class="closing" id="close">
+  <div class="closing" id="close" tabindex="-1">
     <blockquote style="font-family:'Playfair Display',serif; font-size:clamp(1.5rem,3.5vw,2.5rem); font-weight:700; color:#fff; max-width:800px; text-align:center; line-height:1.4;">
       &ldquo;To know thyself is to sit with that which has no object but still exists. You&rsquo;re not your body. You&rsquo;re not your mind. The one permanent part is that you experience your life.&rdquo;
     </blockquote>
     <p style="color:var(--muted); margin-top:1.5rem; font-size:0.85rem; letter-spacing:0.15em; text-transform:uppercase;">Dr. K &mdash; closing wisdom</p>
   </div>
 
+  </main>
+
   <footer>
     <p>Source: <a href="https://www.youtube.com/watch?v=zj40FT631P4" target="_blank">Know Thyself Podcast &mdash; Dr. K x Andr&eacute; Duqum</a></p>
     <p style="margin-top:0.5rem;">All quotes attributed to Dr. K (Dr. Alok Kanojia) &amp; Andr&eacute; Duqum</p>
   </footer>
 
-  <script>
-    // Lite YouTube embed — swap thumbnail for iframe on click
-    function playVideo() {
-      const container = document.getElementById('heroVideo');
-      container.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/KIE9spazZCk?autoplay=1&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&controls=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-    }
 
-    const pages = [
-      { id: 'hero', label: 'Intro' },
-      { id: 't1-quote', label: '' },
-      { id: 't1', label: '1. Vidya vs Gnan' },
-      { id: 't2-quote', label: '' },
-      { id: 't2', label: '2. Attention' },
-      { id: 't3-quote', label: '' },
-      { id: 't3', label: '3. The Framework' },
-      { id: 't4-quote', label: '' },
-      { id: 't4', label: '4. Dharma' },
-      { id: 't5-quote', label: '' },
-      { id: 't5', label: '5. Shakti & Samadhi' },
-      { id: 'close', label: 'Close' },
-    ];
-
-    let currentPage = 0;
-
-    // Arrow key navigation
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        if (currentPage < pages.length - 1) {
-          currentPage++;
-          document.getElementById(pages[currentPage].id).scrollIntoView({ behavior: 'smooth' });
-        }
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        if (currentPage > 0) {
-          currentPage--;
-          document.getElementById(pages[currentPage].id).scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    });
-
-    // Nav dots (only for labeled pages)
-    const nav = document.getElementById('navDots');
-    pages.forEach((s, i) => {
-      if (!s.label) return;
-      const dot = document.createElement('button');
-      dot.className = 'nav-dot';
-      dot.title = s.label;
-      dot.dataset.target = s.id;
-      dot.dataset.index = i;
-      dot.addEventListener('click', () => {
-        currentPage = i;
-        document.getElementById(s.id).scrollIntoView({ behavior: 'smooth' });
-      });
-      nav.appendChild(dot);
-    });
-
-    // Track active section on scroll
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const idx = pages.findIndex(p => p.id === entry.target.id);
-          if (idx !== -1) currentPage = idx;
-          document.querySelectorAll('.nav-dot').forEach(d => d.classList.remove('active'));
-          const dot = document.querySelector(`.nav-dot[data-target="${entry.target.id}"]`);
-          if (dot) dot.classList.add('active');
-        }
-      });
-    }, { threshold: 0.3 });
-
-    pages.forEach(s => {
-      const el = document.getElementById(s.id);
-      if (el) observer.observe(el);
-    });
-
-    // Fade arrow hint after first navigation
-    let hintShown = true;
-    document.addEventListener('keydown', () => {
-      if (hintShown) {
-        document.getElementById('arrowHint').style.opacity = '0';
-        hintShown = false;
-      }
-    }, { once: false });
-  </script>
 
 </body>
 </html>

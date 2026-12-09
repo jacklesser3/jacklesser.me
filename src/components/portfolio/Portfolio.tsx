@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- Local, pre-optimized portfolio assets. */
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import photos from "./photos.json";
 import photoDetails from "./photoDetails.json";
@@ -11,8 +11,7 @@ import { ScrollFlow } from "./ScrollFlow";
 import { ConnectMenu } from "./ConnectMenu";
 import "./refined.css";
 
-function useRotation(delay: number) {
-  const ref = useRef<HTMLDivElement>(null);
+function useRotation(ref: React.RefObject<HTMLDivElement | null>, delay: number) {
   const [step, setStep] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(true);
@@ -31,8 +30,8 @@ function useRotation(delay: number) {
     observer.observe(element);
     const timer = window.setInterval(() => { if (visible && !document.hidden) setStep(s => s + 1); }, delay);
     return () => { observer.disconnect(); clearInterval(timer); };
-  }, [delay, paused, reduced, engaged]);
-  return { ref, step, setStep, paused: paused || reduced, toggle: () => { if (reduced) setReduced(false); setPaused(p => !reduced && !p); }, setPaused, setEngaged };
+  }, [ref, delay, paused, reduced, engaged]);
+  return { step, setStep, paused: paused || reduced, toggle: () => { if (reduced) setReduced(false); setPaused(p => !reduced && !p); }, setPaused, setEngaged };
 }
 
 const archivePools = [
@@ -72,7 +71,8 @@ type PhotoDetails = { name: string; event: string; date: string; bio: string; x?
 const detailFor = (src: string): PhotoDetails => (photoDetails as Record<string, PhotoDetails>)[src];
 
 function PhotoMosaic() {
-  const rotation = useRotation(5500);
+  const rotationRef = useRef<HTMLDivElement>(null);
+  const rotation = useRotation(rotationRef, 5500);
   const [mobile, setMobile] = useState(false);
   useEffect(() => {
     const query = matchMedia("(max-width: 600px)");
@@ -106,8 +106,8 @@ function PhotoMosaic() {
   }
   function closePhoto() { dialog.current?.close(); }
 
-  return <div ref={rotation.ref}>
-    <div className="jp-mixed-gallery" aria-label="Selected photographs"
+  return <div ref={rotationRef}>
+    <div className="jp-mixed-gallery" role="group" aria-label="Selected photographs"
       onMouseEnter={() => rotation.setEngaged(true)} onMouseLeave={() => { if (!viewerOpen) rotation.setEngaged(false); }}
       onFocus={() => rotation.setEngaged(true)} onBlur={event => { if (!viewerOpen && !event.currentTarget.contains(event.relatedTarget)) rotation.setEngaged(false); }}>
       {(mobile ? [featuredPhotos] : pools).map((pool, slot) => {
@@ -131,7 +131,7 @@ function PhotoMosaic() {
         <div className="jp-viewer-controls"><button type="button" onClick={() => move(-1)} aria-label="Previous photo">←</button><span aria-live="polite">{selected + 1} / {galleryPhotos.length}</span><button type="button" onClick={() => move(1)} aria-label="Next photo">→</button></div>
       </>}
     </dialog>
-    <div className="jp-gallery-bottom"><button type="button" className="jp-photo-pause" onClick={rotation.toggle} aria-label={rotation.paused ? "Play photo portfolio" : "Pause photo portfolio"}>{rotation.paused ? "Play portfolio" : "Pause portfolio"}</button><button type="button" className="jp-photo-pause" aria-expanded={archiveOpen} aria-controls="jp-photo-archive" onClick={() => { setArchiveOpen(open => !open); rotation.setPaused(true); }}>{archiveOpen ? "See less −" : "See more +"}</button></div>
+    <div className="jp-gallery-bottom"><button type="button" className="jp-photo-pause" onClick={rotation.toggle} >{rotation.paused ? "Play portfolio" : "Pause portfolio"}</button><button type="button" className="jp-photo-pause" aria-expanded={archiveOpen} aria-controls="jp-photo-archive" onClick={() => { setArchiveOpen(open => !open); rotation.setPaused(true); }}>{archiveOpen ? "See less −" : "See more +"}</button></div>
     {archiveOpen && <section id="jp-photo-archive" className="jp-photo-archive" aria-label="More photography">
       <div className="jp-archive-heading"><h3>More moments</h3><p>More people, places, and moments.</p></div>
       <div className="jp-archive-grid">{archivePhotos.map(photo => { const info = detailFor(photo.src); return <button type="button" key={photo.src} onClick={() => openPhoto(photo.src, "archive")} aria-label={`Open photo: ${info.name}`}><img src={photo.src} alt={info.name} loading="lazy" decoding="async" /><span><strong>{info.name}</strong><span>{info.event} · {info.date}</span></span></button>; })}</div>
@@ -141,23 +141,25 @@ function PhotoMosaic() {
 
 type Video = (typeof videos)["Bitcoin Park"][number];
 function VideoCarousel({ channel, items, playlist }: { channel: string; items: Video[]; playlist?: string }) {
-  const rotation = useRotation(12000);
+  const rotationRef = useRef<HTMLDivElement>(null);
+  const rotation = useRotation(rotationRef, 12000);
   const [playing, setPlaying] = useState<string | null>(null);
+  const focusPlayer = useCallback((frame: HTMLIFrameElement | null) => frame?.focus(), []);
   const active = ((rotation.step % items.length) + items.length) % items.length;
   function move(delta: number) { setPlaying(null); rotation.setPaused(true); rotation.setStep(step => step + delta); }
   function play(id: string) { rotation.setPaused(true); setPlaying(id); }
-  return <div ref={rotation.ref} role="region" aria-roledescription="carousel" aria-label={`${channel} selected videos`}
+  return <div ref={rotationRef} role="region" aria-roledescription="carousel" aria-label={`${channel} selected videos`}
     onMouseEnter={() => rotation.setEngaged(true)} onMouseLeave={() => rotation.setEngaged(false)}
     onFocus={() => rotation.setEngaged(true)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) rotation.setEngaged(false); }}>
     <div className="jp-videos jp-carousel">
       {items.map((video, i) => <article key={video.id} className={`jp-video-card ${active === i ? "is-current" : ""}`} inert={active !== i} aria-hidden={active !== i}>
         <div className="jp-thumbnail">{playing === video.id && active === i
-          ? <iframe src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0${playlist ? `&list=${playlist}` : ""}`} title={`${video.title} — ${video.subtitle}`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+          ? <iframe ref={focusPlayer} src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&cc_load_policy=1&playsinline=1&rel=0${playlist ? `&list=${playlist}` : ""}`} title={`${video.title} — ${video.subtitle}`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
           : <button type="button" className="jp-video-play" aria-label={`Play ${video.title}`} onClick={() => play(video.id)}><img src={playlist ? `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg` : `/portfolio/videos/${video.id}.webp`} alt={`${video.title} — ${video.subtitle}`} loading="lazy" width="1280" height="720" /><span className="jp-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 4.5v15l12-7.5z" /></svg></span><span className="jp-duration">{video.duration}</span></button>}</div>
         <div className="jp-video-meta">{video.label}</div><h4>{video.title}</h4><p>{video.subtitle}</p><a className="jp-watch" href={`https://www.youtube.com/watch?v=${video.id}${playlist ? `&list=${playlist}` : ""}`} target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
       </article>)}
     </div>
-    <div className="jp-carousel-controls"><button type="button" onClick={() => move(-1)} aria-label={`Previous ${channel} video`}>←</button><span className="jp-carousel-count" aria-live={rotation.paused ? "polite" : "off"}>{String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</span><button type="button" onClick={() => move(1)} aria-label={`Next ${channel} video`}>→</button><button type="button" className="jp-toggle" onClick={() => { setPlaying(null); rotation.toggle(); }} aria-label={`${rotation.paused ? "Play" : "Pause"} ${channel} portfolio`}>{rotation.paused ? "Play" : "Pause"}</button></div>
+    <div className="jp-carousel-controls"><button type="button" onClick={() => move(-1)} aria-label={`Previous ${channel} video`}>←</button><span className="jp-carousel-count" aria-live={rotation.paused ? "polite" : "off"}>{String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</span><button type="button" onClick={() => move(1)} aria-label={`Next ${channel} video`}>→</button><button type="button" className="jp-toggle" onClick={() => { setPlaying(null); rotation.toggle(); }} aria-label={`${rotation.paused ? "Play" : "Pause"} ${channel} carousel rotation`}>{rotation.paused ? "Play" : "Pause"}</button></div>
   </div>;
 }
 
@@ -173,20 +175,48 @@ const selectedWork = [
   { name: "Tangents", text: "I help make the weekly show and daily newsletter, from choosing stories and booking guests to production and promotion." },
 ];
 
+function PortfolioNavigation() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("pageshow", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("pageshow", update);
+    };
+  }, []);
+
+  return (
+    <header className="jp-nav" data-scrolled={scrolled}>
+      <Link className="jp-brand" href="/">Jack Lesser.</Link>
+      <nav className="jp-links" aria-label="Portfolio">
+        <a href="#jp-work">Work</a>
+        <a href="#jp-about">About</a>
+        <Link href="/timeless">Timeless</Link>
+        <ConnectMenu />
+      </nav>
+    </header>
+  );
+}
+
 export default function Portfolio() {
   return <div id="jack-portfolio" className="jp-refined">
     <ScrollFlow />
-    <header className="jp-nav"><Link className="jp-brand" href="/">Jack Lesser.</Link><nav className="jp-links" aria-label="Portfolio"><a href="#jp-work">Work</a><a href="#jp-about">About</a><Link href="/timeless">Timeless</Link><ConnectMenu /></nav></header>
-    <section className="jp-intro" id="jp-top"><div><h1>Vibes<br /><span className="jp-title-second">Architecture.</span></h1></div><div className="jp-lead"><p>I design experiences that bring people together and create media that helps ideas travel.</p><a href="#jp-work">See my work ↓</a></div></section>
+    <PortfolioNavigation />
+    <noscript><style>{`#jack-portfolio.jp-refined .jp-nav { position: relative; opacity: 1; transform: none; pointer-events: auto; }`}</style></noscript>
+    <section className="jp-intro" id="jp-top" tabIndex={-1}><div><h1>Vibes<br /><span className="jp-title-second">Architecture.</span></h1></div><div className="jp-lead"><p>I design experiences that bring people together and create media that helps ideas travel.</p><a href="#jp-work">See my work ↓</a></div></section>
     <div className="jp-cover"><img src={photos["Peru 2026"][1].src} alt="Warm light on snow-covered mountains in Peru" fetchPriority="high" width="1800" height="1200" /><div className="jp-cover-overlay"><div className="jp-cover-title">Create the feeling.<br />Capture the moment.<br />Share with the world.</div></div></div>
     <section className="jp-section" id="jp-pillars"><div className="jp-section-head"><div><div className="jp-eyebrow">How I approach the work</div><h2>It starts with how it feels.</h2></div></div><div className="jp-pillars">{pillars.map(pillar => <article key={pillar.name}><div className="jp-pillar-number">{pillar.number}</div><h3>{pillar.name}</h3><div className="jp-pillar-subtitle">{pillar.subtitle}</div><p>{pillar.text}</p><Link className="jp-pillar-link" href={pillar.href}>{pillar.action}</Link></article>)}</div></section>
     <section className="jp-section jp-capture" id="jp-photography"><div className="jp-section-head"><div><h2>Produced locally.</h2></div><span className="jp-gallery-context">People, places, and moments I’ve photographed.</span></div><PhotoMosaic /></section>
     <section className="jp-media" id="jp-channels"><div className="jp-media-intro"><div className="jp-media-top"><h2>Distributed globally.</h2></div></div>
-      <div className="jp-channel-grid" id="jp-work">
+      <div className="jp-channel-grid" id="jp-work" tabIndex={-1}>
       {(["Imagine IF", "Bitcoin Park", "Tangents"] as const).map(channel => <article className="jp-channel jp-channel-real" key={channel}><div className="jp-channel-heading"><div><h3>{channel}</h3></div><a className="jp-channel-link" href={channel === "Imagine IF" ? "https://www.youtube.com/playlist?list=PLLwxDBDGP_Js" : channel === "Bitcoin Park" ? "https://www.youtube.com/@BitcoinPark/videos" : "https://www.youtube.com/@tangents_d/videos"} target="_blank" rel="noopener noreferrer">{channel === "Imagine IF" ? "Watch the summit ↗" : "Watch the channel ↗"}</a></div><p className="jp-channel-description">{selectedWork.find(project => project.name === channel)?.text}</p><VideoCarousel channel={channel} items={videos[channel]} playlist={channel === "Imagine IF" ? "PLLwxDBDGP_Js" : undefined} /></article>)}
       </div>
     </section>
-    <section className="jp-section jp-about" id="jp-about"><div className="jp-about-portrait"><div className="jp-headshot"><img src="/portfolio/photos/jack-lesser-peru.jpg" alt="Jack Lesser in the mountains of Peru" width="2048" height="1365" loading="lazy" /></div></div><div><h2>I’m Jack.</h2><p>I work across events, media, and community, from the first plan to the day it happens.</p><p>I’m interested in freedom technology and freedom from technology. Away from a screen, I teach yoga, travel, and take photographs.</p><Link href="/timeless">Notes, reading &amp; reflections ↗</Link></div></section>
-    <footer className="jp-footer" id="jp-contact"><div><div className="jp-eyebrow">Have something in mind?</div><p>Let’s talk.</p></div><a href="mailto:jacklesser44@gmail.com">jacklesser44@gmail.com ↗</a><small>Jack Lesser · <a href="/documents/Jack_Lesser_2026_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé (PDF) ↗</a></small></footer>
+    <section className="jp-section jp-about" id="jp-about" tabIndex={-1}><div className="jp-about-portrait"><div className="jp-headshot"><img src="/portfolio/photos/jack-lesser-peru.jpg" alt="Jack Lesser in the mountains of Peru" width="2048" height="1365" loading="lazy" /></div></div><div><h2>I’m Jack.</h2><p>I work across events, media, and community, from the first plan to the day it happens.</p><p>I’m interested in freedom technology and freedom from technology. Away from a screen, I teach yoga, travel, and take photographs.</p><Link href="/timeless">Notes, reading &amp; reflections ↗</Link></div></section>
+    <footer className="jp-footer" id="jp-contact"><div><div className="jp-eyebrow">Have something in mind?</div><p>Let’s talk.</p></div><a href="mailto:jacklesser44@gmail.com">jacklesser44@gmail.com ↗</a><small>Jack Lesser · <Link href="/resume">Résumé</Link></small></footer>
   </div>;
 }

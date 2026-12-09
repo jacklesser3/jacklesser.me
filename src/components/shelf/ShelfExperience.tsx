@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { BOOKS } from "./booksData";
 import { BOOK_MODEL_URLS } from "./registry";
@@ -64,24 +65,38 @@ export default function ShelfExperience() {
   }, []);
 
   return (
-    <div
-      ref={containerRef}
-      className="fixed inset-0 z-50 overflow-hidden bg-[#f5efe3] text-[#2a2118]"
-    >
-      <canvas ref={canvasRef} className="block h-full w-full" aria-hidden="true" />
-      <ShelfUI
-        books={BOOKS}
-        activeIndex={activeIndex}
-        mode={mode}
-        selectedIndex={selectedIndex}
-        hover={hover}
-        progress={progress}
-        webglFailed={webglFailed}
-        onStep={(direction) => controllerRef.current?.step(direction)}
-        onMarker={(index) => controllerRef.current?.scrollToIndex(index)}
-        onSelectActive={() => controllerRef.current?.select(activeIndex)}
-        onClose={() => controllerRef.current?.deselect()}
-      />
+    <div className="bg-[#f5efe3] text-[#2a2118]">
+      <div
+        ref={containerRef}
+        className="relative h-svh min-h-[36rem] overflow-hidden motion-reduce:hidden"
+      >
+        <canvas ref={canvasRef} className="block h-full w-full" aria-hidden="true" />
+        <ShelfUI
+          books={BOOKS}
+          activeIndex={activeIndex}
+          mode={mode}
+          selectedIndex={selectedIndex}
+          hover={hover}
+          progress={progress}
+          webglFailed={webglFailed}
+          onStep={(direction) => controllerRef.current?.step(direction)}
+          onSelectActive={() => controllerRef.current?.select(activeIndex)}
+          onClose={() => controllerRef.current?.deselect()}
+        />
+      </div>
+      <section id="shelf-volumes" tabIndex={-1} className="mx-auto max-w-3xl px-6 py-10">
+        <Link href="/" className="mb-4 inline-flex min-h-11 items-center text-inherit underline motion-safe:hidden">← jacklesser.me</Link>
+        <h1 className="text-4xl motion-safe:hidden" style={{ color: "#2a2118" }}>The Shelf</h1>
+        <h2 className="text-3xl" style={{ color: "#2a2118" }}>Browse all volumes</h2>
+        <ul className="mt-4 divide-y divide-[#2a2118]/20">
+          {BOOKS.map(book => (
+            <li key={book.id} className="py-3">
+              <a href={book.href} className="inline-flex min-h-11 items-center font-medium text-inherit underline underline-offset-4 hover:text-[#68462a]">{book.title}</a>
+              <p>{book.context}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

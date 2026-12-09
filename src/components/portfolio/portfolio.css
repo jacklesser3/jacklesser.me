@@ -320,3 +320,63 @@
 
 #jack-portfolio .jp-flow-steps{grid-template-columns:1fr auto 1fr auto 1fr;align-items:center}
 #jack-portfolio .jp-flow-arrow{font-size:22px;line-height:1;letter-spacing:0}
+
+/* Readable secondary text and visible controls across portfolio layouts. */
+#jack-portfolio {
+  font-size: 1rem;
+  --accent: #dfc17e;
+}
+
+#jack-portfolio :is(.jp-links, .jp-pillar-link, .jp-gallery-context, .jp-channel-link,
+  .jp-watch, .jp-video-card p, .jp-video-meta, .jp-carousel-count, .jp-carousel-controls .jp-toggle,
+  .jp-photo-pause, .jp-viewer-caption, .jp-archive-grid button > span, .jp-archive-grid span span,
+  .jp-connect-menu a, .jp-flow-steps, .jp-photo-label strong, .jp-photo-label span,
+  .jp-footer small) {
+  font-size: .875rem;
+}
+
+#jack-portfolio :is(.jp-links a, .jp-connect-trigger, .jp-watch, .jp-channel-link, .jp-photo-pause) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+#jack-portfolio :is(.jp-cover-title, .jp-photo-label span) {
+  overflow-wrap: anywhere;
+}
+
+#jack-portfolio .jp-cover-title {
+  width: fit-content;
+  padding: .45em .6em;
+  background: #091421;
+}
+
+#jack-portfolio :is(.jp-lead a, .jp-pillar-link, .jp-watch, .jp-about a, .jp-photo-socials a) {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+#jack-portfolio .jp-photo-label {
+  background: #091421;
+  padding-block: .625rem;
+}
+
+#jack-portfolio .jp-cover-overlay {
+  overflow-y: auto;
+  justify-content: safe end;
+}
+
+#jack-portfolio .jp-viewer-image { min-height: 8rem; }
+#jack-portfolio .jp-carousel-controls { flex-wrap: wrap; }
+#jack-portfolio .jp-carousel-controls button { flex-shrink: 0; border-color: #a7bad2; }
+#jack-portfolio :focus-visible { outline-color: #f4d58c; }
+
+@media (max-width: 600px) {
+  #jack-portfolio h1 { font-size: clamp(2.75rem, 15vw, 4rem); overflow-wrap: anywhere; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #jack-portfolio :is(.jp-photo-label, .jp-play-icon, .jp-videos.jp-carousel .jp-video-card) {
+    transition: none;
+  }
+}

@@ -259,9 +259,10 @@ def print_page(body,n,total):
 def remove_folds(s): return re.sub(r'<details\b.*?</details>','',s,flags=re.S)
 def print_document(pages,title):
     body=''.join(print_page(b,i+1,len(pages)) for i,b in enumerate(pages))
+    body=body.replace('<aside','<div').replace('</aside>','</div>')
     body=re.sub(r'<button\b([^>]*)data-city="([^"]+)"([^>]*)>',r'<a\1href="https://jacklesser.me/terrafirma_billboard_campaign/#\2"\3>',body).replace('</button>','</a>')
     body=body.replace('href="downloads/','href="https://jacklesser.me/terrafirma_billboard_campaign/downloads/')
-    return head.replace('campaign.css?v=12','campaign.css').replace('Campaign Proposal',title).replace('</head>',f'<style>{PRINT_CSS}</style></head>')+'<body>'+body+'</body></html>'
+    return head.replace('campaign.css?v=12','campaign.css').replace('Campaign Proposal',title).replace('</head>',f'<style>{PRINT_CSS}</style><link rel="stylesheet" href="print-accessibility.css"></head>')+'<body><main>'+body+'</main></body></html>'
 
 print_panels=[remove_folds(body) for pid,name,body in PANELS]
 print_panels[2]+='<p class="print-note"><strong>Proposed sequence:</strong> confirm roles and inventory → approve artwork and tracking → run for four weeks → review the response and follow the candidate funnel. Dates follow quotes. The four-line budget is for this Austin test only. Internal team time is outside this cash estimate.</p>'
@@ -269,7 +270,7 @@ print_panels[3]+='<p class="print-note">Review expanded city concepts, productio
 (OUT/'print-full.html').write_text(print_document(print_panels,'Four-page campaign proposal'))
 expanded=[campaign]
 for c in CITIES:
-    expanded.append(f'<div class="print-city-head"><div><h1>{c["name"]}</h1></div><span class="status">{c["character"]}</span></div><div class="viewer-board">{board(c,False)}</div><div class="viewer-info"><div><h3>{" ".join(c["lines"])}</h3><p>{c["reason"]}</p></div><div><h3>Character</h3><p>{c["character_detail"]}</p></div><div><h3>City cues</h3><p>{c["skyline"]} The rocket connects the local horizon to the Mars ambition.</p></div></div><p class="print-note"><strong>Audience:</strong> {c["role"]}.<br><strong>Proposed placement:</strong> {c["placement"]}</p><div class="viewer-links"><a href="downloads/billboard-{c["id"]}.svg?v=10">Open full-size concept ↗</a><span>3:1 concept · Final vendor proof required</span></div>')
+    expanded.append(f'<div class="print-city-head"><div><h1>{c["name"]}</h1></div><span class="status">{c["character"]}</span></div><div class="viewer-board">{board(c,False)}</div><div class="viewer-info"><div><h2>{" ".join(c["lines"])}</h2><p>{c["reason"]}</p></div><div><h2>Character</h2><p>{c["character_detail"]}</p></div><div><h2>City cues</h2><p>{c["skyline"]} The rocket connects the local horizon to the Mars ambition.</p></div></div><p class="print-note"><strong>Audience:</strong> {c["role"]}.<br><strong>Proposed placement:</strong> {c["placement"]}</p><div class="viewer-links"><a href="downloads/billboard-{c["id"]}.svg?v=10">Open full-size concept ↗</a><span>3:1 concept · Final vendor proof required</span></div>')
 expanded.append('<h1>Character, place,<br><em>and a clear invitation.</em></h1><div style="margin-top:40px;font-size:20px">'+PRODUCTION_NOTES+'</div><p class="print-note">The operator, city skyline, rocket, excavator, and neon lettering are proposal illustrations. Verify current roles, final production requirements, and actual viewing conditions before launch.</p>')
 (OUT/'print-billboards.html').write_text(print_document(expanded,'Billboards edition'))
 print(f'Built four-page proposal, ten neon SVG masters, budget CSV, and {len(expanded)}-page expanded artwork edition.')

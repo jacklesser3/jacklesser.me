@@ -10,21 +10,23 @@
     body { margin:0; padding:28px; background:var(--bg); color:var(--text); font-family:Inter, Segoe UI, Arial, sans-serif; }
     .wrap { max-width:1220px; margin:0 auto; }
     h1 { margin:0 0 8px; font-size:30px; }
-    .sub { color:var(--muted); font-size:14px; margin-bottom:14px; }
-    .note { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; font-size:13px; color:var(--muted); margin-bottom:14px; }
+    .sub { color:var(--muted); font-size:1rem; margin-bottom:14px; }
+    .note { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; font-size:1rem; color:var(--muted); margin-bottom:14px; }
+    .table-scroll { overflow-x:auto; }
+    .table-scroll:focus-visible { outline: 2px solid #193553; }
     table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
-    th, td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; font-size:12.5px; vertical-align:top; }
-    th { background:#edf2ff; font-size:11.5px; letter-spacing:.04em; text-transform:uppercase; color:#2a3650; }
+    th, td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; font-size:.875rem; vertical-align:top; }
+    th { background:#edf2ff; font-size:.875rem; letter-spacing:.04em; text-transform:uppercase; color:#2a3650; }
     tr:last-child td { border-bottom:0; }
     .team { font-weight:700; }
     .grade { font-weight:800; color:var(--good); }
     .highlight { background:#eff6ff; }
     .blurb { min-width:300px; color:#394154; line-height:1.35; }
-    .footer { margin-top:12px; color:var(--muted); font-size:12px; }
+    .footer { margin-top:12px; color:var(--muted); font-size:.875rem; }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <main class="wrap">
     <h1>2026 Post-Draft Report Card (Equal Category Ranks)</h1>
     <div class="sub">Each category is ranked evenly using roto points. No category weighting.</div>
     <div class="note">
@@ -32,6 +34,7 @@
       Categories: R, HR, RBI, SB, AVG, OPS, ERA, WHIP, K/9, QS, SV, W. ERA/WHIP are lower-is-better.<br/>
       <strong>Total Score</strong> is the sum of all 12 category points (max 144).
     </div>
+    <div class="table-scroll" role="region" aria-label="Team rankings" tabindex="0">
     <table>
       <thead>
         <tr>
@@ -207,7 +210,8 @@
     </tr>
       </tbody>
     </table>
+    </div>
     <div class="footer">Missing Proj = drafted players not present in the top-300 projections file; replacement-level estimates were used for those entries.</div>
-  </div>
+  </main>
 </body>
 </html>

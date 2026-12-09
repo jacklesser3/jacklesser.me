@@ -9,7 +9,7 @@
   --color-border-subtle: rgba(245, 239, 229, 0.1);
   --color-text-primary: #f5efe5;
   --color-text-secondary: #c2baaf;
-  --color-text-muted: #8a8176;
+  --color-text-muted: #aca298;
   --color-text-on-dark: #09090c;
   --color-accent-forge: #8e9baa;
   --color-accent-ember: #d9a572;
@@ -274,7 +274,7 @@ hr {
 }
 
 .animate-star-twinkle {
-  animation: star-twinkle 7s ease-in-out infinite;
+  animation: star-twinkle 2s ease-in-out;
 }
 
 .animate-shooting-star {
@@ -283,12 +283,12 @@ hr {
   background: linear-gradient(90deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.22) 55%, rgba(255,255,255,0) 100%);
   box-shadow: 0 0 12px rgba(255,255,255,0.18);
   transform-origin: left center;
-  animation: shooting-star 12s ease-out infinite;
+  animation: shooting-star 4s ease-out both;
 }
 
 .animate-title-shooting-star {
   transform-origin: left center;
-  animation: title-shooting-star 6.8s ease-in-out infinite;
+  animation: title-shooting-star 4s ease-in-out both;
 }
 
 /* Staggered animation delays */
@@ -300,7 +300,7 @@ hr {
 
 /* ── The Shelf (/shelf) — cream editorial page, ink links ── */
 .shelf-ui a {
-  color: rgba(42, 33, 24, 0.6);
+  color: #2a2118;
 }
 
 .shelf-ui a:hover {
@@ -313,4 +313,27 @@ hr {
 
 .shelf-ui a.shelf-read-link:hover {
   color: #2a2118;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 60;
+  inset-block-start: .75rem;
+  inset-inline-start: .75rem;
+  padding: .75rem 1rem;
+  background: #09090c;
+  color: #fff;
+  text-decoration: underline;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus { transform: none; }
+
+body:has(.site-navigation) :is([id], a, button, input) { scroll-margin-block-start: 6rem; }
+.shelf-ui :focus-visible { outline-color: #68462a; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-in, .animate-fade-in-slow, .animate-star-twinkle { animation: none; }
+  .animate-shooting-star, .animate-title-shooting-star { display: none !important; }
 }

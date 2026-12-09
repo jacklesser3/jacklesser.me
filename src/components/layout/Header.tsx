@@ -15,18 +15,15 @@ const navigation = [
 
 
 export function Header() {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, "") || "/";
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isConnectOpen, setIsConnectOpen] = useState(false);
   const connectRef = useRef<HTMLLIElement>(null);
+  const connectButton = useRef<HTMLButtonElement>(null);
+  const mobileButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    setIsMenuOpen(false);
-    setIsConnectOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (!isConnectOpen) return;
+    if (!isConnectOpen && !isMenuOpen) return;
 
     function handlePointerDown(event: PointerEvent) {
       if (connectRef.current && !connectRef.current.contains(event.target as Node)) {
@@ -35,7 +32,15 @@ export function Header() {
     }
 
     function handleKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setIsConnectOpen(false);
+      if (event.key !== "Escape") return;
+      if (isConnectOpen) {
+        setIsConnectOpen(false);
+        connectButton.current?.focus();
+      }
+      if (isMenuOpen) {
+        setIsMenuOpen(false);
+        mobileButton.current?.focus();
+      }
     }
 
     document.addEventListener("pointerdown", handlePointerDown);
@@ -44,11 +49,11 @@ export function Header() {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKey);
     };
-  }, [isConnectOpen]);
+  }, [isConnectOpen, isMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-white/8 bg-[rgba(7,7,9,0.84)] px-4 py-4 backdrop-blur sm:px-6 md:px-8">
-      <nav className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 sm:gap-6">
+    <header className="site-navigation sticky top-0 z-40 w-full border-b border-white/8 bg-[rgba(7,7,9,0.84)] px-4 py-4 backdrop-blur sm:px-6 md:px-8">
+      <nav aria-label="Main" className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 sm:gap-6">
         <Link
           href="/"
           className="transition-colors hover:text-[var(--color-accent-ember)]"
@@ -65,7 +70,8 @@ export function Header() {
               <li key={item.name}>
                 <Link
                   href={item.href}
-                  className={`text-[0.7rem] uppercase tracking-[0.24em] transition-colors sm:text-xs ${
+                  aria-current={isActive ? "page" : undefined}
+                  className={`text-sm uppercase tracking-wide transition-colors ${
                     isActive
                       ? "font-medium text-[var(--color-text-primary)]"
                       : "text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
@@ -82,15 +88,16 @@ export function Header() {
               type="button"
               onClick={() => setIsConnectOpen((open) => !open)}
               aria-expanded={isConnectOpen}
-              aria-haspopup="menu"
-              className="text-[0.7rem] uppercase tracking-[0.24em] text-[var(--color-text-primary)] transition-colors hover:text-[var(--color-accent-ember)] sm:text-xs"
+              ref={connectButton}
+              aria-controls="desktop-contact"
+              className="text-sm uppercase tracking-wide text-[var(--color-text-primary)] transition-colors hover:text-[var(--color-accent-ember)]"
             >
               Connect
             </button>
 
-            {isConnectOpen ? (
-              <div
-                role="menu"
+            <div
+                id="desktop-contact"
+                hidden={!isConnectOpen}
                 className="absolute right-0 top-full mt-3 min-w-[10rem] rounded-xl border border-white/10 bg-[rgba(12,12,15,0.96)] p-1.5 shadow-[0_22px_80px_rgba(0,0,0,0.35)] backdrop-blur"
               >
                 {socialLinks.map((link) => (
@@ -99,16 +106,14 @@ export function Header() {
                     href={link.href}
                     target={link.href.startsWith("mailto:") ? undefined : "_blank"}
                     rel="noopener noreferrer"
-                    role="menuitem"
                     onClick={() => setIsConnectOpen(false)}
-                    className="flex items-center gap-3 rounded-lg px-3 py-2 text-xs tracking-wide text-[var(--color-text-muted)] transition-colors hover:bg-white/[0.04] hover:text-[var(--color-text-primary)]"
+                    className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm tracking-wide text-[var(--color-text-muted)] transition-colors hover:bg-white/[0.04] hover:text-[var(--color-text-primary)]"
                   >
                     <span className="text-[var(--color-text-muted)]">{link.icon}</span>
                     <span>{link.name}</span>
                   </a>
                 ))}
-              </div>
-            ) : null}
+            </div>
           </li>
         </ul>
 
@@ -117,6 +122,7 @@ export function Header() {
           className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/[0.03] p-3 text-[var(--color-text-primary)] transition hover:border-white/20 hover:bg-white/[0.06] lg:hidden"
           aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={isMenuOpen}
+          ref={mobileButton}
           aria-controls="mobile-navigation"
           onClick={() => setIsMenuOpen((open) => !open)}
         >
@@ -145,15 +151,15 @@ export function Header() {
           </svg>
         </button>
 
-        {isMenuOpen ? (
           <div
             id="mobile-navigation"
-            className="absolute left-0 right-0 top-full mt-3 rounded-2xl border border-white/10 bg-[rgba(12,12,15,0.96)] p-3 shadow-[0_22px_80px_rgba(0,0,0,0.35)] backdrop-blur lg:hidden"
+            hidden={!isMenuOpen}
+            className="absolute left-0 right-0 top-full mt-3 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-white/10 bg-[rgba(12,12,15,0.96)] p-3 shadow-[0_22px_80px_rgba(0,0,0,0.35)] backdrop-blur lg:hidden"
           >
             <ul className="grid gap-2">
               {navigation.map((item) => {
                 const isActive = pathname === item.href;
-                const classes = `block rounded-xl px-4 py-3 text-[0.72rem] uppercase tracking-[0.24em] transition-colors ${
+                const classes = `block rounded-xl px-4 py-3 text-sm uppercase tracking-wide transition-colors ${
                   isActive
                     ? "bg-white/[0.06] text-[var(--color-text-primary)]"
                     : "text-[var(--color-text-muted)] hover:bg-white/[0.04] hover:text-[var(--color-text-primary)]"
@@ -163,6 +169,7 @@ export function Header() {
                   <li key={item.name}>
                     <Link
                       href={item.href}
+                      aria-current={isActive ? "page" : undefined}
                       className={classes}
                       onClick={() => setIsMenuOpen(false)}
                     >
@@ -174,7 +181,7 @@ export function Header() {
             </ul>
 
             <div className="mt-2 border-t border-white/10 pt-2">
-              <p className="px-4 pb-1 pt-2 text-[0.6rem] uppercase tracking-[0.24em] text-[var(--color-text-muted)]">
+              <p className="px-4 pb-1 pt-2 text-sm uppercase tracking-wide text-[var(--color-text-muted)]">
                 Connect
               </p>
               <ul className="grid gap-1">
@@ -185,7 +192,7 @@ export function Header() {
                       target={link.href.startsWith("mailto:") ? undefined : "_blank"}
                       rel="noopener noreferrer"
                       onClick={() => setIsMenuOpen(false)}
-                      className="flex items-center gap-3 rounded-xl px-4 py-3 text-xs text-[var(--color-text-muted)] transition-colors hover:bg-white/[0.04] hover:text-[var(--color-text-primary)]"
+                      className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-[var(--color-text-muted)] transition-colors hover:bg-white/[0.04] hover:text-[var(--color-text-primary)]"
                     >
                       <span>{link.icon}</span>
                       <span>{link.name}</span>
@@ -195,7 +202,6 @@ export function Header() {
               </ul>
             </div>
           </div>
-        ) : null}
       </nav>
     </header>
   );

@@ -113,74 +113,11 @@
       .star, .dawn-bg::before, .dawn-bg::after { animation: none !important; }
     }
 
-    /* ─── HOME LINK ─── */
-    .home-link {
-      position: fixed;
-      top: 1.25rem;
-      left: 1.25rem;
-      z-index: 1000;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.7rem 1rem;
-      border: 1px solid rgba(255,255,255,0.10);
-      border-radius: 999px;
-      background: rgba(18,11,5,0.78);
-      color: var(--white);
-      text-decoration: none;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      backdrop-filter: blur(12px);
-      transition: border-color 0.3s, color 0.3s, transform 0.3s;
-    }
 
-    .home-link:hover {
-      color: var(--accent);
-      border-color: rgba(204,100,20,0.5);
-      transform: translateY(-1px);
-    }
 
-    /* ─── NAV DOTS ─── */
-    .nav-dots {
-      position: fixed;
-      right: 1.5rem;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      z-index: 100;
-    }
 
-    .nav-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.15);
-      cursor: pointer;
-      transition: all 0.3s;
-      border: none;
-    }
 
-    .nav-dot:hover, .nav-dot.active {
-      background: var(--accent);
-      transform: scale(1.5);
-    }
 
-    .arrow-hint {
-      position: fixed;
-      bottom: 1.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.7rem;
-      color: rgba(255,255,255,0.18);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      z-index: 100;
-      transition: opacity 0.5s;
-    }
 
     /* ─── VIEWPORT SECTIONS ─── */
     .vp {
@@ -515,20 +452,14 @@
         min-height: 100dvh;
         padding: 4rem 1.25rem 3rem;
       }
-      .home-link {
-        top: 0.875rem;
-        left: 0.875rem;
-        padding: 0.5rem 0.75rem;
-        font-size: 0.62rem;
-      }
       .hero-meta { gap: 1.25rem; font-size: 0.68rem; }
       .opener-block { padding-left: 1.1rem; font-size: 1.1rem; }
       .pullquote { padding-left: 1.1rem; font-size: 1rem; }
       footer { padding: 2.5rem 1.25rem; }
-      .nav-dots { right: 0.75rem; gap: 6px; }
-      .nav-dot { width: 7px; height: 7px; }
     }
   </style>
+  <link rel="stylesheet" href="/editorial-accessibility.css" />
+  <script src="/editorial-video.js" defer></script>
 </head>
 <body>
 
@@ -551,15 +482,22 @@
     <span class="star" style="left: 22%; top: 60%; width: 1px; height: 1px; animation-delay: 5s;"></span>
   </div>
 
-  <a class="home-link" href="/">&#8592; Home</a>
+  <nav class="editorial-nav" aria-label="Article contents">
+    <a href="/">&#8592; Home</a>
+    <a href="#hero">Intro</a>
+    <a href="#opener">The Speech</a>
+    <a href="#t1">I. The Foundations</a>
+    <a href="#t3">III. Dare Greatly</a>
+    <a href="#t4">IV. The Darkest Hours</a>
+    <a href="#close">Close</a>
+  </nav>
 
-  <nav class="nav-dots" id="navDots"></nav>
-  <div class="arrow-hint" id="arrowHint">&larr; &rarr; arrow keys to navigate</div>
+  <main>
 
   <!-- ═══════════════════════════════════════ -->
   <!-- HERO -->
   <!-- ═══════════════════════════════════════ -->
-  <section class="vp hero" id="hero">
+  <section class="vp hero" id="hero" tabindex="-1">
     <div class="vp-inner" style="text-align:center;">
       <div class="hero-label">Audiobook &mdash; A Timeless Reflection</div>
       <h1>Make Your Bed</h1>
@@ -571,11 +509,11 @@
       </div>
       <div class="hero-video" id="heroVideo">
         <img class="video-thumb" src="/stay-in-the-game-thumbnail.jpg" alt="Stay in the Game &mdash; a Timeless reflection on Make Your Bed" />
-        <div class="video-overlay" onclick="playVideo()">
-          <div class="play-btn">
+        <button type="button" class="video-overlay" aria-label="Play Make Your Bed &mdash; Admiral William H. McRaven" data-video="dPnREDvMoRI">
+          <span class="play-btn" aria-hidden="true">
             <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M6.5 3.5L16 10L6.5 16.5V3.5Z" fill="#cc6414"/></svg>
-          </div>
-        </div>
+          </span>
+        </button>
       </div>
     </div>
   </section>
@@ -585,7 +523,7 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- OPENER -->
   <!-- ═══════════════════════════════════════ -->
-  <section class="vp" id="opener">
+  <section class="vp" id="opener" tabindex="-1">
     <div class="vp-inner">
       <div class="opener-block">
         <p>In 2014, Admiral McRaven stood before the graduating class at the University of Texas and made a strange promise: if you want to change the world, start off by making your bed.</p>
@@ -600,7 +538,7 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- I. THE FOUNDATIONS (LESSONS 1–3) -->
   <!-- ═══════════════════════════════════════ -->
-  <section class="vp" id="t1">
+  <section class="vp" id="t1" tabindex="-1">
     <div class="vp-inner">
       <div class="section-numeral">I</div>
       <h2 class="section-h">The Foundations</h2>
@@ -667,7 +605,7 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- III. DARE GREATLY (LESSONS 6–7) -->
   <!-- ═══════════════════════════════════════ -->
-  <section class="vp" id="t3">
+  <section class="vp" id="t3" tabindex="-1">
     <div class="vp-inner">
       <div class="section-numeral">III</div>
       <h2 class="section-h">Dare Greatly</h2>
@@ -697,7 +635,7 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- IV. THE DARKEST HOURS (LESSONS 8–10) -->
   <!-- ═══════════════════════════════════════ -->
-  <section class="vp" id="t4">
+  <section class="vp" id="t4" tabindex="-1">
     <div class="vp-inner">
       <div class="section-numeral">IV</div>
       <h2 class="section-h">The Darkest Hours</h2>
@@ -734,7 +672,7 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- CLOSING -->
   <!-- ═══════════════════════════════════════ -->
-  <section class="vp closing" id="close">
+  <section class="vp closing" id="close" tabindex="-1">
     <div class="vp-inner" style="text-align:center;">
       <blockquote>
         <em>If you want to change the world,</em><br>
@@ -747,84 +685,14 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- FOOTER -->
   <!-- ═══════════════════════════════════════ -->
+  </main>
+
   <footer>
     <p>Source: <a href="https://www.youtube.com/watch?v=l3e3tfxqejE" target="_blank">Make Your Bed &mdash; Audiobook</a></p>
     <p style="margin-top:0.5rem;">Admiral William H. McRaven &mdash; Make Your Bed: Little Things That Can Change Your Life&hellip;And Maybe the World (2017)</p>
   </footer>
 
-  <script>
-    function playVideo() {
-      const container = document.getElementById('heroVideo');
-      container.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/dPnREDvMoRI?autoplay=1&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&controls=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-    }
 
-    const pages = [
-      { id: 'hero', label: 'Intro' },
-      { id: 'opener', label: 'The Speech' },
-      { id: 't1', label: 'I. The Foundations' },
-      { id: 't2', label: "II. Life's Not Fair" },
-      { id: 't3', label: 'III. Dare Greatly' },
-      { id: 't4', label: 'IV. The Darkest Hours' },
-      { id: 'close', label: 'Close' },
-    ];
-
-    let currentPage = 0;
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        if (currentPage < pages.length - 1) {
-          currentPage++;
-          document.getElementById(pages[currentPage].id).scrollIntoView({ behavior: 'smooth' });
-        }
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        if (currentPage > 0) {
-          currentPage--;
-          document.getElementById(pages[currentPage].id).scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    });
-
-    const nav = document.getElementById('navDots');
-    pages.forEach((s, i) => {
-      const dot = document.createElement('button');
-      dot.className = 'nav-dot';
-      dot.title = s.label;
-      dot.dataset.target = s.id;
-      dot.dataset.index = i;
-      dot.addEventListener('click', () => {
-        currentPage = i;
-        document.getElementById(s.id).scrollIntoView({ behavior: 'smooth' });
-      });
-      nav.appendChild(dot);
-    });
-
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const idx = pages.findIndex(p => p.id === entry.target.id);
-          if (idx !== -1) currentPage = idx;
-          document.querySelectorAll('.nav-dot').forEach(d => d.classList.remove('active'));
-          const dot = document.querySelector(`.nav-dot[data-target="${entry.target.id}"]`);
-          if (dot) dot.classList.add('active');
-        }
-      });
-    }, { threshold: 0.3 });
-
-    pages.forEach(s => {
-      const el = document.getElementById(s.id);
-      if (el) observer.observe(el);
-    });
-
-    let hintShown = true;
-    document.addEventListener('keydown', () => {
-      if (hintShown) {
-        document.getElementById('arrowHint').style.opacity = '0';
-        hintShown = false;
-      }
-    }, { once: false });
-  </script>
 
 </body>
 </html>

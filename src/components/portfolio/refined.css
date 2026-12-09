@@ -36,3 +36,64 @@
   #jack-portfolio.jp-refined .jp-watch{display:inline-flex;align-items:center;min-height:44px}
   #jack-portfolio.jp-refined .jp-footer>a{overflow-wrap:anywhere}
 }
+
+#jack-portfolio.jp-refined .jp-nav {
+  position: fixed;
+  z-index: 5;
+  inset: 0 0 auto;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: .375rem 3%;
+  background: #15263d;
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+  transition: opacity .18s ease-out, transform .18s ease-out;
+}
+
+#jack-portfolio.jp-refined .jp-nav[data-scrolled="true"],
+#jack-portfolio.jp-refined .jp-nav:focus-within {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+#jack-portfolio.jp-refined .jp-nav:focus-within { transition: none; }
+#jack-portfolio.jp-refined :is(#jp-work, #jp-about) { scroll-margin-top: 6rem; }
+
+#jack-portfolio.jp-refined .jp-intro { padding-inline: 3%; }
+
+#jack-portfolio.jp-refined .jp-cover {
+  display: grid;
+  align-items: end;
+  height: auto;
+  min-height: clamp(18rem, 29vw, 28rem);
+  margin-inline: 3%;
+}
+
+#jack-portfolio.jp-refined .jp-cover > img { position: absolute; inset: 0; object-position: center 55%; }
+
+#jack-portfolio.jp-refined .jp-cover-overlay {
+  position: relative;
+  overflow: visible;
+  padding: 4rem clamp(1rem, 2.1vw, 2rem) clamp(1rem, 2.1vw, 2rem);
+  background: linear-gradient(to bottom, transparent, #091421c7 4rem, #091421d9);
+}
+
+#jack-portfolio.jp-refined .jp-cover-title {
+  padding: 0;
+  background: transparent;
+  font-size: clamp(1.35rem, 2.3vw, 2.15rem);
+  line-height: 1.35;
+}
+
+@media (max-width: 600px) {
+  #jack-portfolio.jp-refined .jp-nav { gap: .125rem; padding: .25rem 5%; }
+  #jack-portfolio.jp-refined .jp-nav .jp-connect-menu { top: 100%; }
+  #jack-portfolio.jp-refined .jp-intro,
+  #jack-portfolio.jp-refined .jp-cover { margin-inline: 5%; padding-inline: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #jack-portfolio.jp-refined .jp-nav { transition: none; }
+}

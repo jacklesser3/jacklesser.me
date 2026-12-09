@@ -224,33 +224,7 @@
       letter-spacing: 0.04em;
     }
 
-    .home-link {
-      position: fixed;
-      top: 1.25rem;
-      left: 1.25rem;
-      z-index: 1000;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.8rem 1rem;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 999px;
-      background: rgba(8,8,10,0.72);
-      color: var(--white);
-      text-decoration: none;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      backdrop-filter: blur(12px);
-      transition: border-color 0.3s, transform 0.3s, color 0.3s;
-    }
 
-    .home-link:hover {
-      color: var(--accent);
-      border-color: rgba(239,182,80,0.45);
-      transform: translateY(-1px);
-    }
 
     .section-number {
       font-size: clamp(0.55rem, 1.2vh, 0.7rem);
@@ -323,7 +297,7 @@
 
     .talk-point:hover { border-color: rgba(239,182,80,0.30); }
     .talk-point-icon { font-size: clamp(1rem, 2.2vh, 1.5rem); margin-bottom: clamp(0.2rem, 0.8vh, 0.5rem); }
-    .talk-point h4 { font-size: clamp(0.75rem, 1.9vh, 1rem); font-weight: 700; margin-bottom: clamp(0.15rem, 0.6vh, 0.4rem); color: #fff; }
+    .talk-point h3 { font-size: clamp(0.75rem, 1.9vh, 1rem); font-weight: 700; margin-bottom: clamp(0.15rem, 0.6vh, 0.4rem); color: #fff; }
     .talk-point p { font-size: clamp(0.68rem, 1.7vh, 0.88rem); color: var(--muted); line-height: 1.45; }
 
     .full-quote {
@@ -372,7 +346,7 @@
     .fw-dot { width: clamp(8px, 1.8vh, 14px); height: clamp(8px, 1.8vh, 14px); border-radius: 50%; flex-shrink: 0; }
     .fw-connector { width: 2px; flex-grow: 1; background: rgba(255,255,255,0.08); }
     .fw-content { padding-bottom: clamp(0.35rem, 1.8vh, 1.5rem); }
-    .fw-content h4 { font-size: clamp(0.78rem, 2vh, 1.05rem); font-weight: 700; color: #fff; margin-bottom: clamp(0.05rem, 0.5vh, 0.3rem); }
+    .fw-content h3 { font-size: clamp(0.78rem, 2vh, 1.05rem); font-weight: 700; color: #fff; margin-bottom: clamp(0.05rem, 0.5vh, 0.3rem); }
     .fw-content p { font-size: clamp(0.68rem, 1.7vh, 0.88rem); color: var(--muted); line-height: 1.45; }
 
     .compare {
@@ -411,44 +385,9 @@
 
     .compare-card li:last-child { border: none; }
 
-    .nav-dots {
-      position: fixed;
-      right: 1.5rem;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      z-index: 100;
-    }
 
-    .nav-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.15);
-      cursor: pointer;
-      transition: all 0.3s;
-      border: none;
-    }
 
-    .nav-dot:hover, .nav-dot.active {
-      background: var(--accent);
-      transform: scale(1.5);
-    }
 
-    .arrow-hint {
-      position: fixed;
-      bottom: 1.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.7rem;
-      color: rgba(255,255,255,0.15);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      z-index: 100;
-      transition: opacity 0.5s;
-    }
 
     .closing {
       height: 100vh;
@@ -509,12 +448,6 @@
         padding: 3rem 1.25rem;
       }
       .hero { padding: 5rem 1.25rem 4rem; }
-      .home-link {
-        top: 0.875rem;
-        left: 0.875rem;
-        padding: 0.55rem 0.75rem;
-        font-size: 0.65rem;
-      }
       .hero-meta { gap: 1.25rem; flex-wrap: wrap; }
       .section-title { font-size: clamp(1.5rem, 6vw, 2rem); }
       .talk-points { grid-template-columns: 1fr !important; gap: 0.75rem !important; }
@@ -525,18 +458,28 @@
       footer { padding: 3rem 1.25rem; }
     }
   </style>
+  <link rel="stylesheet" href="/editorial-accessibility.css" />
+  <script src="/editorial-video.js" defer></script>
 </head>
 <body>
 
-  <a class="home-link" href="/">&#8592; Home</a>
+  <nav class="editorial-nav" aria-label="Article contents">
+    <a href="/">&#8592; Home</a>
+    <a href="#hero">Intro</a>
+    <a href="#t1">1. The Long Game</a>
+    <a href="#t2">2. Structure as Creativity</a>
+    <a href="#t3">3. Accept, Then Choose</a>
+    <a href="#t4">4. The Figuring Out</a>
+    <a href="#t5">5. Trophy Case to Torch Pass</a>
+    <a href="#close">Close</a>
+  </nav>
 
-  <nav class="nav-dots" id="navDots"></nav>
-  <div class="arrow-hint" id="arrowHint">&larr; &rarr; arrow keys to navigate</div>
+  <main>
 
   <!-- ═══════════════════════════════════════ -->
   <!-- HERO -->
   <!-- ═══════════════════════════════════════ -->
-  <div class="hero" id="hero">
+  <div class="hero" id="hero" tabindex="-1">
     <div class="hero-grid">
       <div class="hero-left">
         <div class="hero-label">On Purpose with Jay Shetty &mdash; 5 Key Takeaways</div>
@@ -550,11 +493,11 @@
       </div>
       <div class="hero-video" id="heroVideo">
         <img class="video-thumb" src="https://img.youtube.com/vi/6XrpmLnRIQk/maxresdefault.jpg" alt="The Mamba Mentality &mdash; Overcoming Fear &amp; Playing the Long Game" />
-        <div class="video-overlay" onclick="playVideo()">
-          <div class="play-btn">
+        <button type="button" class="video-overlay" aria-label="Play Kobe Bryant x Jay Shetty &mdash; 5 Key Takeaways" data-video="6XrpmLnRIQk">
+          <span class="play-btn" aria-hidden="true">
             <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M6.5 3.5L16 10L6.5 16.5V3.5Z" fill="#efb650"/></svg>
-          </div>
-        </div>
+          </span>
+        </button>
       </div>
     </div>
   </div>
@@ -572,9 +515,9 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t1">
+  <div class="page" id="t1" tabindex="-1">
     <div class="section-number" style="color:var(--accent);">01 &mdash; The Long Game</div>
-    <div class="section-title">Patience as a Strategy, Not a Virtue</div>
+    <h2 class="section-title">Patience as a Strategy, Not a Virtue</h2>
 
     <div class="quote-card">
       <div class="quote-text">&ldquo;I had to look long term &mdash; because in the here and now, I couldn&rsquo;t compete with these kids.&rdquo;</div>
@@ -584,17 +527,17 @@
     <div class="talk-points">
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F551;</div>
-        <h4>The 10-Year Frame</h4>
+        <h3>The 10-Year Frame</h3>
         <p>Kobe didn&rsquo;t pick the long game because it sounded wise. He picked it because the short game was a guaranteed loss. When you can&rsquo;t win in months, you start counting in years.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F525;</div>
-        <h4>Don&rsquo;t Talk About It, Be About It</h4>
+        <h3>Don&rsquo;t Talk About It, Be About It</h3>
         <p>Obsession isn&rsquo;t the volume of your declarations &mdash; it&rsquo;s the silence of the predawn gym. The people who narrate the work are usually doing less of it than the people who just <em>do</em> it.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F501;</div>
-        <h4>Trial &amp; Error of the Cycles</h4>
+        <h3>Trial &amp; Error of the Cycles</h3>
         <p>Each year is a loop. Try, fail, adjust, try again. The long game isn&rsquo;t a straight line &mdash; it&rsquo;s the same lesson met from a slightly higher floor every time around.</p>
       </div>
     </div>
@@ -613,9 +556,9 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t2">
+  <div class="page" id="t2" tabindex="-1">
     <div class="section-number" style="color:var(--accent2);">02 &mdash; Structure as Creativity</div>
-    <div class="section-title">The Cage Is What Lets the Animal Run</div>
+    <h2 class="section-title">The Cage Is What Lets the Animal Run</h2>
 
     <div class="quote-card violet">
       <div class="quote-text">&ldquo;Consistency breeds creativity. Show up. Do the work. Day after day. <strong>Get it done.</strong>&rdquo;</div>
@@ -634,7 +577,7 @@
           <div class="fw-connector"></div>
         </div>
         <div class="fw-content">
-          <h4>Build the Walls First</h4>
+          <h3>Build the Walls First</h3>
           <p>4am alarm. Same gym. Same drills. The structure isn&rsquo;t a cage on the work &mdash; it&rsquo;s the only way the work knows where to go.</p>
         </div>
       </div>
@@ -644,7 +587,7 @@
           <div class="fw-connector"></div>
         </div>
         <div class="fw-content">
-          <h4>Then Let the Idea In</h4>
+          <h3>Then Let the Idea In</h3>
           <p>Inside the parameters, the move can be invented. The fadeaway. The footwork. The story. Creativity isn&rsquo;t hunted &mdash; it walks into rooms that have been left open for it.</p>
         </div>
       </div>
@@ -654,7 +597,7 @@
           <div class="fw-connector"></div>
         </div>
         <div class="fw-content">
-          <h4>Attack It</h4>
+          <h3>Attack It</h3>
           <p>&ldquo;Attack your ideas to build them up.&rdquo; Stress-test the seed. The ones that survive aren&rsquo;t the cleverest &mdash; they&rsquo;re the ones with roots.</p>
         </div>
       </div>
@@ -664,7 +607,7 @@
           <div class="fw-connector" style="background:transparent;"></div>
         </div>
         <div class="fw-content">
-          <h4>Create From Truth</h4>
+          <h3>Create From Truth</h3>
           <p>Three words. The whole creative ethic. <strong>If it isn&rsquo;t honest, it won&rsquo;t carry.</strong> The audience can always feel the difference between a real thing and a thing made to look like one.</p>
         </div>
       </div>
@@ -684,9 +627,9 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t3">
+  <div class="page" id="t3" tabindex="-1">
     <div class="section-number" style="color:var(--accent3);">03 &mdash; Accept, Then Choose</div>
-    <div class="section-title">Yes, I&rsquo;m Afraid. Now What?</div>
+    <h2 class="section-title">Yes, I&rsquo;m Afraid. Now What?</h2>
 
     <div class="quote-card steel">
       <div class="quote-text">&ldquo;Emotions come and go. The important thing is to <strong>accept them and embrace them all</strong>. Then you can choose what to do with them &mdash; instead of being controlled by them.&rdquo;</div>
@@ -738,9 +681,9 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t4">
+  <div class="page" id="t4" tabindex="-1">
     <div class="section-number" style="color:var(--accent4);">04 &mdash; The Figuring Out</div>
-    <div class="section-title">Five Rings Were the Byproduct, Not the Point</div>
+    <h2 class="section-title">Five Rings Were the Byproduct, Not the Point</h2>
 
     <div class="quote-card brightgold">
       <div class="quote-text">&ldquo;It&rsquo;s really just a journey of evolution. Every day is constant improvement, constant curiosity, <strong>constantly getting better.</strong>&rdquo;</div>
@@ -755,17 +698,17 @@
     <div class="talk-points">
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F50D;</div>
-        <h4>Curiosity Over Closure</h4>
+        <h3>Curiosity Over Closure</h3>
         <p>Kobe didn&rsquo;t love winning. He loved <em>solving</em>. The trophy was just the receipt for the puzzle &mdash; and the next morning there was always another puzzle.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F3AF;</div>
-        <h4>Outcomes Are Downstream</h4>
+        <h3>Outcomes Are Downstream</h3>
         <p>Most people obsess over the result and underbuild the process. He inverted it. Get the figuring-out right and the result is just a thing that happens later, almost by accident.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F501;</div>
-        <h4>The Process Becomes the Reward</h4>
+        <h3>The Process Becomes the Reward</h3>
         <p>That&rsquo;s the real cheat code. Once the figuring out becomes its own payment, you stop needing the world to validate you. You&rsquo;re paid in the work itself.</p>
       </div>
     </div>
@@ -784,9 +727,9 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t5">
+  <div class="page" id="t5" tabindex="-1">
     <div class="section-number" style="color:var(--accent5);">05 &mdash; Trophy Case to Torch Pass</div>
-    <div class="section-title">The Most Important Work Comes After the Last Trophy</div>
+    <h2 class="section-title">The Most Important Work Comes After the Last Trophy</h2>
 
     <div class="quote-card deeppurple">
       <div class="quote-text">&ldquo;She was like, <strong>well, you always tell us to go for it.</strong> So &mdash; she put me on the spot.&rdquo;</div>
@@ -796,17 +739,17 @@
     <div class="talk-points">
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F4DA;</div>
-        <h4>The Granity Pivot</h4>
+        <h3>The Granity Pivot</h3>
         <p>Five rings, two Olympic golds, an Oscar. Then he started writing children&rsquo;s books. Not as a hobby, not as a brand extension &mdash; as the actual job. Most people would coast. He restarted.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F525;</div>
-        <h4>Don&rsquo;t Just Give Answers</h4>
+        <h3>Don&rsquo;t Just Give Answers</h3>
         <p>&ldquo;Our job is to inspire the creativity inside our children &mdash; so they can think through how to <strong>problem-solve.</strong>&rdquo; Not deliver lessons. Set the conditions for a creative result, then get out of the way.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F388;</div>
-        <h4>Legacy &ne; Statues</h4>
+        <h3>Legacy &ne; Statues</h3>
         <p>Statues calcify. Chains of inspiration compound. The math gets weird quickly &mdash; one kid you reach reaches ten, who each reach ten. <em>That&rsquo;s</em> the championship that keeps playing after you&rsquo;re gone.</p>
       </div>
     </div>
@@ -817,97 +760,21 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- CLOSING -->
   <!-- ═══════════════════════════════════════ -->
-  <div class="closing" id="close">
+  <div class="closing" id="close" tabindex="-1">
     <blockquote style="font-family:'Playfair Display',serif; font-size:clamp(1.5rem,3.5vw,2.5rem); font-weight:700; color:#fff; max-width:800px; text-align:center; line-height:1.4;">
       &ldquo;Create from truth.&rdquo;
     </blockquote>
     <p style="color:var(--muted); margin-top:1.5rem; font-size:0.85rem; letter-spacing:0.15em; text-transform:uppercase;">Kobe Bryant &mdash; closing</p>
   </div>
 
+  </main>
+
   <footer>
     <p>Source: <a href="https://www.youtube.com/watch?v=g2cQ2kD6lzs" target="_blank">On Purpose with Jay Shetty &mdash; Kobe Bryant: How to be Strategic &amp; Obsessive to Find Your Purpose</a></p>
     <p style="margin-top:0.5rem;">All quotes attributed to Kobe Bryant &amp; Jay Shetty</p>
   </footer>
 
-  <script>
-    function playVideo() {
-      const container = document.getElementById('heroVideo');
-      container.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/6XrpmLnRIQk?autoplay=1&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&controls=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-    }
 
-    const pages = [
-      { id: 'hero', label: 'Intro' },
-      { id: 't1-quote', label: '' },
-      { id: 't1', label: '1. The Long Game' },
-      { id: 't2-quote', label: '' },
-      { id: 't2', label: '2. Structure as Creativity' },
-      { id: 't3-quote', label: '' },
-      { id: 't3', label: '3. Accept, Then Choose' },
-      { id: 't4-quote', label: '' },
-      { id: 't4', label: '4. The Figuring Out' },
-      { id: 't5-quote', label: '' },
-      { id: 't5', label: '5. Trophy Case to Torch Pass' },
-      { id: 'close', label: 'Close' },
-    ];
-
-    let currentPage = 0;
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        if (currentPage < pages.length - 1) {
-          currentPage++;
-          document.getElementById(pages[currentPage].id).scrollIntoView({ behavior: 'smooth' });
-        }
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        if (currentPage > 0) {
-          currentPage--;
-          document.getElementById(pages[currentPage].id).scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    });
-
-    const nav = document.getElementById('navDots');
-    pages.forEach((s, i) => {
-      if (!s.label) return;
-      const dot = document.createElement('button');
-      dot.className = 'nav-dot';
-      dot.title = s.label;
-      dot.dataset.target = s.id;
-      dot.dataset.index = i;
-      dot.addEventListener('click', () => {
-        currentPage = i;
-        document.getElementById(s.id).scrollIntoView({ behavior: 'smooth' });
-      });
-      nav.appendChild(dot);
-    });
-
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const idx = pages.findIndex(p => p.id === entry.target.id);
-          if (idx !== -1) currentPage = idx;
-          document.querySelectorAll('.nav-dot').forEach(d => d.classList.remove('active'));
-          const dot = document.querySelector(`.nav-dot[data-target="${entry.target.id}"]`);
-          if (dot) dot.classList.add('active');
-        }
-      });
-    }, { threshold: 0.3 });
-
-    pages.forEach(s => {
-      const el = document.getElementById(s.id);
-      if (el) observer.observe(el);
-    });
-
-    let hintShown = true;
-    document.addEventListener('keydown', () => {
-      if (hintShown) {
-        document.getElementById('arrowHint').style.opacity = '0';
-        hintShown = false;
-      }
-    }, { once: false });
-  </script>
 
 </body>
 </html>

@@ -106,7 +106,7 @@ export function attachInteraction(
   element.addEventListener("pointerup", onPointerUp);
   element.addEventListener("pointerleave", onPointerLeave);
   element.addEventListener("wheel", onWheel, { passive: false });
-  window.addEventListener("keydown", onKeyDown);
+  element.parentElement?.addEventListener("keydown", onKeyDown);
 
   return () => {
     element.removeEventListener("pointerdown", onPointerDown);
@@ -114,6 +114,6 @@ export function attachInteraction(
     element.removeEventListener("pointerup", onPointerUp);
     element.removeEventListener("pointerleave", onPointerLeave);
     element.removeEventListener("wheel", onWheel);
-    window.removeEventListener("keydown", onKeyDown);
+    element.parentElement?.removeEventListener("keydown", onKeyDown);
   };
 }

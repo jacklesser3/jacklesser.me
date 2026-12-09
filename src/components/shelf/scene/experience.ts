@@ -210,15 +210,16 @@ export function createShelfExperience(
   };
 
   const deselect = (after?: () => void) => {
-    if (mode !== "inspecting" || !selected) return;
+    if ((mode !== "inspecting" && mode !== "focusing") || !selected) return;
     const entity = selected;
+    const fromLook = controls?.target.clone() ?? camera.getWorldDirection(new THREE.Vector3()).add(camera.position);
+    tweens.clear();
     setMode("returning");
 
     controls?.dispose();
     controls = null;
 
     const fromCam = camera.position.clone();
-    const fromLook = focusWorld(entity);
     const pose = rig.browsePoseFor(entity.anchor.position.x);
     const fromPos = entity.content.position.clone();
     const fromRot = entity.content.rotation.y;

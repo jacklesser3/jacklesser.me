@@ -1,0 +1,29 @@
+.print-page .viewer-info h2 { font-size: 2rem; }
+.print-footer { background: #14182a; color: #d8dbe4; }
+
+@media screen {
+  .print-page, .print-page:first-child {
+    width: 100%;
+    max-width: 1440px;
+    height: auto;
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 3.5rem);
+    overflow-wrap: anywhere;
+  }
+  .print-page .print-footer {
+    position: static;
+    margin-top: 2rem;
+    padding-inline: .5rem;
+    gap: 1rem;
+    font-size: .875rem;
+  }
+  .print-page h1, .print-page:first-child h1, .print-page .print-city-head h1 {
+    font-size: clamp(2rem, 6vw, 4.5rem);
+  }
+  .print-page .viewer-info > * { min-width: 0; }
+}
+
+@media screen and (max-width: 42rem) {
+  .print-page .board-wall { grid-template-columns: 1fr; }
+  .print-page .print-city-head { flex-wrap: wrap; }
+}

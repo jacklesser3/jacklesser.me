@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import type { BookInfo } from "./booksData";
 import type { ShelfMode } from "./scene/experience";
 
@@ -25,7 +26,6 @@ interface ShelfUIProps {
   progress: LoadProgress;
   webglFailed: boolean;
   onStep(direction: -1 | 1): void;
-  onMarker(index: number): void;
   onSelectActive(): void;
   onClose(): void;
 }
@@ -44,7 +44,6 @@ export function ShelfUI({
   progress,
   webglFailed,
   onStep,
-  onMarker,
   onSelectActive,
   onClose,
 }: ShelfUIProps) {
@@ -53,19 +52,28 @@ export function ShelfUI({
   const browsing = mode === "browsing";
   const stillLoading = progress.total > 0 && progress.loaded + progress.failed < progress.total;
 
+  const selectButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
+
+  useEffect(() => {
+    if (!browsing && restoreFocus.current) closeButton.current?.focus({ preventScroll: true });
+    if (browsing && restoreFocus.current) {
+      selectButton.current?.focus({ preventScroll: true });
+      restoreFocus.current = false;
+    }
+  }, [browsing]);
+
   if (webglFailed) {
     return (
       <div className="shelf-ui pointer-events-auto absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
         <h1 className="text-4xl italic" style={serifInk}>
           The Shelf
         </h1>
-        <p className="max-w-sm text-sm text-[#2a2118]/70" style={sans}>
-          This library is drawn in WebGL, which your browser couldn&apos;t start. The
-          volumes themselves live on the home page.
+        <p className="max-w-sm text-base text-[#2a2118]/85" style={sans}>
+          This library is drawn in WebGL, which your browser couldn&apos;t start. You can still browse and open every volume.
         </p>
-        <Link href="/" className="text-sm underline underline-offset-4" style={sans}>
-          Return to jacklesser.me
-        </Link>
+        <a href="#shelf-volumes" className="inline-flex min-h-11 items-center text-inherit underline" style={sans}>Browse all volumes</a>
       </div>
     );
   }
@@ -76,7 +84,7 @@ export function ShelfUI({
       <header className="absolute inset-x-0 top-0 flex flex-col items-center gap-2 px-5 pt-4 sm:pt-7">
         <Link
           href="/"
-          className="pointer-events-auto self-start text-xs tracking-wide sm:absolute sm:left-8 sm:top-7"
+          className="pointer-events-auto inline-flex min-h-11 items-center self-start text-sm tracking-wide sm:absolute sm:left-8 sm:top-7"
         >
           ← jacklesser.me
         </Link>
@@ -84,10 +92,11 @@ export function ShelfUI({
           <h1 className="text-2xl italic leading-none sm:text-3xl" style={serifInk}>
             The Shelf
           </h1>
-          <p className="mt-1.5 text-[10px] uppercase tracking-[0.28em] text-[#2a2118]/50">
+          <p className="mt-1.5 text-sm text-[#2a2118]/85">
             Timeless Practice · {books.length} Volumes
           </p>
         </div>
+        <a href="#shelf-volumes" className="pointer-events-auto inline-flex min-h-11 items-center bg-[#fbf7ee] px-3 text-sm text-[#2a2118] underline hover:text-[#68462a]">Browse all volumes</a>
       </header>
 
       {/* Hover tooltip */}
@@ -103,90 +112,72 @@ export function ShelfUI({
       {/* Bottom rail */}
       <footer className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 px-4 pb-5 sm:pb-7">
         {stillLoading && (
-          <p className="text-[11px] tracking-wide text-[#2a2118]/45">
+          <p className="text-sm tracking-wide text-[#2a2118]/85">
             Binding volumes · {progress.loaded + progress.failed} of {progress.total}
           </p>
         )}
 
         {selected && !browsing ? (
           <div
-            className="pointer-events-auto w-full max-w-md rounded-md border border-[#2a2118]/10 bg-[#fbf7ee]/95 px-6 py-5 text-center shadow-[0_12px_40px_rgba(42,33,24,0.12)] backdrop-blur transition-opacity"
-            role="dialog"
+            className="pointer-events-auto w-full max-w-md max-h-[60svh] overflow-y-auto rounded-md border border-[#2a2118]/10 bg-[#fbf7ee] px-6 py-5 text-center shadow-[0_12px_40px_rgba(42,33,24,0.12)] backdrop-blur transition-opacity"
+            role="group"
             aria-label={selected.title}
           >
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[#8a6f4d]">
+            <p className="text-sm text-[#68462a]">
               {selected.kind} · Volume {String((selectedIndex ?? 0) + 1).padStart(2, "0")}
             </p>
             <h2 className="mt-2 text-2xl italic leading-tight sm:text-[1.7rem]" style={serifInk}>
               {selected.title}
             </h2>
-            <p className="mt-2 text-[13px] leading-relaxed text-[#2a2118]/70">
+            <p className="mt-2 text-base leading-relaxed text-[#2a2118]/85">
               {selected.context}
             </p>
-            <div className="mt-4 flex items-center justify-center gap-5">
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
               <a
                 href={selected.href}
                 target={selected.href.startsWith("http") ? "_blank" : undefined}
                 rel={selected.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="shelf-read-link text-sm font-medium underline underline-offset-4"
+                className="shelf-read-link inline-flex min-h-11 items-center text-base font-medium underline underline-offset-4"
               >
                 {selected.kind === "Essay" ? "Read the essay" : "Open the episode"} →
               </a>
               <button
                 type="button"
+                ref={closeButton}
                 onClick={onClose}
-                className="cursor-pointer text-sm text-[#2a2118]/55 transition-colors hover:text-[#2a2118]"
+                className="min-h-11 cursor-pointer px-2 text-base underline"
               >
                 Return to shelf
               </button>
             </div>
             {inspecting && (
-              <p className="mt-3 text-[10px] tracking-wide text-[#2a2118]/35">
+              <p className="mt-3 text-sm text-[#2a2118]/85">
                 Drag to orbit · Scroll to zoom · Two-finger drag to pan · Esc to return
               </p>
             )}
           </div>
         ) : (
-          <div className="pointer-events-auto flex items-center gap-4 rounded-full border border-[#2a2118]/10 bg-[#fbf7ee]/90 px-4 py-2.5 shadow-sm backdrop-blur">
+          <div className="pointer-events-auto flex w-full max-w-md items-center gap-2 rounded-xl bg-[#fbf7ee] p-2 shadow-sm">
+            <span className="sr-only" role="status">{books[activeIndex]?.title}</span>
+            <button type="button" onClick={() => onStep(-1)} aria-label="Previous volume" className="min-h-11 min-w-11 cursor-pointer text-xl">‹</button>
             <button
               type="button"
-              onClick={() => onStep(-1)}
-              aria-label="Previous volume"
-              className="cursor-pointer px-1 text-lg leading-none text-[#2a2118]/60 transition-colors hover:text-[#2a2118]"
+              ref={selectButton}
+              onClick={() => {
+                restoreFocus.current = true;
+                onSelectActive();
+              }}
+              className="min-h-11 min-w-0 flex-1 cursor-pointer text-sm underline underline-offset-4"
             >
-              ‹
+              Open {books[activeIndex]?.title}
             </button>
-            <div className="flex items-center gap-[7px]">
-              {books.map((book, index) => (
-                <button
-                  key={book.id}
-                  type="button"
-                  aria-label={`Go to ${book.title}`}
-                  onClick={() =>
-                    index === activeIndex ? onSelectActive() : onMarker(index)
-                  }
-                  className={`cursor-pointer rounded-full transition-all duration-300 ${
-                    index === activeIndex
-                      ? "h-[9px] w-[9px] bg-[#5a4030]"
-                      : "h-[5px] w-[5px] bg-[#2a2118]/25 hover:bg-[#2a2118]/50"
-                  }`}
-                />
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={() => onStep(1)}
-              aria-label="Next volume"
-              className="cursor-pointer px-1 text-lg leading-none text-[#2a2118]/60 transition-colors hover:text-[#2a2118]"
-            >
-              ›
-            </button>
+            <button type="button" onClick={() => onStep(1)} aria-label="Next volume" className="min-h-11 min-w-11 cursor-pointer text-xl">›</button>
           </div>
         )}
 
         {browsing && (
-          <p className="text-[10px] tracking-wide text-[#2a2118]/35">
-            Drag, scroll, or use arrow keys · Click a spine to pull it from the shelf
+          <p className="rounded bg-[#fbf7ee] px-2 text-center text-sm text-[#2a2118]/85">
+            Drag to browse or use the volume controls
           </p>
         )}
       </footer>

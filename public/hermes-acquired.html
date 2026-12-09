@@ -209,33 +209,7 @@
       50% { transform: translateY(8px); }
     }
 
-    .home-link {
-      position: fixed;
-      top: 1.25rem;
-      left: 1.25rem;
-      z-index: 1000;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.8rem 1rem;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 999px;
-      background: rgba(12,10,8,0.72);
-      color: var(--white);
-      text-decoration: none;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      backdrop-filter: blur(12px);
-      transition: border-color 0.3s, transform 0.3s, color 0.3s;
-    }
 
-    .home-link:hover {
-      color: var(--accent);
-      border-color: rgba(212,135,78,0.45);
-      transform: translateY(-1px);
-    }
 
     /* ─── SECTION ELEMENTS ─── */
     .section-number {
@@ -311,7 +285,7 @@
 
     .talk-point:hover { border-color: rgba(212,135,78,0.25); }
     .talk-point-icon { font-size: clamp(1rem, 2.2vh, 1.5rem); margin-bottom: clamp(0.2rem, 0.8vh, 0.5rem); }
-    .talk-point h4 { font-size: clamp(0.75rem, 1.9vh, 1rem); font-weight: 700; margin-bottom: clamp(0.15rem, 0.6vh, 0.4rem); color: #fff; }
+    .talk-point h3 { font-size: clamp(0.75rem, 1.9vh, 1rem); font-weight: 700; margin-bottom: clamp(0.15rem, 0.6vh, 0.4rem); color: #fff; }
     .talk-point p { font-size: clamp(0.68rem, 1.7vh, 0.88rem); color: var(--muted); line-height: 1.45; }
 
     /* ─── FULL-WIDTH QUOTE ─── */
@@ -362,49 +336,12 @@
     .fw-dot { width: clamp(8px, 1.8vh, 14px); height: clamp(8px, 1.8vh, 14px); border-radius: 50%; flex-shrink: 0; }
     .fw-connector { width: 2px; flex-grow: 1; background: rgba(255,255,255,0.08); }
     .fw-content { padding-bottom: clamp(0.35rem, 1.8vh, 1.5rem); }
-    .fw-content h4 { font-size: clamp(0.78rem, 2vh, 1.05rem); font-weight: 700; color: #fff; margin-bottom: clamp(0.05rem, 0.5vh, 0.3rem); }
+    .fw-content h3 { font-size: clamp(0.78rem, 2vh, 1.05rem); font-weight: 700; color: #fff; margin-bottom: clamp(0.05rem, 0.5vh, 0.3rem); }
     .fw-content p { font-size: clamp(0.68rem, 1.7vh, 0.88rem); color: var(--muted); line-height: 1.45; }
 
-    /* ─── NAV DOTS ─── */
-    .nav-dots {
-      position: fixed;
-      right: 1.5rem;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      z-index: 100;
-    }
 
-    .nav-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.15);
-      cursor: pointer;
-      transition: all 0.3s;
-      border: none;
-    }
 
-    .nav-dot:hover, .nav-dot.active {
-      background: var(--accent);
-      transform: scale(1.5);
-    }
 
-    /* ─── ARROW HINT ─── */
-    .arrow-hint {
-      position: fixed;
-      bottom: 1.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.7rem;
-      color: rgba(255,255,255,0.15);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      z-index: 100;
-      transition: opacity 0.5s;
-    }
 
     /* ─── DIVIDER ─── */
     .divider {
@@ -486,12 +423,6 @@
         padding: 3rem 1.25rem;
       }
       .hero { padding: 5rem 1.25rem 4rem; }
-      .home-link {
-        top: 0.875rem;
-        left: 0.875rem;
-        padding: 0.55rem 0.75rem;
-        font-size: 0.65rem;
-      }
       .talk-points { grid-template-columns: 1fr; gap: 0.75rem; }
       .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
       .hero-left { text-align: center; }
@@ -506,18 +437,31 @@
       footer { padding: 3rem 1.25rem; }
     }
   </style>
+  <link rel="stylesheet" href="/editorial-accessibility.css" />
+  <script src="/editorial-video.js" defer></script>
 </head>
 <body>
 
-  <a class="home-link" href="/">&#8592; Home</a>
+  <nav class="editorial-nav" aria-label="Article contents">
+    <a href="/">&#8592; Home</a>
+    <a href="#hero">Intro</a>
+    <a href="#act1">Act I</a>
+    <a href="#t1">1. The Origin</a>
+    <a href="#t2">2. The Inheritance</a>
+    <a href="#t3">3. The Refusal</a>
+    <a href="#act2">Act II</a>
+    <a href="#t4">4. The Stealth Raid</a>
+    <a href="#t5">5. The Lockbox</a>
+    <a href="#t6">6. The Asset</a>
+    <a href="#close">Close</a>
+  </nav>
 
-  <nav class="nav-dots" id="navDots"></nav>
-  <div class="arrow-hint" id="arrowHint">&larr; &rarr; arrow keys to navigate</div>
+  <main>
 
   <!-- ═══════════════════════════════════════ -->
   <!-- HERO -->
   <!-- ═══════════════════════════════════════ -->
-  <div class="hero" id="hero">
+  <div class="hero" id="hero" tabindex="-1">
     <div class="hero-grid">
       <div class="hero-left">
         <div class="hero-label">Acquired &mdash; Season 14, Episode 2 &mdash; The Value of a Brand</div>
@@ -531,11 +475,11 @@
       </div>
       <div class="hero-video" id="heroVideo">
         <img class="video-thumb" src="https://img.youtube.com/vi/GQjivZw7Weg/maxresdefault.jpg" alt="Acquired &mdash; Herm&egrave;s, The Value of a Brand" />
-        <div class="video-overlay" onclick="playVideo()">
-          <div class="play-btn">
+        <button type="button" class="video-overlay" aria-label="Play Acquired: Herm&egrave;s &mdash; The Value of a Brand" data-video="GQjivZw7Weg">
+          <span class="play-btn" aria-hidden="true">
             <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M6.5 3.5L16 10L6.5 16.5V3.5Z" fill="#c9a96e"/></svg>
-          </div>
-        </div>
+          </span>
+        </button>
       </div>
     </div>
     <div class="scroll-hint">&darr; scroll to begin</div>
@@ -546,7 +490,7 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- ACT I DIVIDER -->
   <!-- ═══════════════════════════════════════ -->
-  <div class="full-quote" id="act1">
+  <div class="full-quote" id="act1" tabindex="-1">
     <div class="fq-attr" style="margin-bottom: 1.25rem;">Act I</div>
     <blockquote>The Build</blockquote>
     <p style="margin-top: 1.75rem; color: var(--muted); font-style: italic; font-family: 'Playfair Display', serif; font-size: clamp(1rem, 2.2vh, 1.3rem); max-width: 640px; line-height: 1.5;">How six generations made the most valuable brand in luxury &mdash; one stone at a time.</p>
@@ -567,10 +511,10 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t1">
+  <div class="page" id="t1" tabindex="-1">
     <div class="section-number" style="color:var(--accent);">01 &mdash; The Origin</div>
     <div class="leading-question">Brand isn&rsquo;t marketing &mdash; it&rsquo;s the cumulative weight of every choice made in the product. Where does yours actually start?</div>
-    <div class="section-title">A Brand Is Built from the Smallest Unit Up</div>
+    <h2 class="section-title">A Brand Is Built from the Smallest Unit Up</h2>
 
     <div class="quote-card">
       <div class="quote-text">&ldquo;If you have more than 300 people, it is not a workshop &mdash; <strong>it&rsquo;s a factory.</strong> And we are not in the business of factories.&rdquo;</div>
@@ -584,7 +528,7 @@
           <div class="fw-connector"></div>
         </div>
         <div class="fw-content">
-          <h4>The Brand Begins in the Stitch</h4>
+          <h3>The Brand Begins in the Stitch</h3>
           <p>One Kelly. 36 pieces of leather. One craftsman. 20+ hours. The saddle stitch &mdash; two needles, one thread, interlocking in both directions &mdash; can only be undone by cutting each stitch individually. Every piece of brand mystique traces back to this irreducible unit.</p>
         </div>
       </div>
@@ -594,7 +538,7 @@
           <div class="fw-connector"></div>
         </div>
         <div class="fw-content">
-          <h4>They Earned the Brand Before They Marketed It</h4>
+          <h3>They Earned the Brand Before They Marketed It</h3>
           <p>187 years before influencer drops. The brand wasn&rsquo;t engineered &mdash; it was the residue of consistent craft, decade after decade. Napoleonic nobility, then European royalty, then global elite. Reputation traveled because the product traveled.</p>
         </div>
       </div>
@@ -604,7 +548,7 @@
           <div class="fw-connector"></div>
         </div>
         <div class="fw-content">
-          <h4>The Brand Is Protected by the Pipeline</h4>
+          <h3>The Brand Is Protected by the Pipeline</h3>
           <p>No competitor trains artisans. So Herm&egrave;s built its own trade schools in rural France &mdash; 2+ years of training, zero experience required, 100% graduation rates. They&rsquo;re the only reason this craft still exists. No pipeline, no product, no brand.</p>
         </div>
       </div>
@@ -614,7 +558,7 @@
           <div class="fw-connector" style="background:transparent;"></div>
         </div>
         <div class="fw-content">
-          <h4>Scarcity Is the Brand&rsquo;s Natural Output</h4>
+          <h3>Scarcity Is the Brand&rsquo;s Natural Output</h3>
           <p>~120,000 Birkins and Kellys per year &mdash; not a marketing decision. It&rsquo;s the honest math of 20+ hours per bag and 5+ years of training per craftsman. The brand stays scarce because the craft refuses to scale faster than the people who make it.</p>
         </div>
       </div>
@@ -634,10 +578,10 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t2">
+  <div class="page" id="t2" tabindex="-1">
     <div class="section-number" style="color:var(--accent2);">02 &mdash; The Inheritance</div>
     <div class="leading-question">No single generation built Herm&egrave;s. Each added one timeless thing and refused to break the thread. What are you adding to something larger than yourself?</div>
-    <div class="section-title">Six Generations, Six Stones in the Cathedral</div>
+    <h2 class="section-title">Six Generations, Six Stones in the Cathedral</h2>
 
     <div class="quote-card gold">
       <div class="quote-text">&ldquo;Herm&egrave;s was absolutely the greatest company anyone could hope to work for. It wasn&rsquo;t even close. Either I got a job at Herm&egrave;s or I was going to <strong>leave this industry entirely.</strong>&rdquo;</div>
@@ -651,7 +595,7 @@
           <div class="fw-connector"></div>
         </div>
         <div class="fw-content">
-          <h4>Thierry (Gen 1, 1837) &mdash; Planted the Root</h4>
+          <h3>Thierry (Gen 1, 1837) &mdash; Planted the Root</h3>
           <p>Orphaned by the Napoleonic Wars. Apprenticed 16 years. Opened a harness shop in Paris and became the finest carriage outfitter for French nobility. The brand started as a reputation, not a logo.</p>
         </div>
       </div>
@@ -661,7 +605,7 @@
           <div class="fw-connector"></div>
         </div>
         <div class="fw-content">
-          <h4>&Eacute;mile (Gen 3) &mdash; Added the Bag</h4>
+          <h3>&Eacute;mile (Gen 3) &mdash; Added the Bag</h3>
           <p>Visited Ford&rsquo;s assembly lines during WWI and chose <em>not</em> to copy them. Brought the zipper to France. Introduced handbags as an accessory to saddles &mdash; accidentally creating the ancestor of the Birkin.</p>
         </div>
       </div>
@@ -671,7 +615,7 @@
           <div class="fw-connector"></div>
         </div>
         <div class="fw-content">
-          <h4>Robert Dumas (Gen 4) &mdash; Added the Symbols</h4>
+          <h3>Robert Dumas (Gen 4) &mdash; Added the Symbols</h3>
           <p>Created silk scarves in 1937. Hired theater designers for windows. Made the Orange Box iconic (it was just the only paper they could get during the war). Renamed the bag after Grace Kelly. The brand acquired its visual grammar.</p>
         </div>
       </div>
@@ -681,7 +625,7 @@
           <div class="fw-connector"></div>
         </div>
         <div class="fw-content">
-          <h4>Jean-Louis (Gen 5) &mdash; Defended the Soul</h4>
+          <h3>Jean-Louis (Gen 5) &mdash; Defended the Soul</h3>
           <p>Fired the consultants. Ran &ldquo;scarves with jeans&rdquo; campaigns to reposition the brand. Sketched the Birkin on a flight next to Jane Birkin. Grew revenue from ~$50M to $2B without breaking the thread.</p>
         </div>
       </div>
@@ -691,7 +635,7 @@
           <div class="fw-connector" style="background:transparent;"></div>
         </div>
         <div class="fw-content">
-          <h4>Axel &amp; Pierre-Alexis (Gen 6) &mdash; Defended the Brand</h4>
+          <h3>Axel &amp; Pierre-Alexis (Gen 6) &mdash; Defended the Brand</h3>
           <p>Repelled Arnault&rsquo;s hostile takeover. Locked 50.2% of equity into a 20-year vehicle. Scaled handcraft to 7,000 artisans, $14B revenue, 44% operating margins &mdash; and refused to be the generation that diluted what they were handed.</p>
         </div>
       </div>
@@ -711,10 +655,10 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t3">
+  <div class="page" id="t3" tabindex="-1">
     <div class="section-number" style="color:var(--accent3);">03 &mdash; The Refusal</div>
     <div class="leading-question">Every brand erodes one shortcut at a time. Where are you trading future brand for present revenue?</div>
-    <div class="section-title">The Brand Is the Discipline to Say No</div>
+    <h2 class="section-title">The Brand Is the Discipline to Say No</h2>
 
     <div class="quote-card earth">
       <div class="quote-text">&ldquo;Every decision we make has got some trade-off. <strong>You have to pick your fight.</strong> I&rsquo;m always disappointed when someone says we do everything at the same time. That doesn&rsquo;t happen in real life.&rdquo;</div>
@@ -724,17 +668,17 @@
     <div class="talk-points">
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F6AB;</div>
-        <h4>No Consultants, No Celebrities, No Licensing</h4>
+        <h3>No Consultants, No Celebrities, No Licensing</h3>
         <p>Consultants told them to outsource production and lower prices. Herm&egrave;s wrote &ldquo;no consultants&rdquo; into policy. They don&rsquo;t pay endorsements &mdash; celebrities pay full price. No licensing deals. Marketing spend: 4.5% of revenue vs. LVMH&rsquo;s 12%. Every &ldquo;no&rdquo; compounds.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F3AD;</div>
-        <h4>They Don&rsquo;t Chase Trends, They Outlast Them</h4>
+        <h3>They Don&rsquo;t Chase Trends, They Outlast Them</h3>
         <p>Every other luxury house descended from fashion. Herm&egrave;s descended from harnesses. They make timeless objects that coexist alongside fashion without participating in it. A brand built on trend dies with the trend; theirs is built to be inherited.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F310;</div>
-        <h4>The Rate-Limited Flywheel</h4>
+        <h3>The Rate-Limited Flywheel</h3>
         <p>Amazon&rsquo;s flywheel maximizes cycles. Herm&egrave;s&rsquo;s deliberately slows them. Production grows 7% a year. They sit on $10B in cash because the constraint isn&rsquo;t capital &mdash; more money can&rsquo;t make artisans faster, and they refuse to dilute the brand to deploy it.</p>
       </div>
     </div>
@@ -745,7 +689,7 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- ACT II DIVIDER -->
   <!-- ═══════════════════════════════════════ -->
-  <div class="full-quote" id="act2">
+  <div class="full-quote" id="act2" tabindex="-1">
     <div class="fq-attr" style="margin-bottom: 1.25rem;">Act II</div>
     <blockquote>The Battle</blockquote>
     <p style="margin-top: 1.75rem; color: var(--muted); font-style: italic; font-family: 'Playfair Display', serif; font-size: clamp(1rem, 2.2vh, 1.3rem); max-width: 640px; line-height: 1.5;">What it took to defend, in 25 years, what six generations built over 162.</p>
@@ -766,10 +710,10 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t4">
+  <div class="page" id="t4" tabindex="-1">
     <div class="section-number" style="color:var(--accent4);">04 &mdash; The Stealth Raid</div>
     <div class="leading-question">A brand worth building is a brand worth taking. October 2010 was the moment Herm&egrave;s discovered just how worth taking they had become.</div>
-    <div class="section-title">When LVMH Came for the Brand</div>
+    <h2 class="section-title">When LVMH Came for the Brand</h2>
 
     <div class="quote-card cream">
       <div class="quote-text">&ldquo;If you put a snake in my bed, <strong>don&rsquo;t expect me to love you.</strong>&rdquo;</div>
@@ -779,17 +723,17 @@
     <div class="talk-points">
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F3AD;</div>
-        <h4>The Stealth Mechanism</h4>
+        <h3>The Stealth Mechanism</h3>
         <p>Over two years, LVMH quietly accumulated 17.1% of Herm&egrave;s through cash-settled equity swaps routed across multiple banks. The structure required no disclosure until settled. October 23, 2010: Arnault reveals the position publicly. The family wakes up to find their largest competitor on the cap table.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x26A0;&#xFE0F;</div>
-        <h4>What Was Actually at Stake</h4>
+        <h3>What Was Actually at Stake</h3>
         <p>LVMH&rsquo;s playbook is brand absorption: scale production, expand SKUs, license aggressively, extract cash. A minority influence would have been enough. The family understood &mdash; if Arnault got in, the brand they had guarded for 173 years would be dead in ten.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F3AF;</div>
-        <h4>The Diplomatic Threat</h4>
+        <h3>The Diplomatic Threat</h3>
         <p>Arnault&rsquo;s public posture was polite but unmistakable: &ldquo;Herm&egrave;s can be an even rarer and greater quality business if they ever wanted to work with us.&rdquo; Translation: I&rsquo;m here. I&rsquo;m staying. And I know exactly what I&rsquo;m holding.</p>
       </div>
     </div>
@@ -808,10 +752,10 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t5">
+  <div class="page" id="t5" tabindex="-1">
     <div class="section-number" style="color:var(--accent5);">05 &mdash; The Lockbox</div>
     <div class="leading-question">When the predator is at the door, what would you give up to keep what you&rsquo;ve built? The family chose: liquidity, optionality, even the right to sell their own shares.</div>
-    <div class="section-title">H51 &mdash; The 20-Year Family Pact</div>
+    <h2 class="section-title">H51 &mdash; The 20-Year Family Pact</h2>
 
     <div class="quote-card saddle">
       <div class="quote-text">&ldquo;We are not just shareholders. <strong>We are stewards.</strong> Our job is to pass it on stronger, not to optimize it.&rdquo;</div>
@@ -825,7 +769,7 @@
           <div class="fw-connector"></div>
         </div>
         <div class="fw-content">
-          <h4>December 2010 &mdash; The Pact</h4>
+          <h3>December 2010 &mdash; The Pact</h3>
           <p>Within weeks of Arnault&rsquo;s disclosure, 50+ family members across the three main branches signed a binding agreement. They pooled 50.2% of Herm&egrave;s shares into H51 &mdash; a non-listed Luxembourg vehicle. Locked for 20 years. Cannot be sold, traded, or pledged. The brand was no longer for sale at any price.</p>
         </div>
       </div>
@@ -835,7 +779,7 @@
           <div class="fw-connector"></div>
         </div>
         <div class="fw-content">
-          <h4>2013 &mdash; The Regulator Steps In</h4>
+          <h3>2013 &mdash; The Regulator Steps In</h3>
           <p>The French market regulator (AMF) opened an investigation, then fined LVMH &euro;8M for using cash-settled equity swaps to evade disclosure rules. The fine was small. The signal was not: France itself was now on the brand&rsquo;s side.</p>
         </div>
       </div>
@@ -845,7 +789,7 @@
           <div class="fw-connector" style="background:transparent;"></div>
         </div>
         <div class="fw-content">
-          <h4>September 2014 &mdash; Arnault Retreats</h4>
+          <h3>September 2014 &mdash; Arnault Retreats</h3>
           <p>Cornered legally and politically, LVMH was forced to distribute its Herm&egrave;s shares to its own shareholders. Four years after the raid began, Arnault was gone. The family didn&rsquo;t just keep the brand &mdash; they made it permanently unacquirable.</p>
         </div>
       </div>
@@ -865,10 +809,10 @@
 
   <div class="divider"></div>
 
-  <div class="page" id="t6">
+  <div class="page" id="t6" tabindex="-1">
     <div class="section-number" style="color:var(--accent);">06 &mdash; The Asset</div>
     <div class="leading-question">Buildings depreciate. Patents expire. Processes get copied. Brand, defended properly, compounds forever &mdash; what asset are you actually building?</div>
-    <div class="section-title">The Brand Is the Only Thing That Compounds Without Limit</div>
+    <h2 class="section-title">The Brand Is the Only Thing That Compounds Without Limit</h2>
 
     <div class="quote-card">
       <div class="quote-text">&ldquo;By adopting art as a critical piece of the bundle, it enables you to <strong>completely disconnect from any evaluation of value.</strong> The second component is priceless.&rdquo;</div>
@@ -878,17 +822,17 @@
     <div class="talk-points">
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F4C8;</div>
-        <h4>$200B Valuation on $14B in Revenue</h4>
+        <h3>$200B Valuation on $14B in Revenue</h3>
         <p>The product accounts for a sliver of what Herm&egrave;s is worth. The rest is brand equity made visible &mdash; the only intangible asset markets price as if it were a perpetual annuity. Build it once, defend it forever, and the math is unlike anything else in business.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F3AF;</div>
-        <h4>Brand Inverts the Demand Curve</h4>
+        <h3>Brand Inverts the Demand Curve</h3>
         <p>Normal goods: higher price drops demand. Birkin: higher price raises it. Brand creates demand that demand itself can&rsquo;t satisfy. The Birkin doubled in real terms over 40 years and is still priced below clearing &mdash; the surplus left on the table compounds back into mystique.</p>
       </div>
       <div class="talk-point">
         <div class="talk-point-icon">&#x1F9F5;</div>
-        <h4>The Unbundleable Bundle</h4>
+        <h3>The Unbundleable Bundle</h3>
         <p>Craft, exclusivity, heritage, service, place, soul &mdash; all at once. LV has brand without craft. Supreme has exclusivity without heritage. Independent artisans have craft without brand. Nobody else can assemble the full bundle, and the bundle is the moat.</p>
       </div>
     </div>
@@ -899,106 +843,21 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- CLOSING -->
   <!-- ═══════════════════════════════════════ -->
-  <div class="closing" id="close">
+  <div class="closing" id="close" tabindex="-1">
     <blockquote style="font-family:'Playfair Display',serif; font-size:clamp(1.5rem,3.5vw,2.5rem); font-weight:700; color:#fff; max-width:800px; text-align:center; line-height:1.4;">
       &ldquo;What can we make with our hands here in this atelier that will interest our clients today?&rdquo;
     </blockquote>
     <p style="color:var(--muted); margin-top:1.5rem; font-size:0.85rem; letter-spacing:0.15em; text-transform:uppercase;">&Eacute;mile Herm&egrave;s, circa 1920</p>
   </div>
 
+  </main>
+
   <footer>
     <p>Source: <a href="https://www.youtube.com/watch?v=Sz1RvCBIabg" target="_blank">Acquired &mdash; Season 14, Episode 2: Herm&egrave;s</a></p>
     <p style="margin-top:0.5rem;">All quotes attributed to their respective speakers as discussed on Acquired</p>
   </footer>
 
-  <script>
-    // Sections for navigation
-    function playVideo() {
-      const container = document.getElementById('heroVideo');
-      container.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/GQjivZw7Weg?autoplay=1&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&controls=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-    }
 
-    const pages = [
-      { id: 'hero', label: 'Intro' },
-      { id: 'act1', label: 'Act I' },
-      { id: 't1-quote', label: '' },
-      { id: 't1', label: '1. The Origin' },
-      { id: 't2-quote', label: '' },
-      { id: 't2', label: '2. The Inheritance' },
-      { id: 't3-quote', label: '' },
-      { id: 't3', label: '3. The Refusal' },
-      { id: 'act2', label: 'Act II' },
-      { id: 't4-quote', label: '' },
-      { id: 't4', label: '4. The Stealth Raid' },
-      { id: 't5-quote', label: '' },
-      { id: 't5', label: '5. The Lockbox' },
-      { id: 't6-quote', label: '' },
-      { id: 't6', label: '6. The Asset' },
-      { id: 'close', label: 'Close' },
-    ];
-
-    let currentPage = 0;
-
-    // Arrow key navigation
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        if (currentPage < pages.length - 1) {
-          currentPage++;
-          document.getElementById(pages[currentPage].id).scrollIntoView({ behavior: 'smooth' });
-        }
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        if (currentPage > 0) {
-          currentPage--;
-          document.getElementById(pages[currentPage].id).scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    });
-
-    // Nav dots (only for labeled pages)
-    const nav = document.getElementById('navDots');
-    pages.forEach((s, i) => {
-      if (!s.label) return;
-      const dot = document.createElement('button');
-      dot.className = 'nav-dot';
-      dot.title = s.label;
-      dot.dataset.target = s.id;
-      dot.dataset.index = i;
-      dot.addEventListener('click', () => {
-        currentPage = i;
-        document.getElementById(s.id).scrollIntoView({ behavior: 'smooth' });
-      });
-      nav.appendChild(dot);
-    });
-
-    // Track active section on scroll
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const idx = pages.findIndex(p => p.id === entry.target.id);
-          if (idx !== -1) currentPage = idx;
-          document.querySelectorAll('.nav-dot').forEach(d => d.classList.remove('active'));
-          const dot = document.querySelector(`.nav-dot[data-target="${entry.target.id}"]`);
-          if (dot) dot.classList.add('active');
-        }
-      });
-    }, { threshold: 0.3 });
-
-    pages.forEach(s => {
-      const el = document.getElementById(s.id);
-      if (el) observer.observe(el);
-    });
-
-    // Fade arrow hint after first navigation
-    let hintShown = true;
-    document.addEventListener('keydown', () => {
-      if (hintShown) {
-        document.getElementById('arrowHint').style.opacity = '0';
-        hintShown = false;
-      }
-    }, { once: false });
-  </script>
 
 </body>
 </html>

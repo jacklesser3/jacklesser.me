@@ -127,74 +127,11 @@
       .fish, .water-bg::before, .water-bg::after { animation: none !important; }
     }
 
-    /* ─── HOME LINK ─── */
-    .home-link {
-      position: fixed;
-      top: 1.25rem;
-      left: 1.25rem;
-      z-index: 1000;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.7rem 1rem;
-      border: 1px solid rgba(255,255,255,0.10);
-      border-radius: 999px;
-      background: rgba(10,14,18,0.78);
-      color: var(--white);
-      text-decoration: none;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      backdrop-filter: blur(12px);
-      transition: border-color 0.3s, color 0.3s, transform 0.3s;
-    }
 
-    .home-link:hover {
-      color: var(--accent);
-      border-color: rgba(143,180,200,0.45);
-      transform: translateY(-1px);
-    }
 
-    /* ─── NAV DOTS ─── */
-    .nav-dots {
-      position: fixed;
-      right: 1.5rem;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      z-index: 100;
-    }
 
-    .nav-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.15);
-      cursor: pointer;
-      transition: all 0.3s;
-      border: none;
-    }
 
-    .nav-dot:hover, .nav-dot.active {
-      background: var(--accent);
-      transform: scale(1.5);
-    }
 
-    .arrow-hint {
-      position: fixed;
-      bottom: 1.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.7rem;
-      color: rgba(255,255,255,0.18);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      z-index: 100;
-      transition: opacity 0.5s;
-    }
 
     /* ─── VIEWPORT SECTIONS ─── */
     .vp {
@@ -508,19 +445,14 @@
         min-height: 100dvh;
         padding: 4rem 1.25rem 3rem;
       }
-      .home-link {
-        top: 0.875rem;
-        left: 0.875rem;
-        padding: 0.5rem 0.75rem;
-        font-size: 0.62rem;
-      }
       .hero-meta { gap: 1.25rem; font-size: 0.68rem; }
       .opener-block { padding-left: 1.1rem; font-size: 1.1rem; }
       .pullquote { padding-left: 1.1rem; font-size: 1rem; }
       footer { padding: 2.5rem 1.25rem; }
-      .nav-dots { right: 0.75rem; }
     }
   </style>
+  <link rel="stylesheet" href="/editorial-accessibility.css" />
+  <script src="/editorial-video.js" defer></script>
 </head>
 <body>
 
@@ -548,15 +480,24 @@
     <div class="fish fish-8"><svg viewBox="0 0 120 50"><use href="#fish-shape"/></svg></div>
   </div>
 
-  <a class="home-link" href="/">&#8592; Home</a>
+  <nav class="editorial-nav" aria-label="Article contents">
+    <a href="/">&#8592; Home</a>
+    <a href="#hero">Intro</a>
+    <a href="#opener">Parable</a>
+    <a href="#t1">I. The Two Fish</a>
+    <a href="#t2">II. Main Character</a>
+    <a href="#t3">III. Real Education</a>
+    <a href="#t4">IV. Supermarket &amp; Traffic</a>
+    <a href="#t5">V. Everyone Worships</a>
+    <a href="#close">Close</a>
+  </nav>
 
-  <nav class="nav-dots" id="navDots"></nav>
-  <div class="arrow-hint" id="arrowHint">&larr; &rarr; arrow keys to navigate</div>
+  <main>
 
   <!-- ═══════════════════════════════════════ -->
   <!-- HERO -->
   <!-- ═══════════════════════════════════════ -->
-  <section class="vp hero" id="hero">
+  <section class="vp hero" id="hero" tabindex="-1">
     <div class="vp-inner" style="text-align:center;">
       <div class="hero-label">Mindware &mdash; A Timeless Reflection</div>
       <h1>This Is Water</h1>
@@ -568,11 +509,11 @@
       </div>
       <div class="hero-video" id="heroVideo">
         <img class="video-thumb" src="/this-is-water-thumbnail.jpg" alt="This Is Water &mdash; How to Think, Not What to Think" />
-        <div class="video-overlay" onclick="playVideo()">
-          <div class="play-btn">
+        <button type="button" class="video-overlay" aria-label="Play This Is Water &mdash; David Foster Wallace" data-video="UQIJpGvoztQ">
+          <span class="play-btn" aria-hidden="true">
             <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M6.5 3.5L16 10L6.5 16.5V3.5Z" fill="#8fb4c8"/></svg>
-          </div>
-        </div>
+          </span>
+        </button>
       </div>
     </div>
   </section>
@@ -582,7 +523,7 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- OPENER: THE PARABLE -->
   <!-- ═══════════════════════════════════════ -->
-  <section class="vp" id="opener">
+  <section class="vp" id="opener" tabindex="-1">
     <div class="vp-inner">
       <div class="opener-block">
         <p>Two young fish are swimming along when they pass an older fish going the other way. He nods and says, &ldquo;Morning, boys. How&rsquo;s the water?&rdquo;</p>
@@ -597,7 +538,7 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- I. THE TWO FISH -->
   <!-- ═══════════════════════════════════════ -->
-  <section class="vp" id="t1">
+  <section class="vp" id="t1" tabindex="-1">
     <div class="vp-inner">
       <div class="section-numeral">I</div>
       <h2 class="section-h">The Two Fish</h2>
@@ -616,7 +557,7 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- II. MAIN CHARACTER SYNDROME -->
   <!-- ═══════════════════════════════════════ -->
-  <section class="vp" id="t2">
+  <section class="vp" id="t2" tabindex="-1">
     <div class="vp-inner">
       <div class="section-numeral">II</div>
       <h2 class="section-h">Main Character Syndrome</h2>
@@ -635,7 +576,7 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- III. THE REAL VALUE OF A REAL EDUCATION -->
   <!-- ═══════════════════════════════════════ -->
-  <section class="vp" id="t3">
+  <section class="vp" id="t3" tabindex="-1">
     <div class="vp-inner">
       <div class="section-numeral">III</div>
       <h2 class="section-h">The Real Value of a Real Education</h2>
@@ -654,7 +595,7 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- IV. THE SUPERMARKET AND THE TRAFFIC JAM -->
   <!-- ═══════════════════════════════════════ -->
-  <section class="vp" id="t4">
+  <section class="vp" id="t4" tabindex="-1">
     <div class="vp-inner">
       <div class="section-numeral">IV</div>
       <h2 class="section-h">The Supermarket and the Traffic Jam</h2>
@@ -673,7 +614,7 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- V. EVERYONE WORSHIPS SOMETHING -->
   <!-- ═══════════════════════════════════════ -->
-  <section class="vp" id="t5">
+  <section class="vp" id="t5" tabindex="-1">
     <div class="vp-inner">
       <div class="section-numeral">V</div>
       <h2 class="section-h">Everyone Worships Something</h2>
@@ -694,7 +635,7 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- CLOSING -->
   <!-- ═══════════════════════════════════════ -->
-  <section class="vp closing" id="close">
+  <section class="vp closing" id="close" tabindex="-1">
     <div class="vp-inner" style="text-align:center;">
       <blockquote>
         <em>This is water.</em><br>
@@ -707,85 +648,14 @@
   <!-- ═══════════════════════════════════════ -->
   <!-- FOOTER -->
   <!-- ═══════════════════════════════════════ -->
+  </main>
+
   <footer>
     <p>Source: <a href="https://open.spotify.com/episode/4yNz82ya3VhwT9ntGiAX9D" target="_blank">Mindware &mdash; This Is Water</a></p>
     <p style="margin-top:0.5rem;">David Foster Wallace &mdash; Kenyon College commencement address, May 21, 2005</p>
   </footer>
 
-  <script>
-    function playVideo() {
-      const container = document.getElementById('heroVideo');
-      container.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/UQIJpGvoztQ?autoplay=1&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&controls=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-    }
 
-    const pages = [
-      { id: 'hero', label: 'Intro' },
-      { id: 'opener', label: 'Parable' },
-      { id: 't1', label: 'I. The Two Fish' },
-      { id: 't2', label: 'II. Main Character' },
-      { id: 't3', label: 'III. Real Education' },
-      { id: 't4', label: 'IV. Supermarket & Traffic' },
-      { id: 't5', label: 'V. Everyone Worships' },
-      { id: 'close', label: 'Close' },
-    ];
-
-    let currentPage = 0;
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        if (currentPage < pages.length - 1) {
-          currentPage++;
-          document.getElementById(pages[currentPage].id).scrollIntoView({ behavior: 'smooth' });
-        }
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        if (currentPage > 0) {
-          currentPage--;
-          document.getElementById(pages[currentPage].id).scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    });
-
-    const nav = document.getElementById('navDots');
-    pages.forEach((s, i) => {
-      const dot = document.createElement('button');
-      dot.className = 'nav-dot';
-      dot.title = s.label;
-      dot.dataset.target = s.id;
-      dot.dataset.index = i;
-      dot.addEventListener('click', () => {
-        currentPage = i;
-        document.getElementById(s.id).scrollIntoView({ behavior: 'smooth' });
-      });
-      nav.appendChild(dot);
-    });
-
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const idx = pages.findIndex(p => p.id === entry.target.id);
-          if (idx !== -1) currentPage = idx;
-          document.querySelectorAll('.nav-dot').forEach(d => d.classList.remove('active'));
-          const dot = document.querySelector(`.nav-dot[data-target="${entry.target.id}"]`);
-          if (dot) dot.classList.add('active');
-        }
-      });
-    }, { threshold: 0.3 });
-
-    pages.forEach(s => {
-      const el = document.getElementById(s.id);
-      if (el) observer.observe(el);
-    });
-
-    let hintShown = true;
-    document.addEventListener('keydown', () => {
-      if (hintShown) {
-        document.getElementById('arrowHint').style.opacity = '0';
-        hintShown = false;
-      }
-    }, { once: false });
-  </script>
 
 </body>
 </html>

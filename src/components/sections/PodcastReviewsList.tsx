@@ -58,10 +58,10 @@ export function PodcastReviewsList({ reviews }: { reviews: PodcastReview[] }) {
   return (
     <>
       <div className="mb-8 sm:mb-10">
-        <p className="text-[0.65rem] font-medium uppercase tracking-[0.36em] text-[rgba(184,137,90,0.6)]">
+        <p className="text-sm font-medium uppercase tracking-[0.36em] text-[var(--color-accent-ember)]">
           Browse Episodes
         </p>
-        <div className="mt-4 rounded-xl border border-white/[0.08] bg-[rgba(9,9,12,0.55)] backdrop-blur-[12px] transition focus-within:border-white/[0.16]">
+        <div className="mt-4 rounded-xl border border-white/[0.08] bg-[rgba(9,9,12,0.55)] backdrop-blur-[12px] transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--color-accent-ember)]">
           <label className="flex items-center gap-3 px-5 py-4">
             <svg
               width="18"
@@ -84,7 +84,7 @@ export function PodcastReviewsList({ reviews }: { reviews: PodcastReview[] }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search episodes…"
-              className="w-full bg-transparent text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none sm:text-base"
+              className="w-full bg-transparent text-base text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none sm:text-base"
               aria-label="Search episodes"
             />
           </label>
@@ -98,7 +98,7 @@ export function PodcastReviewsList({ reviews }: { reviews: PodcastReview[] }) {
                 key={option.key}
                 type="button"
                 onClick={() => setSort(option.key)}
-                className={`rounded-full border px-4 py-1.5 text-xs tracking-wide transition sm:text-[0.8rem] ${
+                className={`min-h-11 rounded-full border px-4 py-1.5 text-sm tracking-wide transition ${
                   active
                     ? "border-white bg-white text-[#09090c]"
                     : "border-white/[0.1] bg-[rgba(9,9,12,0.55)] text-[var(--color-text-secondary)] hover:border-white/[0.2] hover:text-[var(--color-text-primary)]"
@@ -112,26 +112,26 @@ export function PodcastReviewsList({ reviews }: { reviews: PodcastReview[] }) {
         </div>
       </div>
 
+      <p role="status" className="sr-only">{filtered.length} {filtered.length === 1 ? "episode" : "episodes"} found</p>
       {filtered.length > 0 ? (
         <div className="grid gap-5">
           {filtered.map((review, index) => (
-            <a
+            <article
               key={review.href}
-              href={review.href}
               className="group animate-fade-in rounded-xl border border-white/[0.08] bg-[rgba(9,9,12,0.55)] p-5 backdrop-blur-[12px] transition duration-300 hover:border-white/[0.14] hover:bg-[rgba(9,9,12,0.65)] sm:p-6 md:p-8"
               style={{ animationDelay: `${(index + 1) * 100}ms` }}
             >
               <div className="grid gap-4 md:grid-cols-[4rem_minmax(0,1fr)] md:gap-8">
-                <p className="text-[0.65rem] font-medium uppercase tracking-[0.36em] text-[var(--color-text-muted)]">
+                <p className="text-sm font-medium uppercase tracking-[0.36em] text-[var(--color-text-muted)]">
                   {review.number}
                 </p>
                 <div className="grid gap-5 md:grid-cols-[1fr_16rem] md:gap-6">
                   <div>
-                    <p className="text-[0.65rem] font-medium uppercase tracking-[0.3em] text-[rgba(184,137,90,0.7)]">
+                    <p className="text-sm font-medium uppercase tracking-[0.3em] text-[var(--color-accent-ember)]">
                       {review.subtitle}
                     </p>
                     <h3 className="mt-3 font-[family-name:var(--font-cormorant)] text-2xl leading-tight text-[var(--color-text-primary)] sm:text-3xl md:text-4xl">
-                      {review.title}
+                      <a href={review.href} className="underline decoration-1 underline-offset-4">{review.title}</a>
                     </h3>
                     <p className="mt-4 max-w-3xl text-[0.95rem] leading-7 text-[var(--color-text-secondary)] sm:mt-5 sm:text-base sm:leading-8">
                       {review.summary}
@@ -140,6 +140,7 @@ export function PodcastReviewsList({ reviews }: { reviews: PodcastReview[] }) {
                   {review.videoId ? (
                     <YouTubeEmbed
                       videoId={review.videoId}
+                      title={review.title}
                       thumbnail={review.thumbnail}
                       className="self-center rounded-lg border border-white/[0.08]"
                     />
@@ -152,7 +153,7 @@ export function PodcastReviewsList({ reviews }: { reviews: PodcastReview[] }) {
                   )}
                 </div>
               </div>
-            </a>
+            </article>
           ))}
         </div>
       ) : (

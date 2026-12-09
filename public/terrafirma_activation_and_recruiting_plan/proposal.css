@@ -45,7 +45,7 @@ img { display: block; width: 100%; height: auto; }
 
 .masthead { position: sticky; top: 0; z-index: 3; background: var(--ink); border-bottom: 1px solid var(--line); }
 .masthead-inner { min-height: 71px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brandmark { flex: 0 0 auto; width: 154px; }
+.brandmark { display: inline-flex; align-items: center; min-height: 44px; flex: 0 0 auto; width: 154px; }
 .brandmark img { filter: brightness(0) invert(1); }
 nav { display: flex; flex-wrap: wrap; gap: 8px clamp(12px, 2.5vw, 30px); }
 nav a { text-decoration: none; white-space: nowrap; font-size: .83rem; }

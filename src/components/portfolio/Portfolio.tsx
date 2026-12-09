@@ -207,8 +207,10 @@ export default function Portfolio() {
     <ScrollFlow />
     <PortfolioNavigation />
     <noscript><style>{`#jack-portfolio.jp-refined .jp-nav { position: relative; opacity: 1; transform: none; pointer-events: auto; }`}</style></noscript>
-    <section className="jp-intro" id="jp-top" tabIndex={-1}><div><h1>Vibes<br /><span className="jp-title-second">Architecture.</span></h1></div><div className="jp-lead"><p>I design experiences that bring people together and create media that helps ideas travel.</p><a href="#jp-work">See my work ↓</a></div></section>
-    <div className="jp-cover"><img src={photos["Peru 2026"][1].src} alt="Warm light on snow-covered mountains in Peru" fetchPriority="high" width="1800" height="1200" /><div className="jp-cover-overlay"><div className="jp-cover-title">Create the feeling.<br />Capture the moment.<br />Share with the world.</div></div></div>
+    <div className="jp-hero">
+      <section className="jp-intro" id="jp-top" tabIndex={-1}><div><h1>Vibes<br /><span className="jp-title-second">Architecture.</span></h1></div><div className="jp-lead"><p>I design experiences that bring people together and create media that helps ideas travel.</p><a href="#jp-work">See my work ↓</a></div></section>
+      <div className="jp-cover"><img src={photos["Peru 2026"][1].src} alt="Warm light on snow-covered mountains in Peru" fetchPriority="high" width="1800" height="1200" /><div className="jp-cover-overlay"><div className="jp-cover-title">Create the feeling.<br />Capture the moment.<br />Share with the world.</div></div></div>
+    </div>
     <section className="jp-section" id="jp-pillars"><div className="jp-section-head"><div><div className="jp-eyebrow">How I approach the work</div><h2>It starts with how it feels.</h2></div></div><div className="jp-pillars">{pillars.map(pillar => <article key={pillar.name}><div className="jp-pillar-number">{pillar.number}</div><h3>{pillar.name}</h3><div className="jp-pillar-subtitle">{pillar.subtitle}</div><p>{pillar.text}</p><Link className="jp-pillar-link" href={pillar.href}>{pillar.action}</Link></article>)}</div></section>
     <section className="jp-section jp-capture" id="jp-photography"><div className="jp-section-head"><div><h2>Produced locally.</h2></div><span className="jp-gallery-context">People, places, and moments I’ve photographed.</span></div><PhotoMosaic /></section>
     <section className="jp-media" id="jp-channels"><div className="jp-media-intro"><div className="jp-media-top"><h2>Distributed globally.</h2></div></div>

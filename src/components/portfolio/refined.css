@@ -60,6 +60,14 @@
 #jack-portfolio.jp-refined .jp-nav:focus-within { transition: none; }
 #jack-portfolio.jp-refined :is(#jp-work, #jp-about) { scroll-margin-top: 6rem; }
 
+#jack-portfolio.jp-refined .jp-hero {
+  display: grid;
+  grid-template-rows: auto minmax(min-content, 1fr);
+  min-block-size: 100svh;
+  min-block-size: 100dvh;
+  padding-block-end: clamp(1rem, 4svh, 3rem);
+}
+
 #jack-portfolio.jp-refined .jp-intro { padding-inline: 3%; }
 
 #jack-portfolio.jp-refined .jp-cover {

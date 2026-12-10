@@ -16,15 +16,15 @@ endobj
 endobj
 3 0 obj
 <<
-/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 21 0 R 22 0 R 23 0 R 24 0 R ]
-/Contents 8 0 R
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R ]
+/Contents 12 0 R
 /MediaBox [ 0 0 612 792 ]
 /Parent 2 0 R
 /Resources <<
-/Font 9 0 R
+/Font 13 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 /XObject <<
-/FormXob.0137d04d265f4cf366ece5d1481c9d0e 19 0 R
+/FormXob.0137d04d265f4cf366ece5d1481c9d0e 23 0 R
 >>
 >>
 /Rotate 0
@@ -87,7 +87,59 @@ endobj
 endobj
 8 0 obj
 <<
-/Length 23166
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057imagineifnashville\056com\057)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 313.6238 505.1 385.1462 515.1 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+9 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057imagineifnashville\056com\057)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 177.0662 479.5 223.0886 489.5 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+10 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057imagineifnashville\056com\057)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 330.719 423.4 376.7414 433.4 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+11 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057imagineifnashville\056com\057)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 482.0258 353.5 528.0482 363.5 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+12 0 obj
+<<
+/Length 23878
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -138,7 +190,7 @@ BT 1 0 0 1 0 33 Tm /F3+0 12 Tf 15 TL (I design experiences that bring) Tj T* (pe
 Q
 Q
 .282353 .403922 .513725 rg
-BT 1 0 0 1 38 658 Tm /F3+0 9 Tf 10.8 TL (AUSTIN, TX) Tj T* ET
+BT 1 0 0 1 38 658 Tm /F3+0 9.5 Tf 11.4 TL (AUSTIN, TX) Tj T* ET
 .105882 .160784 .235294 rg
 BT 1 0 0 1 38 643 Tm /F3+0 9.5 Tf 11.4 TL (Open to relocation) Tj T* ET
 .105882 .160784 .235294 rg
@@ -152,8 +204,6 @@ BT 1 0 0 1 405 643 Tm /F3+0 9.5 Tf 11.4 TL (jacklesser.me) Tj T* ET
 .823529 .858824 .894118 RG
 .6 w
 n 38 629 m 574 629 l S
-q
-1 0 0 0.89 0 69.1900 cm
 q
 .093673 0 0 -0.093673 38 622.0994 cm
 0 0 0 rg
@@ -187,251 +237,173 @@ n 96.9 0 m 43.47 0 0 43.58 0 97.15 c 0 150.72 43.47 194.29 96.9 194.29 c 150.33 
 f*
 Q
 q
-BT 1 0 0 1 38 613 Tm 3 Tr /F3+0 11 Tf 13.2 TL (Bitcoin Park) Tj ET
+BT 1 0 0 1 38 613 Tm 3 Tr /F3+0 10.2 Tf 12.24 TL (Bitcoin Park) Tj ET
 Q
 .380392 .443137 .517647 rg
-BT 1 0 0 1 506.944 614 Tm /F3+0 8 Tf 9.6 TL (Apr 2025 - Present) Tj T* ET
-q
-1 0 0 1 38 583.5 cm
-q
-BT 1 0 0 1 0 3 Tm 13.5 TL .105882 .160784 .235294 rg /F3+0 10.5 Tf 13.5 TL (General Manager, Austin | Operations Lead & Chief of Staff) Tj T* ET
-Q
-Q
-q
-1 0 0 1 38 549.5 cm
-q
+BT 1 0 0 1 498.562 613 Tm /F3+0 9 Tf 10.8 TL (Apr 2025 - Present) Tj T* ET
 .105882 .160784 .235294 rg
-BT 1 0 0 1 0 17.5 Tm /F3+0 10.5 Tf 14 TL (Bitcoin Park is a community hub in Austin and Nashville that hosts summits, runs local programs, and produces) Tj T* (media on AI, energy, and Bitcoin.) Tj T* ET
-Q
-Q
-q
-1 0 0 .955 0 24.0975 cm
-q
-1 0 0 1 0 54.6 cm
-.282353 .403922 .513725 rg
-BT 1 0 0 1 46 480.9 Tm /F3+0 10.5 Tf 12.6 TL (Event Strategy & Operations) Tj T* ET
-.282353 .403922 .513725 rg
-BT 1 0 0 1 50 464.9 Tm /F3+0 9.2 Tf 11.04 TL (\001) Tj T* ET
-q
-1 0 0 1 62 448.3 cm
-q
+BT 1 0 0 1 38 590 Tm /F3+0 10.2 Tf 12.24 TL (General Manager, Austin | Operations Lead & Chief of Staff) Tj T* ET
 .105882 .160784 .235294 rg
-BT 1 0 0 1 0 16.1 Tm /F3+0 10.5 Tf 13.3 TL (Delivered six Austin and Nashville summits in 2026 \(250 attendees on average\), owning guest experience.) Tj T* 98 Tz (Managed budgets and vendors for all Austin experiences, with total spending 22% below the combined budget.) Tj T* ET
-Q
-Q
-.282353 .403922 .513725 rg
-BT 1 0 0 1 50 451.6 Tm /F3+0 9.2 Tf 11.04 TL (\001) Tj T* ET
-.282353 .403922 .513725 rg
-BT 1 0 0 1 50 435.3 Tm /F3+0 9.2 Tf 11.04 TL (\001) Tj T* ET
-q
-1 0 0 1 62 432 cm
-q
+BT 1 0 0 1 38 575 Tm /F3+0 10.2 Tf 12.24 TL (Bitcoin Park is a community hub in Austin and Nashville that hosts summits, runs local programs, and produces media) Tj T* ET
 .105882 .160784 .235294 rg
-BT 1 0 0 1 0 2.8 Tm /F3+0 10.5 Tf 13.3 TL (Led a 15-person production team across two stages at Imagine IF 2026, which drew 1,000+ attendees.) Tj T* ET
-Q
-Q
+BT 1 0 0 1 38 563.2 Tm /F3+0 10.2 Tf 12.24 TL (on AI, energy, and Bitcoin.) Tj T* ET
 .282353 .403922 .513725 rg
-BT 1 0 0 1 50 419 Tm /F3+0 9.2 Tf 11.04 TL (\001) Tj T* ET
-q
-1 0 0 1 62 415.7 cm
-q
-.105882 .160784 .235294 rg
-BT 1 0 0 1 0 2.8 Tm /F3+0 10.5 Tf 13.3 TL (Owned the agenda and speaker logistics, working with U.S. senators, capital allocators, entrepreneurs,) Tj T* (and public company CEOs at Imagine IF.) Tj T* ET
-Q
-Q
-Q
-q
-1 0 0 1 0 25 cm
+BT 1 0 0 1 46 547.7 Tm /F3+0 10.2 Tf 12.24 TL (Event Strategy & Operations) Tj T* ET
 .282353 .403922 .513725 rg
-BT 1 0 0 1 50 419 Tm /F3+0 9.2 Tf 11.04 TL (\001) Tj T* ET
-q
-1 0 0 1 62 415.7 cm
-q
+BT 1 0 0 1 50 534.7 Tm /F3+0 8.6 Tf 10.32 TL (\001) Tj T* ET
 .105882 .160784 .235294 rg
-BT 1 0 0 1 0 2.8 Tm /F3+0 10.5 Tf 13.3 TL (Built the structure and programming for the AI Hack for Freedom series, a quarterly hackathon pairing) Tj T* (global human rights activists with open source developers.) Tj T* ET
-Q
-Q
-Q
-q
-1 0 0 1 0 27.6 cm
+BT 1 0 0 1 62 534.7 Tm /F3+0 10.2 Tf 12.24 TL (Delivered six Austin and Nashville summits in 2026 \(250 attendees on average\), owning guest experience.) Tj T* ET
 .282353 .403922 .513725 rg
-BT 1 0 0 1 46 386.4 Tm /F3+0 10.5 Tf 12.6 TL (Marketing & Design) Tj T* ET
+BT 1 0 0 1 50 520.9 Tm /F3+0 8.6 Tf 10.32 TL (\001) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 62 520.9 Tm /F3+0 10.2 Tf 12.24 TL (Managed budgets and vendors for all Austin experiences, with total spending 22% below the combined budget.) Tj T* ET
 .282353 .403922 .513725 rg
-BT 1 0 0 1 50 370.4 Tm /F3+0 9.2 Tf 11.04 TL (\001) Tj T* ET
-q
-1 0 0 1 62 367.1 cm
-q
+BT 1 0 0 1 50 507.1 Tm /F3+0 8.6 Tf 10.32 TL (\001) Tj T* ET
 .105882 .160784 .235294 rg
-BT 1 0 0 1 0 2.8 Tm /F3+0 10.5 Tf 13.3 TL (Designed and launched websites and digital campaigns for Imagine IF and Bitcoin Park signature summits.) Tj T* ET
-Q
-Q
-.282353 .403922 .513725 rg
-BT 1 0 0 1 50 354.1 Tm /F3+0 9.2 Tf 11.04 TL (\001) Tj T* ET
-q
-1 0 0 1 62 350.8 cm
-q
-.105882 .160784 .235294 rg
-BT 1 0 0 1 0 2.8 Tm /F3+0 10.5 Tf 13.3 TL (Led visual design, on-site content capture, and social storytelling across Twitter/X, Instagram, TikTok, and) Tj T* (LinkedIn.) Tj T* ET
-Q
-Q
-Q
-q
-1 0 0 1 0 -2 cm
-.282353 .403922 .513725 rg
-BT 1 0 0 1 50 354.1 Tm /F3+0 9.2 Tf 11.04 TL (\001) Tj T* ET
-q
-1 0 0 1 62 337.5 cm
-q
-.105882 .160784 .235294 rg
-BT 1 0 0 1 0 16.1 Tm /F3+0 10.5 Tf 13.3 TL (Lead editorial, curation, and publishing for the Tangents Daily newsletter.) Tj T* ET
-Q
-Q
-Q
-q
-1 0 0 1 0 -196.8 cm
-.282353 .403922 .513725 rg
-BT 1 0 0 1 46 532.5 Tm /F3+0 10.5 Tf 12.6 TL (Program & Media Launches) Tj T* ET
-.282353 .403922 .513725 rg
-BT 1 0 0 1 50 516.5 Tm /F3+0 9.2 Tf 11.04 TL (\001) Tj T* ET
-q
-1 0 0 1 62 513.2 cm
-q
-.105882 .160784 .235294 rg
-BT 1 0 0 1 0 2.8 Tm /F3+0 10.5 Tf 13.3 TL (Launched and executive produced a weekly live show on AI, energy, and Bitcoin to promote Imagine IF.) Tj T* (Owned guest booking, segments, and promotion. Guests included philanthropists, human rights activists,) Tj T* (open source developers, and entrepreneurs.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 0 -26.6 cm
-.282353 .403922 .513725 rg
-BT 1 0 0 1 50 500.2 Tm /F3+0 9.2 Tf 11.04 TL (\001) Tj T* ET
-q
-1 0 0 1 62 496.9 cm
-q
-.105882 .160784 .235294 rg
-BT 1 0 0 1 0 2.8 Tm /F3+0 10.5 Tf 13.3 TL (Co-created Sovereign AI Club, a free Austin meetup focused on local and sovereign AI.) Tj T* ET
-Q
-Q
-Q
-Q
-Q
-q
-1 0 0 1 0 -46.5 cm
-.823529 .858824 .894118 RG
-.6 w
-n 38 327.5 m 574 327.5 l S
-q
-n 38 303.2418 67 12.51648 re W* n
-q
-67 0 0 12.51648 38 303.2418 cm
-/FormXob.0137d04d265f4cf366ece5d1481c9d0e Do
-Q
-Q
-q
-BT 1 0 0 1 38 309.5 Tm 3 Tr /F3+0 11 Tf 13.2 TL (Deloitte) Tj ET
-Q
-.380392 .443137 .517647 rg
-BT 1 0 0 1 503.264 310.5 Tm /F3+0 8 Tf 9.6 TL (Jul 2021 - Apr 2025) Tj T* ET
-q
-1 0 0 1 38 280 cm
-q
-.105882 .160784 .235294 rg
-BT 1 0 0 1 0 3 Tm /F3+0 10.5 Tf 13.5 TL (Human Capital Analyst \002 Consultant) Tj T* ET
-Q
-Q
-q
-1 0 0 1 38 260 cm
-q
-.105882 .160784 .235294 rg
-BT 1 0 0 1 0 3.5 Tm /F3+0 10.5 Tf 14 TL (Advised leading global organizations on technology adoption, HR process redesign, and organization design.) Tj T* ET
-Q
-Q
-.282353 .403922 .513725 rg
-BT 1 0 0 1 38 244 Tm /F3+0 9.2 Tf 11.04 TL (\001) Tj T* ET
-q
-1 0 0 1 50 227.4 cm
-q
-.105882 .160784 .235294 rg
-BT 1 0 0 1 0 16.1 Tm /F3+0 10.5 Tf 13.3 TL (Facilitated a two-day workshop for a 10-person sales leadership team at a Fortune 500 company,) Tj T* (combining training on frontier AI adoption with exercises to build leadership skills.) Tj T* ET
-Q
-Q
-.282353 .403922 .513725 rg
-BT 1 0 0 1 38 214.4 Tm /F3+0 9.2 Tf 11.04 TL (\001) Tj T* ET
-q
-1 0 0 1 50 197.8 cm
-q
-.105882 .160784 .235294 rg
-BT 1 0 0 1 0 16.1 Tm /F3+0 10.5 Tf 13.3 TL (Led rollout training and communications for a proprietary sales platform used by 600+ reps in an $8B sales) Tj T* (division at a global enterprise technology company.) Tj T* ET
-Q
-Q
-.282353 .403922 .513725 rg
-BT 1 0 0 1 38 184.8 Tm /F3+0 9.2 Tf 11.04 TL (\001) Tj T* ET
-q
-1 0 0 1 50 168.2 cm
-q
-.105882 .160784 .235294 rg
-BT 1 0 0 1 0 16.1 Tm /F3+0 10.5 Tf 13.3 TL (Partnered with global People Operations and HR Technology teams at a major consumer technology company) Tj T* (to translate requirements into HR workflows across seven business units.) Tj T* ET
-Q
-Q
-.282353 .403922 .513725 rg
-BT 1 0 0 1 38 155.2 Tm /F3+0 9.2 Tf 11.04 TL (\001) Tj T* ET
-q
-1 0 0 1 50 138.6 cm
-q
-.105882 .160784 .235294 rg
-BT 1 0 0 1 0 16.1 Tm /F3+0 10.5 Tf 13.3 TL (Conducted work activity research to inform the design of a 1,300-person healthcare revenue cycle operation) Tj T* (as two business units merged.) Tj T* ET
-Q
-Q
-.823529 .858824 .894118 RG
-.6 w
-n 38 131.6 m 574 131.6 l S
-.282353 .403922 .513725 rg
-BT 1 0 0 1 38 113.6 Tm /F3+0 9 Tf 10.8 TL (EDUCATION) Tj T* ET
-.105882 .160784 .235294 rg
-BT 1 0 0 1 38 100.6 Tm /F3+0 11 Tf 13.2 TL (Kelley School of Business) Tj T* ET
-.380392 .443137 .517647 rg
-BT 1 0 0 1 467.4376 100.6 Tm /F3+0 8.4 Tf 10.08 TL (September 2017 - May 2021) Tj T* ET
-.105882 .160784 .235294 rg
-BT 1 0 0 1 38 86.6 Tm /F3+0 10.5 Tf 12.6 TL (Indiana University Bloomington \003 Bachelor\004s degree, Marketing and Digital Media) Tj T* ET
-Q
-Q
-q
+BT 1 0 0 1 62 507.1 Tm /F3+0 10.2 Tf 12.24 TL (Led a 15-person production team across two stages at Imagine IF 2026, which drew 1,000+ attendees.) Tj T* ET
 .282353 .403922 .513725 RG
 .45 w
-n 321.024 505.102 m 394.650 505.102 l S
-n 200.758 479.944 m 248.134 479.944 l S
-n 338.623 426.992 m 385.999 426.992 l S
-n 494.380 360.441 m 541.755 360.441 l S
-Q
-.823529 .858824 .894118 RG
-.6 w
-n 38 91 m 574 91 l S
+n 313.6238 505.6 m 385.1462 505.6 l S
 .282353 .403922 .513725 rg
-BT 1 0 0 1 38 79 Tm /F3+0 9 Tf (TOOLS) Tj ET
+BT 1 0 0 1 50 493.3 Tm /F3+0 8.6 Tf 10.32 TL (\001) Tj T* ET
 .105882 .160784 .235294 rg
-BT 1 0 0 1 38 67 Tm /F3+0 9 Tf (Canva \003 Adobe Lightroom \003 Affinity \003 Claude Code \003 Codex \003 Hermes \003 Riverside \003 Asana \003 Buzz) Tj ET
+BT 1 0 0 1 62 493.3 Tm /F3+0 10.2 Tf 12.24 TL (Owned the agenda and speaker logistics, working with U.S. senators, capital allocators, entrepreneurs, and) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 62 481.5 Tm /F3+0 10.2 Tf 12.24 TL (public company CEOs at Imagine IF.) Tj T* ET
+.282353 .403922 .513725 RG
+.45 w
+n 177.0662 480 m 223.0886 480 l S
+.282353 .403922 .513725 rg
+BT 1 0 0 1 50 467.7 Tm /F3+0 8.6 Tf 10.32 TL (\001) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 62 467.7 Tm /F3+0 10.2 Tf 12.24 TL (Built the structure and programming for the AI Hack for Freedom series, a quarterly hackathon pairing global) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 62 455.9 Tm /F3+0 10.2 Tf 12.24 TL (human rights activists with open source developers.) Tj T* ET
+.282353 .403922 .513725 rg
+BT 1 0 0 1 46 438.4 Tm /F3+0 10.2 Tf 12.24 TL (Marketing & Design) Tj T* ET
+.282353 .403922 .513725 rg
+BT 1 0 0 1 50 425.4 Tm /F3+0 8.6 Tf 10.32 TL (\001) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 62 425.4 Tm /F3+0 10.2 Tf 12.24 TL (Designed and launched websites and digital campaigns for Imagine IF and Bitcoin Park signature summits.) Tj T* ET
+.282353 .403922 .513725 RG
+.45 w
+n 330.719 423.9 m 376.7414 423.9 l S
+.282353 .403922 .513725 rg
+BT 1 0 0 1 50 411.6 Tm /F3+0 8.6 Tf 10.32 TL (\001) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 62 411.6 Tm /F3+0 10.2 Tf 12.24 TL (Led visual design, on-site content capture, and social storytelling across Twitter/X, Instagram,) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 62 399.8 Tm /F3+0 10.2 Tf 12.24 TL (TikTok, and LinkedIn.) Tj T* ET
+.282353 .403922 .513725 rg
+BT 1 0 0 1 50 386 Tm /F3+0 8.6 Tf 10.32 TL (\001) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 62 386 Tm /F3+0 10.2 Tf 12.24 TL (Lead editorial, curation, and publishing for the Tangents Daily newsletter.) Tj T* ET
+.282353 .403922 .513725 rg
+BT 1 0 0 1 46 368.5 Tm /F3+0 10.2 Tf 12.24 TL (Program & Media Launches) Tj T* ET
+.282353 .403922 .513725 rg
+BT 1 0 0 1 50 355.5 Tm /F3+0 8.6 Tf 10.32 TL (\001) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 62 355.5 Tm /F3+0 10.2 Tf 12.24 TL (Launched and executive produced a weekly live show on AI, energy, and Bitcoin to promote Imagine IF.) Tj T* ET
+.282353 .403922 .513725 RG
+.45 w
+n 482.0258 354 m 528.0482 354 l S
+.105882 .160784 .235294 rg
+BT 1 0 0 1 62 343.7 Tm /F3+0 10.2 Tf 12.24 TL (Guests included philanthropists, human rights activists, open source developers, and entrepreneurs.) Tj T* ET
+.282353 .403922 .513725 rg
+BT 1 0 0 1 50 329.9 Tm /F3+0 8.6 Tf 10.32 TL (\001) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 62 329.9 Tm /F3+0 10.2 Tf 12.24 TL (Owned guest booking, segments, and promotion. From July to October 2026, the portfolio recorded) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 62 318.1 Tm /F3+0 10.2 Tf 12.24 TL (193.7K social impressions and podcast downloads across platforms ahead of the summit.) Tj T* ET
+.282353 .403922 .513725 rg
+BT 1 0 0 1 50 304.3 Tm /F3+0 8.6 Tf 10.32 TL (\001) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 62 304.3 Tm /F3+0 10.2 Tf 12.24 TL (Co-created Sovereign AI Club, a free Austin meetup focused on local and sovereign AI.) Tj T* ET
+q
+1 0 0 1 0 -13.8 cm
 .823529 .858824 .894118 RG
 .6 w
-n 38 60 m 574 60 l S
+n 38 307.3 m 574 307.3 l S
+q
+67 0 0 12.51648 38 286.0418 cm
+/FormXob.0137d04d265f4cf366ece5d1481c9d0e Do
+Q
+q
+BT 1 0 0 1 38 292.3 Tm 3 Tr /F3+0 10.2 Tf 12.24 TL (Deloitte) Tj ET
+Q
+.380392 .443137 .517647 rg
+BT 1 0 0 1 494.422 292.3 Tm /F3+0 9 Tf 10.8 TL (Jul 2021 - Apr 2025) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 38 273.3 Tm /F3+0 10.2 Tf 12.24 TL (Human Capital Analyst \002 Consultant) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 38 259.3 Tm /F3+0 10.2 Tf 12.24 TL (Advised leading global organizations on technology adoption, HR process redesign, and organization design.) Tj T* ET
 .282353 .403922 .513725 rg
-BT 1 0 0 1 38 46 Tm /F3+0 9 Tf 10.8 TL (PARTNERS & BRANDS I\004VE WORKED WITH) Tj T* ET
-q
-1 0 0 1 38 16 cm
-q
-BT 1 0 0 1 0 13 Tm 11 TL .105882 .160784 .235294 rg /F3+0 9 Tf 11 TL (Human Rights Foundation \(HRF\) \003 Origin Seoul \003 Bitcoin Beach Foundation \003 Mercatus Center) Tj  T* (Cholla Inc. \003 Higher Ground Yoga \003 Finite Computer \003 The Atlas Network) Tj T* ET
+BT 1 0 0 1 38 246.5 Tm /F3+0 8.6 Tf 10.32 TL (\001) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 50 246.5 Tm /F3+0 10.2 Tf 12.24 TL (Facilitated a two-day workshop for a 10-person sales leadership team at a Fortune 500 company, combining) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 50 234.7 Tm /F3+0 10.2 Tf 12.24 TL (training on frontier AI adoption with exercises to build leadership skills.) Tj T* ET
+.282353 .403922 .513725 rg
+BT 1 0 0 1 38 220.9 Tm /F3+0 8.6 Tf 10.32 TL (\001) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 50 220.9 Tm /F3+0 10.2 Tf 12.24 TL (Led rollout training and communications for a proprietary sales platform used by 600+ reps in an $8B sales) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 50 209.1 Tm /F3+0 10.2 Tf 12.24 TL (division at a global enterprise technology company.) Tj T* ET
+.282353 .403922 .513725 rg
+BT 1 0 0 1 38 195.3 Tm /F3+0 8.6 Tf 10.32 TL (\001) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 50 195.3 Tm /F3+0 10.2 Tf 12.24 TL (Partnered with global People Operations and HR Technology teams at a major consumer technology company to) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 50 183.5 Tm /F3+0 10.2 Tf 12.24 TL (translate requirements into HR workflows across seven business units.) Tj T* ET
+.282353 .403922 .513725 rg
+BT 1 0 0 1 38 169.7 Tm /F3+0 8.6 Tf 10.32 TL (\001) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 50 169.7 Tm /F3+0 10.2 Tf 12.24 TL (Conducted work activity research to inform the design of a 1,300-person healthcare revenue cycle operation as) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 50 157.9 Tm /F3+0 10.2 Tf 12.24 TL (two business units merged.) Tj T* ET
+.823529 .858824 .894118 RG
+.6 w
+n 38 147.1 m 574 147.1 l S
+.282353 .403922 .513725 rg
+BT 1 0 0 1 38 135.1 Tm /F3+0 9 Tf 10.8 TL (EDUCATION) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 38 122.1 Tm /F3+0 10.2 Tf 12.24 TL (Kelley School of Business) Tj T* ET
+.380392 .443137 .517647 rg
+BT 1 0 0 1 485.9440 122.1 Tm /F3+0 9 Tf 10.8 TL (Sept 2017 - May 2021) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 38 109.1 Tm /F3+0 10.2 Tf 12.24 TL (Indiana University Bloomington \003 Bachelor\004s degree, Marketing and Digital Media) Tj T* ET
 Q
-Q
+q
+1 0 0 1 0 -9.8 cm
+.823529 .858824 .894118 RG
+.6 w
+n 38 99.1 m 574 99.1 l S
+.282353 .403922 .513725 rg
+BT 1 0 0 1 38 87.1 Tm /F3+0 9 Tf 10.8 TL (TOOLS) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 38 74.1 Tm /F3+0 9.5 Tf 11.4 TL (Canva \003 Adobe Lightroom \003 Affinity \003 Claude Code \003 Codex \003 Hermes \003 Riverside \003 Restream \003 Asana \003 Buzz) Tj T* ET
+.823529 .858824 .894118 RG
+.6 w
+n 38 65.1 m 574 65.1 l S
+.282353 .403922 .513725 rg
+BT 1 0 0 1 38 53.1 Tm /F3+0 9 Tf 10.8 TL (PARTNERS & BRANDS I\004VE WORKED WITH) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 38 40.1 Tm /F3+0 9.5 Tf 11.4 TL (Human Rights Foundation \(HRF\) \003 Origin Seoul \003 Bitcoin Beach Foundation \003 Mercatus Center) Tj T* ET
+.105882 .160784 .235294 rg
+BT 1 0 0 1 38 29.1 Tm /F3+0 9.5 Tf 11.4 TL (Cholla Inc. \003 Higher Ground Yoga \003 Finite Computer \003 The Atlas Network) Tj T* ET
  
+Q
 
 endstream
 endobj
-9 0 obj
+13 0 obj
 <<
-/F1 10 0 R
-/F2+0 11 0 R
-/F3+0 15 0 R
+/F1 14 0 R
+/F2+0 15 0 R
+/F3+0 19 0 R
 >>
 endobj
-10 0 obj
+14 0 obj
 <<
 /BaseFont /Helvetica
 /Encoding /WinAnsiEncoding
@@ -440,27 +412,27 @@ endobj
 /Type /Font
 >>
 endobj
-11 0 obj
+15 0 obj
 <<
 /BaseFont /AAAAAA+BarlowCondensed-SemiBold
 /FirstChar 0
-/FontDescriptor 12 0 R
+/FontDescriptor 16 0 R
 /LastChar 127
 /Name /F2+0
 /Subtype /TrueType
-/ToUnicode 14 0 R
+/ToUnicode 18 0 R
 /Type /Font
 /Widths [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 200 269 306 606 434 772 581 152 279 279 361 439 199 325 211 386 450 274 425 426 459 428 429 392 434 423 252 218 439 439 439 413 759 456 462 457 472 435 415 462 477 224 443 477 415 538 507 467 457 455 461 434 452 478 471 665 460 456 406 330 386 330 413 405 206 434 437 422 437 426 291 431 439 215 211 433 199 665 439 432 441 441 313 398 282 438 415 592 417 403 368 319 171 319 480 381 ]
 >>
 endobj
-12 0 obj
+16 0 obj
 <<
 /Ascent 1000
 /CapHeight 700
 /Descent -200
 /Flags 262148
 /FontBBox [ -603 -223 995 1072 ]
-/FontFile2 13 0 R
+/FontFile2 17 0 R
 /FontName /AAAAAA+BarlowCondensed-SemiBold
 /ItalicAngle 0
 /MissingWidth 381
@@ -468,7 +440,7 @@ endobj
 /Type /FontDescriptor
 >>
 endobj
-13 0 obj
+17 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length1 24472
@@ -526,7 +498,7 @@ A‹&˛œ‰.ÄCÕ<@Ê◊»iË{'î∆>CnÜñ—7πû+P∑FŒA9*∆9„û#=§˛.√Ëÿ„v2zkzﬁ
 #@€i®9Âe˚¥x≥fËÄtìùÄˇAËï®p‘k«lºfÃ?ã)(„˙WE_Ω è?tÓ√ÇÛ˜n¡ÉªÅNKdØ{µõ}∂S˚|A€&µø^»ÒU¡≈aÅÈy±“3‰@wäu†<=N√saMn7◊∂ySvÅÉÁ±ä€∂å<∂eÑ8‘\èä¯—0€:oõ9r|VÖÃ√7∂‹i ∂‚ºª…ÑÄœÙ<EzúÉ1ë"(ìÁ`∆sb¨&!’À–~ ﬁ˚OΩÛªdi;ˇ%√m<A⁄»ı˛å^!_;8≥NÈ;“j¸oóg◊â:$Í$>N∞ê¥Ôï{,MJXÆRπfVÌgJá‹¿º\TŸæX˛•‚/Ÿæd˝íí3aÉ∫≤Å/íd˛/÷=çÆÈ˝3ô‰˝3X^\èb˘äÖd0ÌYè`’3ñ`	í˜/Œ5‡ü§}åı*-rîπ9/n∏B7ÓÀ»o_gd2_Gtêêˇvï=
 endstream
 endobj
-14 0 obj
+18 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length 685
@@ -535,27 +507,27 @@ stream
 xúç’€jQ∆Ò{üb.[J—Ì:• B‰¢öæÄqvR!é2JﬁæÎÛ…¶7ÌÄÆˇ0^≠ÈÂÕ’Õ∞9v”Ô„n}[è›˝fË«zÿ=çÎ⁄›’áÕ0)ÛÆﬂ¨è/gßÔıvµüLÛ·€Á√±noÜ˚›d±Ë¶?Ú‚·8>wÔŒO«áã’¯∏˚}π˙:jˇÒ∂n7ª«˛˝d˙mÏÎ∏˛Áﬁ€ß˝˛±nÎpÏfìÂ≤ÎÎ}˛¸ó’˛Îj[ªÈ?^v˚œÁ}ÌÊßÛ¬ˇ≥ﬁıı∞_≠Î∏Íd1õ-ªE\/'uËˇ∫VÊg|ÊÓ~˝k5æ‹;Àcô]öû7-Mk”÷¥7Mü5˝©ÈÛ¶/öæl˙™ÈœM_øui¸•Òó∆_i¸•Òó∆_i¸•Òó∆_i¸•Òó∆_ˇú˛˘©ÈœëMél˙sd”ü#õ˛ŸÙÁ»¶?G6˝9≤ÈœëMél˙sd”ü#õ˛ŸÙÁ»¶?«d!Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√Ù¸A¿Ù¸A¿Ù¸A¿Ù¸A¿Ù¸A¿Ù¸A¿Ù¸A¿Ù¸AˇÀÜxŸÿÿàØi˝4éπ¨NkÛ¥x∞r6C}›¨˚›O·Ûœ∞Æ≈
 endstream
 endobj
-15 0 obj
+19 0 obj
 <<
 /BaseFont /AAAAAA+HankenGrotesk-Regular
 /FirstChar 0
-/FontDescriptor 16 0 R
+/FontDescriptor 20 0 R
 /LastChar 127
 /Name /F3+0
 /Subtype /TrueType
-/ToUnicode 18 0 R
+/ToUnicode 22 0 R
 /Type /Font
 /Widths [ 509 353 1106 334 263 509 509 509 509 509 509 509 509 509 509 509 509 509 509 509 509 509 509 509 509 509 509 509 509 509 509 509 260 240 338 699 560 747 686 174 222 222 398 560 240 327 240 418 560 560 560 560 560 560 560 560 560 560 240 240 560 560 560 516 874 637 601 704 682 585 565 731 678 246 552 634 495 839 676 748 554 774 598 564 587 656 656 957 641 602 582 258 448 258 552 405 292 540 587 518 587 540 335 514 547 226 226 532 265 828 547 577 587 587 407 470 346 547 521 748 520 521 472 239 258 239 560 509 ]
 >>
 endobj
-16 0 obj
+20 0 obj
 <<
 /Ascent 1000
 /CapHeight 697
 /Descent -303
 /Flags 4
 /FontBBox [ -175 -257 1296 993 ]
-/FontFile2 17 0 R
+/FontFile2 21 0 R
 /FontName /AAAAAA+HankenGrotesk-Regular
 /ItalicAngle 0
 /MissingWidth 509
@@ -563,7 +535,7 @@ endobj
 /Type /FontDescriptor
 >>
 endobj
-17 0 obj
+21 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length1 10064
@@ -594,7 +566,7 @@ a¯d–|üƒÁ◊s}
 Ìg Ü@üÂ˝ØÚãsPdó»àÏõ,Ω	Íã≠∞2c-‘hyÚª2Û3 sæ˝óZî∑ˇ˘€π_'ÏœdzÙúû8@û•NºdÜ€Èß-ÒÅÂ–[ΩÌúDƒáxàM^«ÒùÁ§÷Ç∂õ·M¨•Â|bí√ÓD=N^˚≥î{Œ°`áôÛmÌ9I”.ëÏ\æyi∆—E–f8{_ O≤≤=ÁõdïmG˝\,£˝ÇùÊÅ*9;s0;<Á9jNŒ˜ß`=z˛E¨øÔ)CŒü◊Nh„9˝∏ìD∞∏O¶»Oˆ*tŒñÂ«Ÿo¸á‡zÙˇyŒ
 endstream
 endobj
-18 0 obj
+22 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length 700
@@ -604,7 +576,7 @@ xúÖ’Àj€@∆ÒΩüBÀñRÏ—π%`π4mΩ–Ù{úöƒ≤ëÌEﬁæÛÈ…–EkHŒﬂhÜ¸Çgzu{}€oéÕÙ«∞[ﬁÂc≥ﬁÙ´!v
 ,¬◊u¥<CŸT„∂VŒ¶œØuø€„~˛ e/´ı
 endstream
 endobj
-19 0 obj
+23 0 obj
 <<
 /BitsPerComponent 8
 /ColorSpace /DeviceRGB
@@ -620,73 +592,17 @@ stream
 Gb"/+BhT4F(7%t9>uVNVB*:S@_$,BtL^"PJ5qs3Z'Gj/2"@XJc&D+E#U.-4:`=X>L\1fN`M`eHRXs8b$R"n=>7o<->@R+00S,#BF.Q(4KDHF6S[PNBk#INC!kM4Nnh0VoI/V!Xl3uf4[gt^Zd!WiuI'!ejM?bLd9o%e<G`f2kZcCR2"5JNaMFcpmYC=Od[jr06An`.Y!%1PA.If9+#CiqH0[\2'oJ<>tVQ^:cS<n?H[T>+U#5DqjCC2/W`MGdAO,9nEr4?V?,D\"UTfBT<G\f-=X[V^q_NqW2?[^!)giN-1g^?p#aJ.;qFJ[M>YYjhP.C%r$$(d33;O<n[BaPameAIX-4KlC/$BMihlZbGHVI"`P%G)V;TX$X%Ub8U@u-j0ec%bA*[IOX>J6*1tP`5T^[29m;?OJo+V=`T$67*K!Fd>HDN:[9[Z+/KP1pjZ4uXf_!ZXk9jd_ic<=`fD3[@:?uQaM<?/^O5jOV`9/Tj@=cie;th@7*N6R]%GY;[RbF[F4ot2.On=o;F3]:gtgeWSXgcA*JY.ImdKV:R$`-hjN12i5#I%q/#8l4iUGgD.&[%Ar%P+!rVF(7\=fC_5C\-*G'8:^4ZhToo^q&&:f:3.&ZVk2\5+:m,,be-j5Yj%kK]XYD"m>Oa*lC49,C_u2`E[h+bF-Ug=4W**$usX+eQh*Ef1@$j$pJ>F!Vj9/<hZ<"6*i>AC@8FPb\0Sr*dKt0l2F/h7G$^-\)'h;/37d6>C:O(G8tFY$F,D7nZKJLo7,IL'h.#V$c\X8P&rDS1To*aq2D1#)S:IWMb&Z*cQmQJXS"k`b:TnO,jf_Kq7H+qtD:`@q0"N=IAYA$lUtdiPUGF6.@CFe>ZBtf%(0kG3d_=]!5c?$@2.!!A^O"OQk5lb?ff8W,WX]aihk;"E<VR,p=-F#=D?&:^)\n33,ru_1Mte9heW51c@8K]6CH#Z3IInHhZrB>rncH<N5nF3&Lt/+kZ7nS&qtg^4!VT*"s!\2LZ.gJq\?NEeT%C[A]CFR@0I6h?L-E%j*tD(be4WG7H-)Y10(1!)HBdaq0OC:V1Z/MNO$`DGpQ/m+J.7+W??[e^[Z4O/VJ7/$L0IAG,6<C0gFEgU?LuVbcu`OI7n;;MN$mD;rKj'J2'qZEgbKrD@9Cl*t`nA3!#4%TTQkS=CRVeu!Rq$4d[Ap%:0s0qgR@Bk]ec6I;K)Yut44D;MoC9bqJd,c#A9^9Y+WbEhBg+daKc(_d\&ER5h)?c9U&o7Wkr2`Hd;3Du1=kg:VT$Gd3Fd=g6rFq\+KZ8<pV-WLMiL0iI=['#YZ$PtGF$,@AKkd@rsm-X1O%Ausl.PuPMp+7@g<`U!tY+VFQ3!JA>[\:SKV*BYZ-72WFP:'/g3%4\QcEh006j'.kP@Ys**'oEJhS"8KDJh)M)*N;QaC@P'!]Ap'gUDHs_*41l%1SR[Oo=9Y8]m3MP+t9:MQIFZrQ.iM_1Dir"?S]W3XP62]dlb<$S!G0\TmWg`S%M+LM.%VjlI1Z\Bu.p6E%RB+sK@BhUL%S=Y^=QG$lo5.KhmlAI)^`*,P?`7ld<<U:AU8-mU#^KAp.LH;ud*ljhMl(`aXAdgT.u.&SM$WfWR6`t#1>=+tmDGYj,D.4H7Wg"H2eVnf3$M*fdp=[R18^3hB#KrqJZ/6R41fJ"%l2MCXt$IU<O;Gae1L#D6+grecM;R9C-<=3/68$X(Os8Mt.ahjdk0GRJ_;*k"U"[+<q`/,-9VgOj0r=tK[PXKMq(J?.Ho.#EU%9:c=6375k.4[nY8"PIm^O?Ni'XDW43f9\IQU/g=Esttjp[@";I&V]]'QX-HEJDNQM\l!/;56V&Ea2mUpF$7"'5fWQ$H^N9Uc?esSPc@U7Rlr*_c00TI6H[B4?QkoHCm<F_@EY9V*YLs$TiOu8=9I%mbHdCaKmE&'s,ubUemeIZEc6C,OKZX?+WRg2f79ee%UZ*crm\fVaIr:]e1Hs6:-:PSGkI]BU\t$55*$fV0S>GQiHaQL6)@;Ff@t&$Gj.Dr;#pd#7^k>"AiV=+:(-ug9liJnjdAX6]".V"&^GP\$rh[^u`b+;ZdB!h^MV4j,s)`UIX"DUD,J,lr_C5%@=.fY?noL*fH3@m>%^#dd_haZQK4RU"K1lbMt1]6B$n`410YaLgY+</mLXAk_a\&B4kk$oB&as>1C.:g"E)1(#F'D%M#@L_MA#tDVaU)Tn=o@g=f_TDI9q@+FD8=Vl(nD#iTg9If2=m-!YFV>O'LaWMsT\I_J:H!U%F[(RW(p\T9cph7Il0mX0G2ALhg3V5:$Oc^u#&njW.1UVoqV&+1gUW;j35f-r@fZ";)oBeYJnG@kH!@:<SI=]r__`V>=3F*#gZdplir\8u=c$:M(!-r^K7c3VkUhgan=V-(;Hh0OHr][3j&Ki#74H!l9EXC]YURZ2rRK`rPPs6u'=jK;5CBg#,mCDW.Tk005<7uhE@\8fNI)81Ck`kP9:1.CCIRu:5egs83&b[sXC+_K&lc08I9[-^tRF;km9Jdr-%q7:p`=BIssO)fq>dT0CL$6=uIQ(Oc_52K"/:0)$S!d5c]pZ&`H."uIcf(&Zp&9I!X@D#@C@`8]1L>BF`X)881I81dked<taUA.a%[l\$8"GMk(k3NRT#baSRR[W$fh%^ic^csX\Nr?AI;FkiU=5C0d['Z(k#U3YnR5SoN%YKOkL?bXtQI_3!Z)RDP$X"C_.YSQN'I`T"1<1]<n-5ZO&5dRm20If;%K<%]nB]/0.>@+>O[$FP("c<eRk$Us"Hf?s:qPQ9gY;%q&E*-@bG^12qEf"s*bBt*qsM5MNfPqK/1ab`,3_tTg=f^p5<jiXjWQa\;ua*@SVsR9Y#^[_:h5-3`QQF42%QM+<eV7_MGYcO4HtZ@F8u7<,'/W8]aaMoc(!A<=KRM'Qn`*H:O[Sf<CgV0,NHU!#II-Z%NU_dU7U`,\MM,7fopjA"P4d-5D:KA9h\5I6:/i;b(M!=<p-/t&]s(Sc$:4%o."TJ8P)KH91/2^e$/@>R8f!BW[_gY.&rtl5(38Ms'<6[`<,AdjFhFYXk_3m4/K,I['VH`<.sW<L'9W[bfk`1='&J).e))sB29d/0JF&97g$U<Gl@L3Z;0)VEM:TO8kMF*io&aF$/4%ai"mIW+".md&`[F*FK+KgJqAU$rut2P<(P;j&L5Zs+`CO#mIKi=[;4A\74p2F[^NW3/6lZfr/&-C/hSb(-O0s?[7+S`c39+4C(G,5=?Rc;I/\&cTc9I~>
 endstream
 endobj
-20 0 obj
+24 0 obj
 <<
 /Author (Jack Lesser)
-/CreationDate (D\07220261209212420\05506\04700\047)
+/CreationDate (D\07220261210094157\05506\04700\047)
 /Creator (anonymous)
 /Keywords ()
-/ModDate (D\07220261209212420\05506\04700\047)
+/ModDate (D\07220261210094157\05506\04700\047)
 /Producer (ReportLab PDF Library \055 \050opensource\051)
 /Subject (unspecified)
 /Title (Jack Lesser \174 Events\054 Community \046 Marketing)
 /Trapped /False
->>
-endobj
-21 0 obj
-<<
-/Type /Annot
-/Subtype /Link
-/Rect [ 321.0245 504.602305 394.6505 514.602305 ]
-/Border [ 0 0 0 ]
-/A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057imagineifnashville\056com\057)
->>
-/P 3 0 R
->>
-endobj
-22 0 obj
-<<
-/Type /Annot
-/Subtype /Link
-/Rect [ 200.7575 479.443785 248.1335 489.443785 ]
-/Border [ 0 0 0 ]
-/A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057imagineifnashville\056com\057)
->>
-/P 3 0 R
->>
-endobj
-23 0 obj
-<<
-/Type /Annot
-/Subtype /Link
-/Rect [ 338.6225 426.4919 385.9985 436.4919 ]
-/Border [ 0 0 0 ]
-/A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057imagineifnashville\056com\057)
->>
-/P 3 0 R
->>
-endobj
-24 0 obj
-<<
-/Type /Annot
-/Subtype /Link
-/Rect [ 494.3795 359.940815 541.7555 369.940815 ]
-/Border [ 0 0 0 ]
-/A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057imagineifnashville\056com\057)
->>
-/P 3 0 R
 >>
 endobj
 xref
@@ -700,29 +616,29 @@ xref
 0000000791 00000 n 
 0000000990 00000 n 
 0000001159 00000 n 
-0000024378 00000 n 
-0000024436 00000 n 
-0000024544 00000 n 
-0000025180 00000 n 
-0000025418 00000 n 
-0000039039 00000 n 
-0000039801 00000 n 
-0000040499 00000 n 
-0000040728 00000 n 
-0000047468 00000 n 
-0000048245 00000 n 
-0000051709 00000 n 
-0000052045 00000 n 
-0000052257 00000 n 
-0000052469 00000 n 
-0000052677 00000 n 
+0000001351 00000 n 
+0000001543 00000 n 
+0000001735 00000 n 
+0000001928 00000 n 
+0000025860 00000 n 
+0000025919 00000 n 
+0000026027 00000 n 
+0000026663 00000 n 
+0000026901 00000 n 
+0000040522 00000 n 
+0000041284 00000 n 
+0000041982 00000 n 
+0000042211 00000 n 
+0000048951 00000 n 
+0000049728 00000 n 
+0000053192 00000 n 
 trailer
 <<
 /Size 25
 /Root 1 0 R
-/Info 20 0 R
-/ID [ <8f043e15b32c0452fedd023aed5d10be> <8f043e15b32c0452fedd023aed5d10be> ]
+/Info 24 0 R
+/ID [ <afe0017e7477c3fd323106fe8b69525e> <afe0017e7477c3fd323106fe8b69525e> ]
 >>
 startxref
-52889
+53528
 %%EOF

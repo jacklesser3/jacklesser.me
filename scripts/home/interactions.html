@@ -102,22 +102,36 @@ function update(){
 window.chooseScene=i=>{current=i;update()}
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;update()}).observe($('.cinema'))
 const hero=$('main'),watch=$('#watch'),trail=$('#trail'),path=trail.firstElementChild,point=trail.lastElementChild
+const heading=$('main h1')
 function transition(){
- const y=scrollY,h=hero.offsetHeight,u=stopped()?0:Math.min(1,y/h)
+ const y=Math.max(0,scrollY),h=hero.offsetHeight,u=stopped()?0:Math.min(1,y/h)
  hero.style.setProperty('--lift',u*100+'px')
  watch.style.setProperty('--grow',1+u*(innerWidth<790?.04:.17))
- trail.style.display=u>0&&u<.95?'block':'none'
- if(u<=0||u>=.95)return
- const heading=$('main h1'),dot=$('main h1 i').getBoundingClientRect(),r=$('#ribbon')?.getBoundingClientRect()
- const blend=Number(heading.dataset.blend||0)
- const x=r?r.left+r.width*(.475+.45*blend):dot.left+dot.width*.5,top=r?r.top+r.height*.84:dot.top+dot.height*.8
- const end=innerWidth*(innerWidth<790?.02:.034)
- path.setAttribute('d','M'+x+' '+top+' C '+x+' '+(top+h*.25)+' '+end+' '+(top+h*.1)+' '+end+' '+(top+h*.48)+' V '+(top+h*.92))
- const distance=path.getTotalLength(),d=distance*Math.min(1,u*1.45),p=path.getPointAtLength(d)
- path.setAttribute('stroke-dasharray',d+' '+(distance+1))
- point.setAttribute('cx',p.x);point.setAttribute('cy',p.y)
- trail.style.opacity=Math.min(1,(.95-u)*4,u*16)*Math.pow(Math.abs(2*blend-1),2)
+ trail.style.display=u>0?'block':'none'
+ if(!u)return
+ const dot=heading.querySelector('i').getBoundingClientRect(),r=$('#ribbon')?.getBoundingClientRect()
+ const x=r?r.left+r.width*Number(heading.dataset.dot):dot.left+dot.width*.5
+ const top=r?r.top+r.height*.836:dot.top+dot.height*.8
+ const mobile=innerWidth<=790,rail=innerWidth*(mobile?.02:.034)
+ // Draw down to the margin, then extend the same stroke as the page scrolls.
+ const bend=mobile?Math.max(20,watch.offsetTop+watch.offsetParent.getBoundingClientRect().top-top-6):h*.31
+ const turn=Math.min(h*.32,bend)
+ const t=Math.min(1,y/turn),q=1-t
+ const dx=rail-x
+ const tipX=x+dx*t*t*(3-2*t)
+ const across=top+bend
+ const progress=Math.max(0,(y-turn)/Math.max(1,document.documentElement.scrollHeight-innerHeight-turn))
+ const tipY=across+Math.max(0,y-turn)+(innerHeight-10-(across+y-turn))*progress
+ // Subdivide the curve so its visible end and the dot always coincide.
+ const mid=top+bend*.5
+ const curveY=top+bend*(1.5*q*t+t*t*t)
+ const endY=t<1?curveY:tipY
+ path.setAttribute('d','M'+x+' '+top+' C '+x+' '+(top+bend*.5*t)+' '+(x+dx*t*t)+' '+(mid-bend*.5*q*q)+' '+tipX+' '+curveY+' V '+endY)
+ point.setAttribute('cx',tipX);point.setAttribute('cy',endY)
+ trail.style.opacity=Math.min(.82,u*14)
 }
+heading.addEventListener('titleframe',()=>{if(scrollY<hero.offsetHeight)transition()})
+new ResizeObserver(transition).observe(document.body)
 const refresh=()=>{update();transition()}
 const obs=new MutationObserver(refresh)
 obs.observe(document.body,{attributes:true,attributeFilter:['class']})

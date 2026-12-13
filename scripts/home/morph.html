@@ -20,7 +20,8 @@ main h1.moving,main h1.moving i{color:transparent}
   const g=sheet.getContext('2d',{willReadFrequently:true})
   g.font='250px B';g.letterSpacing='-7px'
   const lines=words.split('|')
-  return {sheet,points:lines.map((word,j)=>{
+  const dotX=22+g.measureText(lines[1]).width+g.measureText('.').width/2
+  return {sheet,dotX,points:lines.map((word,j)=>{
    const y=218+j*227
    g.fillStyle='#fffaf0';g.fillText(word,22,y)
    if(j){g.fillStyle='#efc583';g.fillText('.',22+g.measureText(word).width,y)}
@@ -47,7 +48,8 @@ main h1.moving,main h1.moving i{color:transparent}
  function draw(t){
   if(t===last)return
   last=t
-  heading.dataset.blend=String(t)
+  heading.dataset.dot=(plates[0].dotX*(1-t)+plates[1].dotX*t)/W
+  heading.dispatchEvent(new Event('titleframe'))
   ctx.clearRect(0,0,W,H)
   if(t===0||t===1){ctx.drawImage(plates[t].sheet,0,0);return}
   pixels.fill(0)

@@ -4,8 +4,6 @@
 #film{width:min(94vw,1100px);padding:12px;background:#091626}
 #film video{width:100%;display:block;max-height:70vh;object-fit:contain;aspect-ratio:16/9}#film figcaption{font:15px D;color:#e3e8ef;margin:10px 0 0}#film button{display:block;margin:0 0 10px auto;padding:6px}
 body:has(dialog[open]){overflow:hidden}
-#thread{position:fixed;left:3.4%;top:0;width:1px;height:100vh;background:linear-gradient(transparent,#ddb675);transform-origin:top;transform:scaleY(0);pointer-events:none;z-index:3}
-#thread:after{position:absolute;content:'';bottom:0;left:-3px;width:7px;height:7px;background:#efc583;transform:rotate(45deg)}
 #balance{display:grid;grid-template-columns:1fr 1fr;gap:1.6vw;padding:6vw 0;border-bottom:1px solid #efc58355}
 #balance h2{font-size:4.05vw;margin:24px 0 16px}
 #balance img{aspect-ratio:1.47;object-position:center 28%}
@@ -14,8 +12,7 @@ body:has(dialog[open]){overflow:hidden}
 body #about{padding:6vw 0}
 body .project .play img{aspect-ratio:16/9}
 body .gallery button:nth-child(3) img{object-position:30% center}
-@media(max-width:790px){#balance{display:block;padding:42px 0}#balance h2{font-size:clamp(30px,8vw,48px)}#balance article+article{margin-top:40px}#thread{left:2%}#watch{display:flex;margin:24px 0 0}main nav em{display:none}}
-@media(prefers-reduced-motion:reduce){#thread{display:none}body .gallery button:hover img{transform:none}}
+@media(max-width:790px){#balance{display:block;padding:42px 0}#balance h2{font-size:clamp(30px,8vw,48px)}#balance article+article{margin-top:40px}#watch{display:flex;margin:24px 0 0}main nav em{display:none}}
+@media(prefers-reduced-motion:reduce){body .gallery button:hover img{transform:none}}
 </style>
 <dialog id="film" aria-label="Watch the reel"><button aria-label="Close film">Close ×</button><video loop controls playsinline preload="none" aria-label="Jack Lesser — Vibes Architecture"><track kind="captions" label="English" srclang="en" src="SUBTITLE_DATA"></video><details><summary>Credits</summary><figcaption>2026 · I booked guests and helped produce Tangents. Featuring Haley Berkoe, Okin and Ryan Gentry from the September episodes. Gideon Powell’s remarks are from his Imagine IF conversation with Russ Greene. Event graphics by Cultivator for Imagine IF.</figcaption></details></dialog>
-<b id="thread"></b>

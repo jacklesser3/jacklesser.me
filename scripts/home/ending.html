@@ -22,11 +22,4 @@ document.querySelector('#watch').onclick=event=>{
 film.querySelector('button').onclick=()=>film.close()
 film.onclick=e=>{if(e.target===film)film.close()}
 film.onclose=()=>{film.querySelector('details').open=false;player.pause();player.currentTime=0}
-const thread=document.querySelector('#thread')
-function progress(){
- const start=document.querySelector('main').offsetHeight*.55
- const amount=Math.max(0,Math.min(1,(scrollY-start)/Math.max(1,document.documentElement.scrollHeight-innerHeight-start)))
- thread.style.transform='scaleY('+amount+')'
-}
-addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);addEventListener('load',progress)
 </script>

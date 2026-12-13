@@ -54,14 +54,14 @@ export function Header() {
   return (
     <header className="site-navigation sticky top-0 z-40 w-full border-b border-white/8 bg-[rgba(7,7,9,0.84)] px-4 py-4 backdrop-blur sm:px-6 md:px-8">
       <nav aria-label="Main" className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 sm:gap-6">
-        <Link
+        <a
           href="/"
           className="transition-colors hover:text-[var(--color-accent-ember)]"
         >
           <span className="font-[family-name:var(--font-cormorant)] text-2xl italic text-[var(--color-text-primary)] sm:text-[1.75rem] md:text-3xl">
             Jack Lesser
           </span>
-        </Link>
+        </a>
 
         <ul className="hidden items-center gap-5 sm:gap-8 lg:flex">
           {navigation.map((item) => {

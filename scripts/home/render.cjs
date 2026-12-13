@@ -1,0 +1,46 @@
+const fs=require('fs'),root=process.cwd()+'/src/components/portfolio/',read=f=>fs.readFileSync(f,'utf8'),old=read(__dirname+'/hero.html'),source=read(root+'Portfolio.tsx'),data=f=>JSON.parse(read(root+f+'.json')),vid=data('videos'),details=data('photoDetails'),pics=data('photos'),photos=Object.values(pics).flat().filter((v,i,a)=>a.findIndex(x=>x.src===v.src)===i),texts=[...source.matchAll(/text: "([^"]+)"/g)].map(x=>x[1])
+const asset=f=>'data:'+({woff2:'font/woff2',jpg:'image/jpeg',webp:'image/webp'}[f.split('.').pop()])+';base64,'+fs.readFileSync(f).toString('base64')
+vid.Tangents.sort((a,b)=>Number(b.id==='Ev57R9u_tps')-Number(a.id==='Ev57R9u_tps'))
+const hero=old.replace('BARLOW_FONT',asset('src/app/fonts/barlow-condensed-500.woff2'))
+ .replace('DM_FONT',asset('src/app/fonts/dm-sans.woff2'))
+let s=hero+read(__dirname+'/extra.html')+`<style>
+body{background:#11243a;color:#f6f3ed}a,button{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;font:inherit;cursor:pointer}a:hover,button:hover{color:#edc07c}
+main:after{content:"";position:absolute;inset:72% 0 0;background:linear-gradient(transparent,#11243a);pointer-events:none}aside{z-index:2}
+section{margin:0 7%;padding:4vw 0;gap:5vw}h2{font-size:5.4vw;letter-spacing:-.02em}h3{font:3.65vw/1.1 B}p{line-height:1.5}section p{font-size:clamp(17px,1.38vw,22px);color:#d0d9e2;margin:16px 0 22px;max-width:36em}
+section a,footer a{color:#efca91}small{line-height:1.65}
+.intro{padding:4vw 0 5vw;align-items:flex-start}.intro article{padding:0;width:43%}.intro h2{margin-top:20px}.intro summary{width:52%}
+.intro h3{font-size:2.7vw;display:flex;align-items:center;gap:20px}.intro p{margin-bottom:30px}.intro h3 small{letter-spacing:.035em;text-transform:none;font-size:15px}
+svg{width:53%;margin:3vw 0 0 4vw;display:block}
+.line{border-top:1px solid #edc99655;padding:3vw 0 2vw}.line p{margin:0;font-size:17px}
+.gallery{padding:0 7%;gap:1vw;grid-template-columns:1.1fr 1.6fr 1fr;grid-template-rows:19vw 17vw}
+.gallery button{min-height:0;overflow:hidden}.gallery button:first-child{grid-row:1/3}.gallery button:last-child{grid-column:2/4}
+.gallery img{height:100%;aspect-ratio:auto;transition:transform .5s}.gallery button:nth-child(4) img{object-position:center 17%}.gallery button:hover img{transform:scale(1.04)}
+.caption{padding:1.3vw 0 5vw;color:#c6d1de;font-size:15px}.caption button{color:#efca91}
+.project{padding:3vw 0;border-bottom:1px solid #ffffff26;display:grid;grid-template-columns:40% 54%;gap:6%}
+.project img{aspect-ratio:1.83;object-position:50% 26%}.project h3{margin-top:16px}.play{position:relative;display:block}.play:after{content:'▶';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#10233bce;border:1px solid #fff9;border-radius:50%;padding:16px 20px}
+figcaption{font:18px D;margin-top:14px}label{font-size:15px}.project details{margin-top:18px}.project details summary{cursor:pointer;color:#efca91}details a{display:block;padding:10px 0;font-size:15px;border-bottom:1px solid #ffffff30}
+#about{justify-content:center;padding:7vw 0}#about img{width:35%;aspect-ratio:1;object-position:68% bottom}#about p{max-width:26em}footer{margin:0 7%;border-color:#edc99655}
+dialog{background:#10243b;color:white;border:0;padding:20px;margin:auto;width:min(94vw,920px)}dialog::backdrop{background:#050d19ea}dialog img{height:57vh;object-fit:contain;aspect-ratio:auto}dialog nav{margin:16px 0}dialog p{font-size:16px;max-width:none;margin:12px 0}
+@media(max-width:700px){section,.project{display:block;margin:0 5%;padding:32px 0}.intro{padding:34px 0;position:relative}.intro article,.intro summary{width:100%}.intro article{padding-bottom:30px}.intro h3,h3{font-size:32px}.intro h3 small{font-size:13px}.intro h2{max-width:70%}svg{position:absolute;width:26%;right:0;top:37px}h2{font-size:44px}.line{padding:30px 0 18px}.line p{margin-top:12px}.gallery{padding:0 5%;grid-template-columns:1fr 1fr;grid-template-rows:32vw 32vw 45vw;gap:2vw}.gallery button:last-child{grid-column:1/3}.caption{padding:15px 0 36px}.caption button{display:block;margin-top:12px}.project{padding:24px 0}.play{margin-top:24px}#about img{width:100%;aspect-ratio:1.5;margin-bottom:24px}footer{padding:32px 0}dialog nav{gap:8px}}
+</style>
+<section class="intro"><article><small>How I approach the work</small><h2>It starts with<br>how it feels<i>.</i></h2>
+<svg viewBox="0 0 400 350" fill="none" stroke="#ebbf7c">${Array.from({length:17},(_,n)=>'<path opacity="'+(1-n*.047)+'" transform="translate(200 227) rotate('+n*3+') scale('+Math.pow(.91,n)+') translate(-200 -227)" d="M200 16L17 333H383Z"/>').join('')}</svg></article>
+<summary>${['Aura','Soul','Time'].map((x,i)=>'<h3>'+x+' <small>'+['How it feels','What brings us together','How it comes to life'][i]+'</small></h3><p>'+texts[i]+'</p>').join('')}<a href="https://jacklesser.me/freedom-from-tech">Explore the practice ↗</a></summary></section>
+<section class="line" id="work"><h2>Produced locally<i>.</i></h2><p>People, places, and moments I’ve photographed.</p></section>
+<div class="gallery">${[pics.GFTS[0],pics.GFTS[1],pics.GFTS[11],pics.GFTS[3]].map(x=>'<button onclick="showPhoto('+photos.indexOf(x)+')"><img alt="'+x.alt+'" src="'+x.src+'"></button>').join('')}</div>
+<section class="caption">Global Freedom Tech Summit　 /　 2026<button onclick="showPhoto(0)">Browse all ${photos.length} photographs　→</button></section>
+<section class="line"><h2>Distributed globally<i>.</i></h2><p>Create the feeling. Capture the moment. Share with the world.</p></section>
+${['Imagine IF','Bitcoin Park','Tangents'].map((name,i)=>{let [v,...more]=vid[name];return `<section class="project"><summary><small>${['Summit production','Austin operations','Show & newsletter'][i]}</small><h3>${name}</h3><p>${texts[i+3]}</p><a href="https://www.youtube.com/${['playlist?list=PLLwxDBDGP_Js','@BitcoinPark/videos','@tangents_d/videos'][i]}">Watch the ${i?'channel':'summit'} ↗</a><details><summary>More from ${name}</summary>${more.map(x=>'<a href="https://youtu.be/'+x.id+'">'+x.title+' ↗<br><label>'+x.subtitle+' · '+x.duration+'</label></a>').join('')}</details></summary><summary><a class="play screen" href="https://youtu.be/${v.id}" aria-label="Play ${v.title} on YouTube, ${v.duration}">${i===1?'<img class="panel" src="/portfolio/videos/YRZhk4Fbhrc.webp" alt="">':'<video muted loop playsinline aria-hidden="true" preload="none" poster="/reel/'+(i?'haley':'opening')+'-preview.jpg" data-clip="/reel/'+(i?'haley':'opening')+'-preview.mp4"></video>'}<b><i aria-hidden="true"></i><em>${i?v.title:'The Future Is Imagined'}</em><small>${v.duration}</small></b></a><figcaption>${i?v.subtitle:'Day 1 opening film · Cultivator'}</figcaption></summary></section>`}).join('')}
+${read(__dirname+'/ending.html')}
+<footer id="contact"><h2>Let’s talk<i>.</i></h2><a href="mailto:jacklesser44@gmail.com">jacklesser44@gmail.com ↗</a><a href="https://jacklesser.me/documents/Jack_Lesser_2026_Resume.pdf">Résumé ↗</a></footer>
+<dialog aria-label="Photo archive" id="viewer"><nav><button onclick="showPhoto(idx-1)">← Prev</button><output></output><button onclick="showPhoto(idx+1)">Next →</button><button onclick="viewer.close()">Close ×</button></nav><img id="large" alt="Selected photograph"><p id="info"></p><small id="eventName"></small></dialog>
+<script>const photos=${JSON.stringify(photos.map(x=>{let d=details[x.src]||{};return [x.src,d.bio||x.alt,[d.event,d.date].filter(Boolean).join(' · ')]}))};let idx=0;function showPhoto(n){idx=(n+photos.length)%photos.length;[large.src,info.textContent,eventName.textContent]=photos[idx];document.querySelector('output').textContent=(idx+1)+' / '+photos.length;if(!viewer.open)viewer.showModal()}document.onkeydown=e=>{if(viewer.open&&['ArrowLeft','ArrowRight'].includes(e.key))showPhoto(idx+(e.key==='ArrowLeft'?-1:1))}</script>`
+s=s.replace('REEL_DATA','/reel/jack-lesser-2026.mp4')
+s=s.replace('SUBTITLE_DATA','/reel/captions.vtt')
+s+=read(__dirname+'/spotlight.html')+read(__dirname+'/morph.html')+read(__dirname+'/shapes.html')
+s=s.replaceAll('Bitcoin Takeover','Takeover')
+// Keep the portfolio metadata and icons from Next's static export.
+const tags = read('out/index.html').match(/<meta (?:property|name)="(?:og:|twitter:|description|robots)[^>]*>|<link rel="(?:canonical|icon|apple-touch-icon)"[^>]*>/g)
+s=s.replace('</head>', tags.join('\n')+'</head>')
+for(const photo of photos) fs.accessSync('out'+photo.src)
+fs.writeFileSync('out/index.html',s+'</body></html>')

@@ -16,3 +16,6 @@ async function visit(dir, route = "") {
   }
 }
 await visit("src/app");
+
+// The cinematic homepage is a standalone document with its own motion and audio.
+await import("./home/render.cjs");

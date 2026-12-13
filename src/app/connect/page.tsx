@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { socialLinks } from "@/components/layout/socialLinks";
 import { SignalContact } from "./SignalContact";
 import styles from "./connect.module.css";
@@ -32,7 +31,7 @@ export default function ConnectPage() {
     <div className={styles.page}>
       <div className={styles.card}>
         <header className={styles.profile}>
-          <div className={styles.wordmark}><Link href="/" className={styles.backLink}>← Back to main site</Link><span className={styles.connectLabel}>/ CONNECT</span></div>
+          <div className={styles.wordmark}><a href="/" className={styles.backLink}>← Back to main site</a><span className={styles.connectLabel}>/ CONNECT</span></div>
           <div className={styles.identity}><div className={styles.portrait}><Image src="/portfolio/photos/jack-lesser-peru.jpg" alt="Jack Lesser in Peru" width={96} height={96} priority /></div>
           <div className={styles.identityCopy}><p className={styles.eyebrow}>GREAT TO MEET YOU</p>
           <h1>Jack Lesser<span>.</span></h1>
@@ -60,7 +59,7 @@ export default function ConnectPage() {
             );
           })}
         </nav>
-        <footer className={styles.footer}><Link href="/">Explore my work <span aria-hidden="true">↗</span></Link><Link href="/" className={styles.monogram} aria-label="Jack Lesser — main site">JL</Link></footer>
+        <footer className={styles.footer}><a href="/">Explore my work <span aria-hidden="true">↗</span></a><a href="/" className={styles.monogram} aria-label="Jack Lesser — main site">JL</a></footer>
       </div>
     </div>
   );

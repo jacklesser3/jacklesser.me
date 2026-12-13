@@ -1,0 +1,23 @@
+<section id="balance">
+<article><img src="/portfolio/photos/takeover-panel-exchange.webp" alt="Panelists in conversation at Takeover"><h2>Freedom technology<i>.</i></h2><p>At Bitcoin Park, I bring people together to explore how technology can give us more control over our money and our lives.</p><a href="https://jacklesser.me/freedom-tech">Explore freedom technology ↗</a></article>
+<article class="practice"><img src="/portfolio/photos/teaching-rooftop.webp" alt="Jack teaching a rooftop yoga class"><h2>Freedom from technology<i>.</i></h2><p>When I teach yoga, we put our phones away. We pay attention to the breath, the body, and the people sharing the space.</p><a href="https://jacklesser.me/freedom-from-tech">Explore the practice ↗</a></article>
+</section>
+<section id="about"><img src="/portfolio/photos/jack-lesser-peru.jpg" alt="Jack in the mountains of Peru"><summary><h2>I’m Jack<i>.</i></h2><p>I work across events, media, and community, from the first plan to the day it happens.</p><p>I’m interested in freedom technology and freedom from technology. Away from a screen, I teach yoga, travel, and take photographs.</p><a href="https://jacklesser.me/timeless">Notes, reading & reflections ↗</a></summary></section>
+<script>
+const film=document.querySelector('#film'),player=film.querySelector('video')
+document.querySelector('#watch').onclick=()=>{
+ film.showModal()
+ if(!player.src)player.src='REEL_DATA'
+ player.play().catch(()=>player.focus())
+}
+film.querySelector('button').onclick=()=>film.close()
+film.onclick=e=>{if(e.target===film)film.close()}
+film.onclose=()=>{player.pause();player.currentTime=0}
+const thread=document.querySelector('#thread')
+function progress(){
+ const start=document.querySelector('main').offsetHeight*.55
+ const amount=Math.max(0,Math.min(1,(scrollY-start)/Math.max(1,document.documentElement.scrollHeight-innerHeight-start)))
+ thread.style.transform='scaleY('+amount+')'
+}
+addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);addEventListener('load',progress)
+</script>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -6,12 +5,12 @@ export function Footer() {
   return (
     <footer className="mt-auto w-full border-t border-white/8 px-5 py-6 sm:px-6 sm:py-8 md:px-8">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 sm:flex-row sm:gap-4">
-        <Link
+        <a
           href="/"
           className="font-[family-name:var(--font-cormorant)] text-xl italic text-[var(--color-text-primary)] transition-colors hover:text-[var(--color-accent-ember)]"
         >
           Jack Lesser
-        </Link>
+        </a>
 
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 sm:gap-5">
           <a

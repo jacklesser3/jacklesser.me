@@ -1,0 +1,76 @@
+<style>
+main{height:auto;min-height:48vw;display:flex;flex-direction:column}
+main article{display:flex;align-items:center;justify-content:space-between;flex:1;padding:5vw 5% 8vw;position:relative;z-index:1}
+main h1{font-size:9.5vw}
+main p{max-width:min(39vw,21em);margin:1.7vw 0 0;text-wrap:pretty}
+main aside{bottom:4%}
+main #watch{display:block;position:relative;width:40vw;flex:none;aspect-ratio:16/9;overflow:hidden;margin:0;border-radius:5px;box-shadow:0 16px 50px #03152955;color:#fffaf0;text-align:left;background:#0d2035}
+@media(max-width:790px){
+main article{flex-direction:column;align-items:start;padding:7vw 5% 85px;gap:30px}
+main h1{font-size:min(18vw,108px)}
+main p{max-width:23em;margin-top:18px;font-size:17px}
+main #watch{width:min(100%,540px);align-self:center}
+main aside{bottom:21px}
+}
+</style>
+<style>
+.screen{display:block;position:relative;isolation:isolate;aspect-ratio:16/9;overflow:hidden;background:#071626;border-radius:5px}
+.screen video,.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.screen.running .still{opacity:0}
+.screen .panel{transform:scale(1.14);transform-origin:50% 14%;animation:drift 9s ease-in-out infinite alternate paused}
+.screen.running .panel{animation-play-state:running}
+.screen .panel+b{background:linear-gradient(transparent 43%,#08192e 74%,#061327)}
+@keyframes drift{from{transform:scale(1.14)}to{transform:scale(1.23)}}
+.screen b{position:absolute;inset:0;display:flex;align-items:flex-end;gap:14px;padding:0 5% 4.5%;background:linear-gradient(transparent 44%,#061327d6 84%,#061327fa);color:#fffaf0;font:clamp(20px,1.86vw,32px)/1.1 B}
+.screen b em{font-style:normal;margin-block:auto 0;display:flex;align-items:center;min-height:42px;text-wrap:balance}
+main #watch b{line-height:42px}
+body .screen b i{position:relative;flex:none;display:grid;place-items:center;width:42px;height:42px;color:#ffda94}
+.screen small{margin-left:auto;line-height:42px;font-size:14px;letter-spacing:.04em;color:inherit}
+body .screen:is(:hover,:focus-visible) b i{color:#fff3d6}
+.project figcaption{font:16px D;color:#ced9e4;margin:12px 0 0}
+@media(max-width:1000px){
+.screen b{padding:0 5.5% 5%;gap:12px;font-size:clamp(17px,4.6vw,20px)}
+body .screen b i{width:34px;height:34px}
+.screen small,main #watch b{line-height:34px}
+.screen small{font-size:12px}
+.screen b em{min-height:34px}
+.project figcaption{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.screen .panel{animation:none}.screen img{transition:none}}
+</style>
+<script>
+(()=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ const screens=[...document.querySelectorAll('.screen')]
+ const visible=new Set(),timers=new Map()
+ function update(){
+  const paused=document.hidden||reduce.matches||document.body.classList.contains('motionPaused')||document.querySelector('dialog[open]')
+  for(const card of screens){
+   const clip=card.querySelector('video')
+   if(paused||!visible.has(card)){
+    clearTimeout(timers.get(card));timers.delete(card)
+    clip?.pause()
+    if(!clip||reduce.matches||!visible.has(card))card.classList.remove('running')
+    if(reduce.matches&&clip)clip.removeAttribute('src')
+   }else if(!timers.has(card)){
+    timers.set(card,setTimeout(()=>{
+     if(!clip){card.classList.add('running');return}
+     if(!clip.src)clip.src=clip.dataset.clip
+     clip.muted=true
+     clip.play().then(()=>{if(!clip.paused)card.classList.add('running')}).catch(()=>{})
+    },card.id==='watch'?1450:300))
+   }
+  }
+ }
+ const io=new IntersectionObserver(entries=>{
+  for(const e of entries)e.intersectionRatio>=.4?visible.add(e.target):visible.delete(e.target)
+  update()
+ },{threshold:[0,.4]})
+ screens.forEach(card=>io.observe(card))
+ const observer=new MutationObserver(update)
+ observer.observe(document.body,{attributes:true,attributeFilter:['class']})
+ document.querySelectorAll('dialog').forEach(d=>observer.observe(d,{attributes:true,attributeFilter:['open']}))
+ document.addEventListener('visibilitychange',update)
+ reduce.addEventListener('change',update)
+})()
+</script>

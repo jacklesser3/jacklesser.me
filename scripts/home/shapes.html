@@ -1,0 +1,86 @@
+<style>
+.intro h3 .sigil{flex:none;width:1.13em;height:1.13em;position:static;margin:0;color:#efc583}
+.intro h3{gap:14px}
+.intro svg{pointer-events:none}
+.project .play:after{display:none}
+.screen .sigil{position:static;display:block;width:100%;height:100%;margin:0;pointer-events:none;filter:drop-shadow(0 1px 3px #051224);transition:transform .3s}
+.screen:is(:hover,:focus-visible) .sigil{transform:scale(1.09)}
+@media(max-width:700px){.intro h3{gap:10px}.intro h3 small{letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){.screen .sigil{transition:none}}
+</style>
+<script>
+(()=>{
+ const ns='http://www.w3.org/2000/svg',motion=matchMedia('(prefers-reduced-motion:reduce)')
+ const large=document.querySelector('.intro article svg')
+ large.setAttribute('aria-hidden','true')
+ large.setAttribute('viewBox','-110 -110 220 220')
+ const items=[]
+ function register(svg,phase,number,play=false){
+  const paths=Array.from({length:number},(_,i)=>{
+   const path=document.createElementNS(ns,'path')
+   path.setAttribute('stroke','#edc68b');path.setAttribute('stroke-width',number>10?.85:5)
+   path.setAttribute('opacity',1-i*.75/number);path.setAttribute('fill','none')
+   if(play){
+    path.setAttribute('d','M-59 -97 L109 0 L-59 97 Z')
+    path.setAttribute('stroke','currentColor')
+    path.setAttribute('stroke-width',i===0?1.6:1)
+    path.setAttribute('stroke-linejoin','round')
+    path.setAttribute('vector-effect','non-scaling-stroke')
+    path.setAttribute('opacity',1-i*.085)
+   }
+   svg.append(path);return path
+  })
+  items.push({svg,paths,phase,play,visible:true})
+ }
+ large.replaceChildren();register(large,0,17)
+ document.querySelectorAll('.intro h3,.screen i').forEach((el,i)=>{
+  let svg=document.createElementNS(ns,'svg')
+  svg.setAttribute('viewBox','-110 -110 220 220');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','sigil')
+  el.prepend(svg)
+  if(el.matches('h3'))register(svg,[0,1,2][i-1],4)
+  else{
+   svg.setAttribute('viewBox','-84 -110 208 220')
+   register(svg,0,6,true)
+  }
+ })
+ const tau=Math.PI*2
+ function polygon(n,a){let sector=tau/n;return Math.cos(Math.PI/n)/Math.cos((a+tau)%sector-sector/2)}
+ const points=Array.from({length:72},(_,i)=>{
+  const a=tau*i/72
+  return [Math.sin(a),-Math.cos(a),[polygon(3,a),polygon(4,a),1]]
+ })
+ function paint(item,t){
+  const {paths,phase}=item
+  paths.forEach((p,index)=>{
+   if(item.play){
+    const angle=index*(3.6+3.4*Math.sin(t*1.1))
+    p.setAttribute('transform','rotate('+angle+') scale('+Math.pow(.793,index)+')')
+    return
+   }
+   const k=phase+(t/5+3-index*.016)%3,j=Math.floor(k),f=.5-.5*Math.cos(Math.PI*(k-j))
+   const d=points.map(([x,y,r],i)=>{
+    let radius=r[j%3]*(1-f)+r[(j+1)%3]*f
+    return (i?'L':'M')+(x*radius*100).toFixed(1)+' '+(y*radius*100).toFixed(1)
+   }).join('')+'Z'
+   p.setAttribute('d',d)
+   p.setAttribute('transform','rotate('+(index*(4+4*Math.sin(t*.54))+12*Math.sin(t*.38+phase))+') scale('+Math.pow(paths.length>10?.912:.78,index)+')')
+  })
+ }
+ let time=0,last=0,frame
+ const visible=new IntersectionObserver(entries=>{for(const e of entries)items.find(i=>i.svg===e.target).visible=e.isIntersecting;sync()})
+ items.forEach(i=>{paint(i,0);visible.observe(i.svg)})
+ function tick(now){
+  if(now-last>40){time+=Math.min(now-last,70)/1000;last=now;items.forEach(i=>{if(i.visible)paint(i,time)})}
+  frame=requestAnimationFrame(tick)
+ }
+ function sync(){
+  cancelAnimationFrame(frame)
+  if(motion.matches){items.forEach(i=>paint(i,0));return}
+  if(!document.hidden&&!document.body.classList.contains('motionPaused')&&!document.querySelector('dialog[open]')&&items.some(i=>i.visible))frame=requestAnimationFrame(tick)
+ }
+ const observer=new MutationObserver(sync)
+ observer.observe(document.body,{attributes:true,attributeFilter:['class']})
+ document.querySelectorAll('dialog').forEach(d=>observer.observe(d,{attributes:true,attributeFilter:['open']}))
+ document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync)
+})()
+</script>

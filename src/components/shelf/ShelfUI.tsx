@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { BookInfo } from "./booksData";
 import type { ShelfMode } from "./scene/experience";
@@ -82,12 +81,12 @@ export function ShelfUI({
     <div className="shelf-ui pointer-events-none absolute inset-0" style={sans}>
       {/* Masthead */}
       <header className="absolute inset-x-0 top-0 flex flex-col items-center gap-2 px-5 pt-4 sm:pt-7">
-        <Link
+        <a
           href="/"
           className="pointer-events-auto inline-flex min-h-11 items-center self-start text-sm tracking-wide sm:absolute sm:left-8 sm:top-7"
         >
           ← jacklesser.me
-        </Link>
+        </a>
         <div className="pointer-events-none text-center">
           <h1 className="text-2xl italic leading-none sm:text-3xl" style={serifInk}>
             The Shelf

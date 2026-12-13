@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { BOOKS } from "./booksData";
 import { BOOK_MODEL_URLS } from "./registry";
@@ -85,7 +84,7 @@ export default function ShelfExperience() {
         />
       </div>
       <section id="shelf-volumes" tabIndex={-1} className="mx-auto max-w-3xl px-6 py-10">
-        <Link href="/" className="mb-4 inline-flex min-h-11 items-center text-inherit underline motion-safe:hidden">← jacklesser.me</Link>
+        <a href="/" className="mb-4 inline-flex min-h-11 items-center text-inherit underline motion-safe:hidden">← jacklesser.me</a>
         <h1 className="text-4xl motion-safe:hidden" style={{ color: "#2a2118" }}>The Shelf</h1>
         <h2 className="text-3xl" style={{ color: "#2a2118" }}>Browse all volumes</h2>
         <ul className="mt-4 divide-y divide-[#2a2118]/20">

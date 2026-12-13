@@ -51,6 +51,7 @@ ${['Imagine IF','Bitcoin Park','Tangents'].map((name,i)=>{
  <article><small>My role</small><p>${body}</p><label>${roles}</label><p class="by">${credit}</p><a href="https://www.youtube.com/${['playlist?list=PLLwxDBDGP_Js','@BitcoinPark/videos','@tangents_d/videos'][i]}">Watch the ${i?'channel':'summit'} ↗</a><details><summary>More from ${name}</summary>${more.map(x=>'<a href="https://youtu.be/'+x.id+'">'+x.title+' ↗<br><label>'+x.subtitle+' · '+x.duration+'</label></a>').join('')}</details></article></div></section>`
 }).join('')}
 ${read(__dirname+'/ending.html')}
+${read(__dirname+'/experience.html')}
 ${read(__dirname+'/closing.html')}
 <dialog aria-label="Photo archive" id="viewer"><nav><button onclick="showPhoto(idx-1,collection)">← Prev</button><output></output><button onclick="showPhoto(idx+1,collection)">Next →</button><button onclick="viewer.close()">Close ×</button></nav><img id="large" alt="Selected photograph"><p id="info"></p><small id="eventName"></small></dialog>
 <script>const photos=${JSON.stringify(photos.map(x=>{let d=details[x.src]||{};if(x.src.endsWith('/if26-02-IMG_4725.webp'))return ['/portfolio/photos/sf-twilight.webp','The Golden Gate Bridge at twilight.','San Francisco · 2026']

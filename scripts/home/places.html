@@ -24,12 +24,21 @@
  #places h2{margin:6px 0 16px}
  #places p{min-height:6em}
 }
+#places .album{position:relative;display:block;padding:0}
+#places .album img{touch-action:pan-y pinch-zoom}
+#places .frames:not([hidden]){position:absolute;bottom:10px;right:10px;display:flex;align-items:center;gap:0;background:#081b32e6;color:#fffaf0;border-radius:24px;padding:0;font:14px D;font-variant-numeric:tabular-nums}
+#places .frames[hidden]{display:none}
+#places .frames button{color:#ffda96;width:44px;height:44px;font:26px/1 D;border-radius:50%}
+#places .frames button:is(:hover,:focus-visible){background:#efc58333}
 </style>
 <section id="places" aria-label="Places I've worked and photographed">
  <div class="orbit"><canvas aria-hidden="true"></canvas></div>
  <article>
   <div class="location"><small></small><button aria-label="Previous place">←</button><button aria-label="Next place">→</button></div>
-  <figure aria-live="polite" aria-atomic="true"><h2></h2><img alt=""><p></p><p class="credit"></p></figure>
+  <figure aria-live="polite" aria-atomic="true"><h2></h2><div class="album">
+   <img alt="" draggable="false">
+   <div class="frames" hidden><button aria-label="Previous photo">‹</button><output></output><button aria-label="Next photo">›</button></div>
+  </div><p></p><p class="credit"></p></figure>
  </article>
  <nav aria-label="Explore by place"></nav>
 </section>
@@ -43,8 +52,21 @@
   ['Washington, D.C.',-77.04,38.91,'AI Hack for Freedom III','dc-hack-iii.webp','Two participants hugging at AI Hack for Freedom III','I photographed teams working around a library table and presenting their ideas on stage. I also caught this hug.'],
   ['Peru',-75,-10,'Photography','peru-2026-03-IMG_1714.webp','A weaver surrounded by colorful textiles in Peru','I took the mountain photograph at the top of this page in Peru. In this one, the color comes from the thread.'],
   ['Seoul',127.06,37.51,'COEX','seoul-library.webp','Towering bookshelves at COEX in Seoul','At COEX, the bookshelves reach almost to the glass roof.'],
-  ['Japan',138,36,'Photography','japan-shrine-path.webp','A stone path between green banners in Japan','A narrow path, green banners, and a little light coming through the trees. One of the quieter frames from my time in Japan.']
+  ['Japan',138,36,'Photography','japan-shrine-path.webp','A stone path between green banners in Japan','A narrow path, green banners, and a little light coming through the trees. One of the quieter frames from my time in Japan.'],
+  ['San Francisco',-122.478,37.82,'Photography','sf-twilight.webp','Lights along the Golden Gate Bridge at twilight','At twilight the lights came on along the Golden Gate. For a few minutes you could follow the curve of the cables all the way across the water.']
  ]
+ const extras={
+  'San Francisco':[
+   ['sf-locks.webp','Padlocks fastened to a fence near the bridge','A few steps back from the view, the fence was covered in padlocks.'],
+   ['sf-bay.webp','The bay and distant shoreline framed by the headlands','Looking back across the bay from the headlands, the city almost disappears into the haze.'],
+   ['sf-bridge.webp','Golden Gate Bridge in warm evening light','The last of the sun caught the steel while the shoreline below was already in shadow.']
+  ],
+  Japan:[
+   ['japan-wooded-steps.webp','Stone steps winding uphill under a canopy of trees','A staircase under the trees. You can just see where the sun breaks through at the top.'],
+   ['japan-temple-interior.webp','A gold altar framed by dark wooden doors','From the doorway, the first thing I could make out was the gold.'],
+   ['japan-light-installation.webp','Blue and violet lights hanging in long strands','A room full of light, one tiny point at a time.']
+  ]
+ }
  // Land samples in tenths of a degree from Natural Earth via world-atlas 2, 1:50m.
  const land=LAND_POINTS
  const rad=Math.PI/180,reduce=matchMedia('(prefers-reduced-motion: reduce)')
@@ -113,14 +135,42 @@
    }
   })
  }
+ const frames=section.querySelector('.frames')
+ let album=[],photo=0,touch
+ function showPhoto(index){
+  photo=(index+album.length)%album.length
+  const [file,alt,story,credit]=album[photo]
+  image.src='/portfolio/photos/'+file
+  image.alt=alt
+  frames.hidden=album.length===1
+  frames.querySelector('output').textContent=(photo+1)+' / '+album.length
+  section.querySelector('figure p').textContent=story
+  section.querySelector('.credit').textContent=credit||''
+ }
+ const [back,forward]=frames.querySelectorAll('button')
+ back.onclick=()=>showPhoto(photo-1)
+ forward.onclick=()=>showPhoto(photo+1)
+ frames.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault()
+   showPhoto(photo+(e.key==='ArrowLeft'?-1:1))
+  }
+ }
+ image.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null}
+ image.ontouchend=e=>{
+  if(!touch||album.length<2)return
+  const end=e.changedTouches[0],dx=end.clientX-touch.clientX
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(end.clientY-touch.clientY))showPhoto(photo+(dx<0?1:-1))
+  touch=null
+ }
  function select(index){
   active=(index+places.length)%places.length
   const [name,x,y,event,file,alt,story,credit]=places[active]
   heading.textContent=name
-  section.querySelector('small').textContent='0'+(active+1)+' / 06   ·   '+event
-  image.src='/portfolio/photos/'+file;image.alt=alt
-  section.querySelector('figure p').textContent=story
-  section.querySelector('.credit').textContent=credit||''
+  const num=n=>String(n).padStart(2,'0')
+  section.querySelector('small').textContent=num(active+1)+' / '+num(places.length)+'   ·   '+event
+  album=[[file,alt,story,credit],...(extras[name]||[])]
+  showPhoto(0)
   labels.forEach((b,i)=>[b,pins[i]].forEach(el=>el.setAttribute('aria-pressed',String(i===active))))
   cancelAnimationFrame(spin)
   const start=performance.now(),a=lon,b=lat,delta=((x-a)%360+540)%360-180
@@ -132,7 +182,7 @@
   }
   frame(start)
  }
- const [prev,next]=section.querySelectorAll('article button')
+ const [prev,next]=section.querySelectorAll('.location button')
  prev.onclick=()=>select(active-1);next.onclick=()=>select(active+1)
  canvas.onpointerdown=e=>{
   cancelAnimationFrame(spin);canvas.setPointerCapture(e.pointerId)

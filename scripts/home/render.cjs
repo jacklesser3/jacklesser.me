@@ -39,8 +39,8 @@ ${read(__dirname+'/ending.html')}
 <footer id="contact"><h2>Let’s talk<i>.</i></h2><a href="mailto:jacklesser44@gmail.com">jacklesser44@gmail.com ↗</a><a href="https://jacklesser.me/documents/Jack_Lesser_2026_Resume.pdf">Résumé ↗</a></footer>
 <dialog aria-label="Photo archive" id="viewer"><nav><button onclick="showPhoto(idx-1)">← Prev</button><output></output><button onclick="showPhoto(idx+1)">Next →</button><button onclick="viewer.close()">Close ×</button></nav><img id="large" alt="Selected photograph"><p id="info"></p><small id="eventName"></small></dialog>
 <script>const photos=${JSON.stringify(photos.map(x=>{let d=details[x.src]||{};return [x.src,d.bio||x.alt,[d.event,d.date].filter(Boolean).join(' · ')]}))};let idx=0;function showPhoto(n){idx=(n+photos.length)%photos.length;[large.src,info.textContent,eventName.textContent]=photos[idx];document.querySelector('output').textContent=(idx+1)+' / '+photos.length;if(!viewer.open)viewer.showModal()}document.onkeydown=e=>{if(viewer.open&&['ArrowLeft','ArrowRight'].includes(e.key))showPhoto(idx+(e.key==='ArrowLeft'?-1:1))}</script>`
-s=s.replace('REEL_DATA','/reel/jack-lesser-2026.mp4?v=dc')
-s=s.replace('SUBTITLE_DATA','/reel/captions.vtt')
+s=s.replace('REEL_DATA','/reel/jack-lesser-2026.mp4?v=panel26')
+s=s.replace('SUBTITLE_DATA','/reel/captions.vtt?v=panel26')
 s+=read(__dirname+'/spotlight.html')+read(__dirname+'/morph.html')+read(__dirname+'/shapes.html')
 s=s.replaceAll('Bitcoin Takeover','Takeover')
 // Keep the portfolio metadata and icons from Next's static export.

@@ -4,6 +4,10 @@ main article{display:flex;align-items:center;justify-content:space-between;flex:
 main h1{font-size:9.5vw}
 main aside{bottom:1vw}
 main #watch{display:block;position:relative;width:44vw;flex:none;aspect-ratio:16/9;overflow:hidden;margin:0;border-radius:5px;box-shadow:0 16px 50px #03152955;color:#fffaf0;text-align:left;background:#0d2035}
+@media(min-width:791px){
+ main{min-height:100vh;min-height:100dvh}
+ main aside{bottom:clamp(12px,3vh,40px)}
+}
 @media(max-width:790px){
 main article{flex-direction:column;align-items:start;padding:6vw 5% 62px;gap:30px}
 main h1{font-size:min(18vw,108px)}

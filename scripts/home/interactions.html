@@ -198,7 +198,7 @@ narrow.addEventListener('change',()=>{if(archive.open)render()})
 })()
 </script>
 <style>
-header .available,#contact .available{display:inline-flex;gap:10px;align-items:center;padding:0;color:#ffda96;font:15px D;white-space:nowrap}
+#contact .available{display:inline-flex;gap:10px;align-items:center;padding:0;color:#ffda96;font:15px D;white-space:nowrap}
 .available:before{content:'';width:7px;height:7px;border-radius:50%;background:#efc583;box-shadow:0 0 0 4px #efc5831c}
 @media(prefers-reduced-motion:no-preference){body:not(.motionPaused) .available:before{animation:glimmer 4.5s ease-in-out infinite alternate}}
 @keyframes glimmer{to{box-shadow:0 0 0 6px #efc58309,0 0 15px #efc58399}}
@@ -214,11 +214,9 @@ header .available,#contact .available{display:inline-flex;gap:10px;align-items:c
 @media(max-width:700px){
  main header{flex-wrap:wrap;gap:8px;padding:14px 5%;position:relative}
  main header nav{gap:12px}
- main header .available{font:12px D;gap:7px}
- main header .available:before{width:5px;height:5px}
  #contact .next{gap:20px;font-size:16px}
  #contact .mail{padding:13px 20px}
  #approach h3 small{font-size:12px}
 }
-@media(max-width:360px){main header strong{font-size:21px} main header nav{gap:8px;font-size:13px}main header .available{font-size:11px}}
+@media(max-width:360px){main header strong{font-size:21px} main header nav{gap:8px;font-size:13px}}
 </style>

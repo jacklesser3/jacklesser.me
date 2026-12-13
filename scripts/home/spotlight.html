@@ -1,12 +1,16 @@
 <style>
+.landing{display:block;padding:0;gap:0}
 main{height:auto;min-height:40vw;display:flex;flex-direction:column}
 main article{display:flex;align-items:center;justify-content:space-between;flex:1;padding:4vw 5% 6vw;position:relative;z-index:1}
 main h1{font-size:9.5vw}
 main aside{bottom:1vw}
 main #watch{display:block;position:relative;width:44vw;flex:none;aspect-ratio:16/9;overflow:hidden;margin:0;border-radius:5px;box-shadow:0 16px 50px #03152955;color:#fffaf0;text-align:left;background:#0d2035}
 @media(min-width:791px){
- main{min-height:100vh;min-height:100dvh}
- main aside{bottom:clamp(12px,3vh,40px)}
+ .landing{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+ main{flex:1;min-height:auto}
+ main article{padding-block:clamp(18px,4vh,64px) clamp(60px,8vh,100px)}
+ .landing .lead{padding-block:clamp(18px,3.5vh,56px)}
+ main aside{bottom:clamp(8px,1.5vh,26px)}
 }
 @media(max-width:790px){
 main article{flex-direction:column;align-items:start;padding:6vw 5% 62px;gap:30px}
@@ -26,6 +30,20 @@ main #watch b{font-size:clamp(23px,2.1vw,36px)}
  .lead{display:grid;gap:22px;justify-items:start}
  .lead p{text-wrap:pretty}
  .lead a{font-size:16px;min-height:48px;padding:10px 19px}
+}
+@media(min-width:791px) and (min-aspect-ratio:2/1){
+ main header{padding-block:12px}
+ main article{padding-block:10px 52px}
+ main #watch{width:min(44vw,92vh)}
+ main h1{font-size:min(9.5vw,20vh)}
+ .landing .lead{padding-block:12px}
+ .landing .lead p{font-size:clamp(22px,5vh,48px)}
+}
+@media(max-width:790px) and (max-height:760px){
+ main article{padding-block:16px 54px;gap:16px}
+ main h1{font-size:min(16vw,10vh)}
+ .landing .lead{gap:12px;padding-block:14px}
+ .landing .lead p{font-size:22px}
 }
 </style>
 <style>

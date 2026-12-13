@@ -3,7 +3,7 @@ const asset=f=>'data:'+({woff2:'font/woff2',jpg:'image/jpeg',webp:'image/webp'}[
 vid.Tangents.sort((a,b)=>Number(b.id==='Ev57R9u_tps')-Number(a.id==='Ev57R9u_tps'))
 const hero=old.replace('BARLOW_FONT',asset('src/app/fonts/barlow-condensed-500.woff2'))
  .replace('DM_FONT',asset('src/app/fonts/dm-sans.woff2'))
-let s=hero+read(__dirname+'/extra.html')+`<style>
+let s=hero.replace('<main>','<div class="landing"><main>')+read(__dirname+'/extra.html')+`<style>
 body{background:#11243a;color:#f6f3ed}a,button{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;font:inherit;cursor:pointer}a:hover,button:hover{color:#edc07c}
 main:after{content:"";position:absolute;inset:72% 0 0;background:linear-gradient(transparent,#11243a);pointer-events:none}aside{z-index:2}
 section{margin:0 7%;padding:4vw 0;gap:5vw}h2{font-size:5.4vw;letter-spacing:-.02em}h3{font:3.65vw/1.1 B}p{line-height:1.5}section p{font-size:clamp(17px,1.38vw,22px);color:#d0d9e2;margin:16px 0 22px;max-width:36em}
@@ -27,6 +27,7 @@ dialog{background:#10243b;color:white;border:0;padding:20px;margin:auto;width:mi
   <p>I design experiences that bring people together and create media that helps ideas travel.</p>
   <a href="#approach">View my work <i aria-hidden="true">↓</i></a>
 </section>
+</div>
 <section class="intro" id="approach" tabindex="-1"><article><small>How I approach the work</small><h2>It starts with<br>how it feels<i>.</i></h2>
 <svg viewBox="0 0 400 350" fill="none" stroke="#ebbf7c">${Array.from({length:17},(_,n)=>'<path opacity="'+(1-n*.047)+'" transform="translate(200 227) rotate('+n*3+') scale('+Math.pow(.91,n)+') translate(-200 -227)" d="M200 16L17 333H383Z"/>').join('')}</svg></article>
 <summary>${['Aura','Soul','Time'].map((x,i)=>'<h3>'+x+' <small>'+['How it feels','What brings us together','How it comes to life'][i]+'</small></h3><p>'+texts[i]+'</p>').join('')}<a href="https://jacklesser.me/freedom-from-tech">Explore the practice ↗</a></summary></section>

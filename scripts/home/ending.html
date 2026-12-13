@@ -5,14 +5,23 @@
 <section id="about"><img src="/portfolio/photos/jack-lesser-peru.jpg" alt="Jack in the mountains of Peru"><summary><h2>I’m Jack<i>.</i></h2><p>I work across events, media, and community, from the first plan to the day it happens.</p><p>I’m interested in freedom technology and freedom from technology. Away from a screen, I teach yoga, travel, and take photographs.</p><a href="https://jacklesser.me/timeless">Notes, reading & reflections ↗</a></summary></section>
 <script>
 const film=document.querySelector('#film'),player=film.querySelector('video')
-document.querySelector('#watch').onclick=()=>{
+document.querySelector('#watch').onclick=event=>{
+ const from=event.currentTarget.getBoundingClientRect()
  film.showModal()
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const to=player.getBoundingClientRect()
+  const dx=from.left+from.width/2-to.left-to.width/2
+  const dy=from.top+from.height/2-to.top-to.height/2
+  const scale=Math.min(from.width/to.width,from.height/to.height)
+  player.animate([{transform:`translate(${dx}px,${dy}px) scale(${scale})`},{transform:'none'}],
+   {duration:460,easing:'cubic-bezier(.2,.76,.23,1)'})
+ }
  if(!player.src)player.src='REEL_DATA'
  player.play().catch(()=>player.focus())
 }
 film.querySelector('button').onclick=()=>film.close()
 film.onclick=e=>{if(e.target===film)film.close()}
-film.onclose=()=>{player.pause();player.currentTime=0}
+film.onclose=()=>{film.querySelector('details').open=false;player.pause();player.currentTime=0}
 const thread=document.querySelector('#thread')
 function progress(){
  const start=document.querySelector('main').offsetHeight*.55

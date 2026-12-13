@@ -4,7 +4,7 @@ main{height:auto;min-height:40vw;display:flex;flex-direction:column}
 main article{display:flex;align-items:center;justify-content:space-between;flex:1;padding:4vw 5% 6vw;position:relative;z-index:1}
 main h1{font-size:9.5vw}
 main aside{bottom:1vw}
-main #watch{display:block;position:relative;width:44vw;flex:none;aspect-ratio:16/9;overflow:hidden;margin:0;border-radius:5px;box-shadow:0 16px 50px #03152955;color:#fffaf0;text-align:left;background:#0d2035}
+main #watch{display:block;position:relative;width:44vw;flex:none;aspect-ratio:16/9;overflow:hidden;margin:0;border-radius:5px;box-shadow:0 20px 46px #03152966,0 0 48px 3px #ffbf621f,0 0 110px 8px #ffbd5a19;color:#fffaf0;text-align:left;background:#0d2035}
 @media(min-width:791px){
  .landing{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
  main{flex:1;min-height:auto}
@@ -50,6 +50,23 @@ main #watch b{font-size:clamp(23px,2.1vw,36px)}
 .screen{display:block;position:relative;isolation:isolate;aspect-ratio:16/9;overflow:hidden;background:#071626;border-radius:5px}
 .screen video,.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
 .screen.running .still{opacity:0}
+#watch::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:#ffd894;transform-origin:left;transform:scaleX(var(--elapsed,0));box-shadow:0 0 10px #ffc46699}
+#watch:is(:hover,:focus-visible) .sigil{transform:scale(1.18)}
+@keyframes mountains{to{transform:scale(1.055)}}
+@media(prefers-reduced-motion:no-preference){
+ main::before{animation:mountains 26s ease-in-out infinite alternate;transform-origin:52% 46%}
+ .motionPaused main::before,body:has(dialog[open]) main::before{animation-play-state:paused}
+ #film[open]::backdrop{animation:dim .38s ease-out}
+ @keyframes dim{from{background:#050d1900}to{background:#040a12}}
+}
+@media(prefers-reduced-motion:reduce){#watch::after{display:none}}
+#film[open]{display:grid;grid-template-rows:auto minmax(0,1fr);padding:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#040a12;overflow:hidden}
+#film[open] video{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:contain}
+#film[open] button{margin:0 1rem 0 auto;padding:12px}
+#film details{position:absolute;top:0;left:0;max-width:min(530px,75vw);background:#040a12ed;padding:12px 20px;z-index:1;max-height:80%;overflow:auto}
+#film summary{cursor:pointer;color:#efc583}
+#film figcaption{line-height:1.5}
+#film::backdrop{background:#040a12}
 .screen .panel{transform:scale(1.14);transform-origin:50% 14%;animation:drift 9s ease-in-out infinite alternate paused}
 .screen.running .panel{animation-play-state:running}
 .screen .panel+b{background:linear-gradient(transparent 43%,#08192e 74%,#061327)}

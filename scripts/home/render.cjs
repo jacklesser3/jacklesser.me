@@ -23,7 +23,11 @@ figcaption{font:18px D;margin-top:14px}label{font-size:15px}.project details{mar
 dialog{background:#10243b;color:white;border:0;padding:20px;margin:auto;width:min(94vw,920px)}dialog::backdrop{background:#050d19ea}dialog img{height:57vh;object-fit:contain;aspect-ratio:auto}dialog nav{margin:16px 0}dialog p{font-size:16px;max-width:none;margin:12px 0}
 @media(max-width:700px){section,.project{display:block;margin:0 5%;padding:32px 0}.intro{padding:34px 0;position:relative}.intro article,.intro summary{width:100%}.intro article{padding-bottom:30px}.intro h3,h3{font-size:32px}.intro h3 small{font-size:13px}.intro h2{max-width:70%}svg{position:absolute;width:26%;right:0;top:37px}h2{font-size:44px}.line{padding:30px 0 18px}.line p{margin-top:12px}.gallery{padding:0 5%;grid-template-columns:1fr 1fr;grid-template-rows:32vw 32vw 45vw;gap:2vw}.gallery button:last-child{grid-column:1/3}.caption{padding:15px 0 36px}.caption button{display:block;margin-top:12px}.project{padding:24px 0}.play{margin-top:24px}#about img{width:100%;aspect-ratio:1.5;margin-bottom:24px}footer{padding:32px 0}dialog nav{gap:8px}}
 </style>
-<section class="intro"><article><small>How I approach the work</small><h2>It starts with<br>how it feels<i>.</i></h2>
+<section class="lead" aria-label="Introduction">
+  <p>I design experiences that bring people together and create media that helps ideas travel.</p>
+  <a href="#approach">View my work <i aria-hidden="true">↓</i></a>
+</section>
+<section class="intro" id="approach" tabindex="-1"><article><small>How I approach the work</small><h2>It starts with<br>how it feels<i>.</i></h2>
 <svg viewBox="0 0 400 350" fill="none" stroke="#ebbf7c">${Array.from({length:17},(_,n)=>'<path opacity="'+(1-n*.047)+'" transform="translate(200 227) rotate('+n*3+') scale('+Math.pow(.91,n)+') translate(-200 -227)" d="M200 16L17 333H383Z"/>').join('')}</svg></article>
 <summary>${['Aura','Soul','Time'].map((x,i)=>'<h3>'+x+' <small>'+['How it feels','What brings us together','How it comes to life'][i]+'</small></h3><p>'+texts[i]+'</p>').join('')}<a href="https://jacklesser.me/freedom-from-tech">Explore the practice ↗</a></summary></section>
 <section class="line" id="work"><h2>Produced locally<i>.</i></h2><p>People, places, and moments I’ve photographed.</p></section>

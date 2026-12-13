@@ -1,16 +1,27 @@
 <style>
-main{height:auto;min-height:48vw;display:flex;flex-direction:column}
-main article{display:flex;align-items:center;justify-content:space-between;flex:1;padding:5vw 5% 8vw;position:relative;z-index:1}
+main{height:auto;min-height:40vw;display:flex;flex-direction:column}
+main article{display:flex;align-items:center;justify-content:space-between;flex:1;padding:4vw 5% 6vw;position:relative;z-index:1}
 main h1{font-size:9.5vw}
-main p{max-width:min(39vw,21em);margin:1.7vw 0 0;text-wrap:pretty}
-main aside{bottom:4%}
-main #watch{display:block;position:relative;width:40vw;flex:none;aspect-ratio:16/9;overflow:hidden;margin:0;border-radius:5px;box-shadow:0 16px 50px #03152955;color:#fffaf0;text-align:left;background:#0d2035}
+main aside{bottom:1vw}
+main #watch{display:block;position:relative;width:44vw;flex:none;aspect-ratio:16/9;overflow:hidden;margin:0;border-radius:5px;box-shadow:0 16px 50px #03152955;color:#fffaf0;text-align:left;background:#0d2035}
 @media(max-width:790px){
-main article{flex-direction:column;align-items:start;padding:7vw 5% 85px;gap:30px}
+main article{flex-direction:column;align-items:start;padding:6vw 5% 62px;gap:30px}
 main h1{font-size:min(18vw,108px)}
-main p{max-width:23em;margin-top:18px;font-size:17px}
 main #watch{width:min(100%,540px);align-self:center}
-main aside{bottom:21px}
+main aside{bottom:10px}
+}
+main #watch b{font-size:clamp(23px,2.1vw,36px)}
+.lead{margin:0 5%;padding:clamp(24px,3vw,56px) 0;border-bottom:1px solid #efc58355}
+.lead p{font:clamp(26px,2.6vw,52px)/1.17 B;color:#fffaf0;max-width:25em;margin:0;text-wrap:balance}
+.lead a{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:52px;padding:12px 23px;border:1px solid #efc583;border-radius:999px;white-space:nowrap;font-size:17px}
+.lead a i{font:22px/1 D;color:inherit}
+.lead a:is(:hover,:focus-visible){color:#11243a;background:#efc583}
+#approach:focus{outline:none}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(max-width:790px){
+ .lead{display:grid;gap:22px;justify-items:start}
+ .lead p{text-wrap:pretty}
+ .lead a{font-size:16px;min-height:48px;padding:10px 19px}
 }
 </style>
 <style>

@@ -47,6 +47,7 @@ main h1.moving,main h1.moving i{color:transparent}
  function draw(t){
   if(t===last)return
   last=t
+  heading.dataset.blend=String(t)
   ctx.clearRect(0,0,W,H)
   if(t===0||t===1){ctx.drawImage(plates[t].sheet,0,0);return}
   pixels.fill(0)

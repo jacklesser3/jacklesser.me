@@ -20,7 +20,6 @@
  const buttons=Array.from(approach.querySelectorAll('h3 button'))
  const figure=approach.querySelector('article svg'),paths=Array.from(figure.querySelectorAll('path'))
  const reduce=matchMedia('(prefers-reduced-motion:reduce)')
- const mobile=matchMedia('(max-width:790px)')
  const clamp=x=>Math.min(1,Math.max(0,x))
  const smooth=x=>clamp(x)**2*(3-2*clamp(x))
  const paused=()=>reduce.matches||document.body.classList.contains('motionPaused')
@@ -49,6 +48,7 @@
  }
  function choose(i){
   active=i
+  window.chooseScene?.(i)
   buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)))
   if(paused()){weights=buttons.map((_,j)=>Number(i===j));paint()}
  }
@@ -61,12 +61,6 @@
   main.style.setProperty('--scenery',1-smooth((progress-.08)/.82))
   main.style.setProperty('--headline',1-smooth((progress-.06)/.51))
   assembly=clamp((innerHeight-figure.getBoundingClientRect().top)/Math.min(innerHeight*.44,figure.clientHeight+80))
-  if(mobile.matches&&visible&&!paused() && !approach.contains(document.activeElement)){
-   // Change the shape while the illustration is still on screen.
-   const y=figure.getBoundingClientRect().top/innerHeight
-   const nearest=y>.45?0:y>.23?1:2
-   if(nearest!==active)choose(nearest)
-  }
  }
  function tick(now){
   if(now-last>=40){

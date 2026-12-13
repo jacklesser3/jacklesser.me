@@ -1,4 +1,5 @@
-const fs=require('fs'),root=process.cwd()+'/src/components/portfolio/',read=f=>fs.readFileSync(f,'utf8'),old=read(__dirname+'/hero.html'),source=read(root+'Portfolio.tsx'),data=f=>JSON.parse(read(root+f+'.json')),vid=data('videos'),details=data('photoDetails'),pics=data('photos'),photos=Object.values(pics).flat().filter((v,i,a)=>a.findIndex(x=>x.src===v.src)===i),texts=[...source.matchAll(/text: "([^"]+)"/g)].map(x=>x[1])
+const fs=require('fs'),root=process.cwd()+'/src/components/portfolio/',read=f=>fs.readFileSync(f,'utf8'),old=read(__dirname+'/hero.html'),data=f=>JSON.parse(read(root+f+'.json')),vid=data('videos'),details=data('photoDetails'),pics=data('photos'),photos=Object.values(pics).flat().filter((v,i,a)=>a.findIndex(x=>x.src===v.src)===i)
+const chapters=require('./chapters.json')
 const asset=f=>'data:'+({woff2:'font/woff2',jpg:'image/jpeg',webp:'image/webp'}[f.split('.').pop()])+';base64,'+fs.readFileSync(f).toString('base64')
 vid.Tangents.sort((a,b)=>Number(b.id==='Ev57R9u_tps')-Number(a.id==='Ev57R9u_tps'))
 const hero=old.replace('BARLOW_FONT',asset('src/app/fonts/barlow-condensed-500.woff2'))
@@ -24,23 +25,36 @@ dialog{background:#10243b;color:white;border:0;padding:20px;margin:auto;width:mi
 @media(max-width:700px){section,.project{display:block;margin:0 5%;padding:32px 0}.intro{padding:34px 0;position:relative}.intro article,.intro summary{width:100%}.intro article{padding-bottom:30px}.intro h3,h3{font-size:32px}.intro h3 small{font-size:13px}.intro h2{max-width:70%}svg{position:absolute;width:26%;right:0;top:37px}h2{font-size:44px}.line{padding:30px 0 18px}.line p{margin-top:12px}.gallery{padding:0 5%;grid-template-columns:1fr 1fr;grid-template-rows:32vw 32vw 45vw;gap:2vw}.gallery button:last-child{grid-column:1/3}.caption{padding:15px 0 36px}.caption button{display:block;margin-top:12px}.project{padding:24px 0}.play{margin-top:24px}#about img{width:100%;aspect-ratio:1.5;margin-bottom:24px}footer{padding:32px 0}dialog nav{gap:8px}}
 </style>
 <section class="lead" aria-label="Introduction">
-  <p>I design experiences that <i>bring people together</i> and create media that <i>helps ideas travel.</i></p>
+  <p>I <i>bring people together</i> through live experiences, thoughtful marketing, and <i>stories that travel beyond the room.</i></p>
   <a href="#approach">View my work <i aria-hidden="true">↓</i></a>
 </section>
 </div>
-<section class="intro" id="approach" tabindex="-1"><article><small>How I approach the work</small><h2>It starts with<br>how it feels<i>.</i></h2>
+<section class="intro" id="approach" tabindex="-1"><article><figure class="cinema"><video muted playsinline loop preload="none" poster="/reel/aura.jpg" data-index="0" src="/reel/aura.mp4"></video><video muted playsinline loop preload="none" poster="/reel/soul.jpg" data-index="1" src="/reel/soul.mp4"></video><video muted playsinline loop preload="none" poster="/reel/time.jpg" data-index="2" src="/reel/time.mp4"></video></figure><small>What I bring to a team</small><h2>It starts with<br>how it feels<i>.</i></h2>
 <svg viewBox="0 0 400 350" fill="none" stroke="#ebbf7c">${Array.from({length:17},(_,n)=>'<path opacity="'+(1-n*.047)+'" transform="translate(200 227) rotate('+n*3+') scale('+Math.pow(.91,n)+') translate(-200 -227)" d="M200 16L17 333H383Z"/>').join('')}</svg></article>
-<summary>${['Aura','Soul','Time'].map((x,i)=>'<section class="pillar"><h3><button type="button">'+x+' <small>'+['How it feels','What brings us together','How it comes to life'][i]+'</small></button></h3><p>'+texts[i]+'</p></section>').join('')}<a href="https://jacklesser.me/freedom-from-tech">Explore the practice ↗</a></summary></section>
+<summary>
+<section class="pillar"><h3><button type="button">Aura <small>Creative strategy</small></button></h3><p>I find the story behind a gathering and shape how people first encounter it, from the campaign and invitation to the music they hear when they walk in.</p></section>
+<section class="pillar"><h3><button type="button">Soul <small>Experience production</small></button></h3><p>I bring speakers, partners, and production crews together. I plan the sessions and leave time for the conversations that happen between them.</p></section>
+<section class="pillar"><h3><button type="button">Time <small>Media & distribution</small></button></h3><p>I turn a conversation into a show, a newsletter, or a short film so people who missed the event can still be part of it.</p></section><a href="https://jacklesser.me/freedom-from-tech">Explore the practice ↗</a></summary></section>
 <section class="line" id="work"><h2>Produced locally<i>.</i></h2><p>People, places, and moments I’ve photographed.</p></section>
 <div class="gallery">${[pics.GFTS[0],pics.GFTS[1],pics.GFTS[11],pics.GFTS[3]].map(x=>'<button onclick="showPhoto('+photos.indexOf(x)+')"><img alt="'+x.alt+'" src="'+x.src+'"></button>').join('')}</div>
-<section class="caption">Global Freedom Tech Summit　 /　 2026<button onclick="showPhoto(0)">Browse all ${photos.length} photographs　→</button></section>
+<section class="caption">Global Freedom Tech Summit　 /　 2026<button onclick="openArchive()">Browse all ${photos.length} photographs　→</button></section>
 ${read(__dirname+'/places.html')}
-<section class="line"><h2>Distributed globally<i>.</i></h2><p>Create the feeling. Capture the moment. Share with the world.</p></section>
-${['Imagine IF','Bitcoin Park','Tangents'].map((name,i)=>{let [v,...more]=vid[name];return `<section class="project"><summary><small>${['Summit production','Austin operations','Show & newsletter'][i]}</small><h3>${name}</h3><p>${texts[i+3]}</p><a href="https://www.youtube.com/${['playlist?list=PLLwxDBDGP_Js','@BitcoinPark/videos','@tangents_d/videos'][i]}">Watch the ${i?'channel':'summit'} ↗</a><details><summary>More from ${name}</summary>${more.map(x=>'<a href="https://youtu.be/'+x.id+'">'+x.title+' ↗<br><label>'+x.subtitle+' · '+x.duration+'</label></a>').join('')}</details></summary><summary><a class="play screen" href="https://youtu.be/${v.id}" aria-label="Play ${v.title} on YouTube, ${v.duration}">${i===1?'<img class="panel" src="/portfolio/videos/YRZhk4Fbhrc.webp" alt="">':'<video muted loop playsinline aria-hidden="true" preload="none" poster="/reel/'+(i?'haley':'opening')+'-preview.jpg" data-clip="/reel/'+(i?'haley':'opening')+'-preview.mp4"></video>'}<b><i aria-hidden="true"></i><em>${i?v.title:'The Future Is Imagined'}</em><small>${v.duration}</small></b></a><figcaption>${i?v.subtitle:'Day 1 opening film · Cultivator'}</figcaption></summary></section>`}).join('')}
+<section class="line" id="projects"><h2>Distributed globally<i>.</i></h2><p>Create the feeling. Capture the moment. Share with the world.</p></section>
+${['Imagine IF','Bitcoin Park','Tangents'].map((name,i)=>{
+ const [v,...more]=vid[name]
+ const {location,headline,body,roles,credit,poster}=chapters[i]
+ return `<section class="project chapter" id="chapter-${i+1}">
+ <article><small>0${i+1}　 /　 ${location}</small><h3>${name}<i>.</i></h3>
+ <p>${headline}</p><button class="behind" aria-expanded="false" aria-controls="story-${i}">Behind the scenes <i>＋</i></button></article>
+ <figure><a class="play screen" href="https://youtu.be/${v.id}" aria-label="Play ${v.title} on YouTube, ${v.duration}">${i===1?'<img class="panel" src="/portfolio/videos/YRZhk4Fbhrc.webp" alt="">':'<video muted loop playsinline aria-hidden="true" preload="none" poster="/reel/'+(i?'haley':'opening')+'-preview.jpg" data-clip="/reel/'+(i?'haley':'opening')+'-preview.mp4"></video>'}<b><i aria-hidden="true"></i><em>${i?v.title:'The Future Is Imagined'}</em><small>${v.duration}</small></b></a><figcaption>${i?v.subtitle:'Day 1 opening film · Cultivator'}</figcaption></figure>
+ <div class="story" id="story-${i}" hidden><img src="${poster}" loading="lazy" alt="">
+ <article><small>My role</small><p>${body}</p><label>${roles}</label><p class="by">${credit}</p><a href="https://www.youtube.com/${['playlist?list=PLLwxDBDGP_Js','@BitcoinPark/videos','@tangents_d/videos'][i]}">Watch the ${i?'channel':'summit'} ↗</a><details><summary>More from ${name}</summary>${more.map(x=>'<a href="https://youtu.be/'+x.id+'">'+x.title+' ↗<br><label>'+x.subtitle+' · '+x.duration+'</label></a>').join('')}</details></article></div></section>`
+}).join('')}
 ${read(__dirname+'/ending.html')}
 ${read(__dirname+'/closing.html')}
 <dialog aria-label="Photo archive" id="viewer"><nav><button onclick="showPhoto(idx-1,collection)">← Prev</button><output></output><button onclick="showPhoto(idx+1,collection)">Next →</button><button onclick="viewer.close()">Close ×</button></nav><img id="large" alt="Selected photograph"><p id="info"></p><small id="eventName"></small></dialog>
-<script>const photos=${JSON.stringify(photos.map(x=>{let d=details[x.src]||{};return [x.src,d.bio||x.alt,[d.event,d.date].filter(Boolean).join(' · ')]}))};let idx=0,collection=photos,swipe
+<script>const photos=${JSON.stringify(photos.map(x=>{let d=details[x.src]||{};if(x.src.endsWith('/if26-02-IMG_4725.webp'))return ['/portfolio/photos/sf-twilight.webp','The Golden Gate Bridge at twilight.','San Francisco · 2026']
+ return [x.src,d.bio||x.alt,[d.event,d.date].filter(Boolean).join(' · ')]}))};let idx=0,collection=photos,swipe
 function showPhoto(n,items=photos){
  collection=items
  idx=(n+items.length)%items.length
@@ -66,9 +80,9 @@ large.ontouchend=e=>{
  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(end.clientY-swipe.clientY))showPhoto(idx+(dx<0?1:-1),collection)
  swipe=null
 }</script>`
-s=s.replace('REEL_DATA','/reel/jack-lesser-2026.mp4?v=panel26')
+s=s.replace('REEL_DATA','/reel/jack-lesser-2026.mp4?v=valley')
 s=s.replace('SUBTITLE_DATA','/reel/captions.vtt?v=panel26')
-s+=read(__dirname+'/spotlight.html')+read(__dirname+'/morph.html')+read(__dirname+'/shapes.html')+read(__dirname+'/approach.html')
+s+=read(__dirname+'/spotlight.html')+read(__dirname+'/morph.html')+read(__dirname+'/shapes.html')+read(__dirname+'/approach.html')+read(__dirname+'/interactions.html')
 s=s.replaceAll('Bitcoin Takeover','Takeover')
 // Keep the portfolio metadata and icons from Next's static export.
 const tags = read('out/index.html').match(/<meta (?:property|name)="(?:og:|twitter:|description|robots)[^>]*>|<link rel="(?:canonical|icon|apple-touch-icon)"[^>]*>/g)

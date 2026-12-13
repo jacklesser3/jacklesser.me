@@ -17,12 +17,12 @@
 .location button{font-size:24px;width:42px;height:42px;border:1px solid #efc58366;border-radius:50%}
 .location small{margin-right:auto}
 @media(max-width:790px){
- #places{grid-template-columns:100%;gap:16px;padding:28px 0}
- .orbit{width:min(73vw,340px);margin:auto}
+ #places{grid-template-columns:100%;gap:12px;padding:20px 0}
+ .orbit{width:min(68vw,310px);margin:auto}
  #places nav{gap:2px}
  #places nav button{padding:10px 11px;font-size:14px}
  #places h2{margin:6px 0 16px}
- #places p{min-height:6em}
+ #places p{min-height:4.5em}
 }
 #places .album{position:relative;display:block;padding:0}
 #places .album img{touch-action:pan-y pinch-zoom}
@@ -30,6 +30,12 @@
 #places .frames[hidden]{display:none}
 #places .frames button{color:#ffda96;width:44px;height:44px;font:26px/1 D;border-radius:50%}
 #places .frames button:is(:hover,:focus-visible){background:#efc58333}
+#places .thumbs{display:flex;gap:8px;padding:0;margin-top:10px}
+#places .thumbs button{width:min(22%,88px);height:clamp(44px,4vw,54px);padding:2px;background:none;border:1px solid transparent;border-radius:5px;overflow:hidden}
+#places .thumbs img{width:100%;height:100%;object-fit:cover;opacity:.7}
+#places .thumbs button[aria-pressed=true]{border-color:#ffda96}
+#places .thumbs button:is(:hover,:focus-visible,[aria-pressed=true]) img{opacity:1}
+#places .thumbs:empty{margin:0}
 </style>
 <section id="places" aria-label="Places I've worked and photographed">
  <div class="orbit"><canvas aria-hidden="true"></canvas></div>
@@ -38,7 +44,7 @@
   <figure aria-live="polite" aria-atomic="true"><h2></h2><div class="album">
    <img alt="" draggable="false">
    <div class="frames" hidden><button aria-label="Previous photo">‹</button><output></output><button aria-label="Next photo">›</button></div>
-  </div><p></p><p class="credit"></p></figure>
+  </div><div class="thumbs" role="group" aria-label="Choose a photo"></div><p></p><p class="credit"></p></figure>
  </article>
  <nav aria-label="Explore by place"></nav>
 </section>
@@ -47,7 +53,7 @@
  const section=document.querySelector('#places'),orbit=section.querySelector('.orbit')
  const canvas=orbit.querySelector('canvas'),ctx=canvas.getContext('2d')
  const places=[
-  ['Austin',-97.74,30.27,'Higher Ground Yoga','teaching-rooftop.webp','Jack leading rooftop yoga in Austin','Some days in Austin I’m coordinating a summit at Bitcoin Park. On this rooftop, I’m asking everyone to put their phones away and take a breath.','Photo by @julz.delviscio'],
+  ['Austin',-97.74,30.27,'Yoga & Takeover','teaching-rooftop.webp','Jack leading rooftop yoga in Austin','Some days in Austin I’m coordinating a summit at Bitcoin Park. On this rooftop, I’m asking everyone to put their phones away and take a breath.','Photo by @julz.delviscio'],
   ['Nashville',-86.78,36.16,'Imagine IF','if26-cathie-wood.webp','Cathie Wood on stage at Imagine IF','Before the first speaker took the stage at Imagine IF, I worked on the website, campaigns, and speaker coordination that brought the room together.'],
   ['Washington, D.C.',-77.04,38.91,'AI Hack for Freedom III','dc-hack-iii.webp','Two participants hugging at AI Hack for Freedom III','I photographed teams working around a library table and presenting their ideas on stage. I also caught this hug.'],
   ['Peru',-75,-10,'Photography','peru-2026-03-IMG_1714.webp','A weaver surrounded by colorful textiles in Peru','I took the mountain photograph at the top of this page in Peru. In this one, the color comes from the thread.'],
@@ -56,6 +62,22 @@
   ['San Francisco',-122.478,37.82,'Photography','sf-twilight.webp','Lights along the Golden Gate Bridge at twilight','At twilight the lights came on along the Golden Gate. For a few minutes you could follow the curve of the cables all the way across the water.']
  ]
  const extras={
+  Austin:[
+   ['teaching-wild-thing.webp','Yoga students reaching overhead in Wild Thing','From the back of the rooftop, you can see the whole class move through Wild Thing together.','Photo by @julz.delviscio'],
+   ['takeover-panel-exchange.webp','Two panelists in conversation at Takeover in Austin','At Takeover, the chairs are close enough for the panelists to turn and talk directly to each other.']
+  ],
+  Nashville:[
+   ['if26-speed-to-power-panel.webp','Three panelists beneath the wide stage screen at Imagine IF','From the back of the room, you can see how much of the stage belongs to the screen.'],
+   ['if26-04-IMG_4899.webp','A speaker under blue stage lights at Imagine IF','Up close, the screen falls away and the light catches a single face.']
+  ],
+  'Washington, D.C.':[
+   ['dc-table.webp','Hackathon participants working around a library table','At the library table, everyone had a laptop open and a chair pulled close.'],
+   ['dc-stage.webp','A participant presenting to the room at AI Hack for Freedom III','By the time the teams took the microphone, they had to explain what they’d built to the whole room.']
+  ],
+  Peru:[
+   ['peru-2026-01-IMG_0703.webp','A town and fields at the bottom of a mountain valley','From above, the fields look like patches of fabric stitched along the valley floor.'],
+   ['peru-2026-06-IMG_2058.webp','Bands of red and green rock along a ridge in Peru','Higher up, the stripes of color run right through the rock.']
+  ],
   'San Francisco':[
    ['sf-locks.webp','Padlocks fastened to a fence near the bridge','A few steps back from the view, the fence was covered in padlocks.'],
    ['sf-bay.webp','The bay and distant shoreline framed by the headlands','Looking back across the bay from the headlands, the city almost disappears into the haze.'],
@@ -136,11 +158,28 @@
   })
  }
  const frames=section.querySelector('.frames')
+ const thumbs=section.querySelector('.thumbs')
+ const photoUrl=file=>'/portfolio/photos/'+file
+ function buildThumbs(){
+  thumbs.replaceChildren()
+  if(album.length<2)return
+  album.forEach(([file,alt],i)=>{
+   const button=document.createElement('button'),preview=new Image()
+   button.setAttribute('aria-label','Photo '+(i+1)+' of '+album.length+' — '+alt)
+   preview.loading='lazy'
+   preview.alt=''
+   preview.src=photoUrl(file)
+   button.append(preview)
+   button.onclick=()=>showPhoto(i)
+   thumbs.append(button)
+  })
+ }
  let album=[],photo=0,touch
  function showPhoto(index){
   photo=(index+album.length)%album.length
   const [file,alt,story,credit]=album[photo]
-  image.src='/portfolio/photos/'+file
+  image.src=photoUrl(file)
+  Array.from(thumbs.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(photo===i)))
   image.alt=alt
   frames.hidden=album.length===1
   frames.querySelector('output').textContent=(photo+1)+' / '+album.length
@@ -170,6 +209,7 @@
   const num=n=>String(n).padStart(2,'0')
   section.querySelector('small').textContent=num(active+1)+' / '+num(places.length)+'   ·   '+event
   album=[[file,alt,story,credit],...(extras[name]||[])]
+  buildThumbs()
   showPhoto(0)
   labels.forEach((b,i)=>[b,pins[i]].forEach(el=>el.setAttribute('aria-pressed',String(i===active))))
   cancelAnimationFrame(spin)

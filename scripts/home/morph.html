@@ -83,7 +83,8 @@ main h1.moving,main h1.moving i{color:transparent}
   previous=time
   const blend=Math.max(0,Math.min(1,(time-1.8)/1.8))
   draw(reverse?1-blend:blend)
-  if(preview.duration)preview.parentElement.style.setProperty('--elapsed',time/preview.duration)
+  // Fill once per complete Jack → Vibes → Jack cycle.
+  if(preview.duration)preview.parentElement.style.setProperty('--elapsed',((reverse?1:0)+time/preview.duration)/2)
   request=requestAnimationFrame(tick)
  }
  function sync(){

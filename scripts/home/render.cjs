@@ -34,13 +34,38 @@ dialog{background:#10243b;color:white;border:0;padding:20px;margin:auto;width:mi
 <section class="line" id="work"><h2>Produced locally<i>.</i></h2><p>People, places, and moments I’ve photographed.</p></section>
 <div class="gallery">${[pics.GFTS[0],pics.GFTS[1],pics.GFTS[11],pics.GFTS[3]].map(x=>'<button onclick="showPhoto('+photos.indexOf(x)+')"><img alt="'+x.alt+'" src="'+x.src+'"></button>').join('')}</div>
 <section class="caption">Global Freedom Tech Summit　 /　 2026<button onclick="showPhoto(0)">Browse all ${photos.length} photographs　→</button></section>
-${read(__dirname+'/places.html').replace('LAND_POINTS',read(__dirname+'/land.json').trim())}
+${read(__dirname+'/places.html')}
 <section class="line"><h2>Distributed globally<i>.</i></h2><p>Create the feeling. Capture the moment. Share with the world.</p></section>
 ${['Imagine IF','Bitcoin Park','Tangents'].map((name,i)=>{let [v,...more]=vid[name];return `<section class="project"><summary><small>${['Summit production','Austin operations','Show & newsletter'][i]}</small><h3>${name}</h3><p>${texts[i+3]}</p><a href="https://www.youtube.com/${['playlist?list=PLLwxDBDGP_Js','@BitcoinPark/videos','@tangents_d/videos'][i]}">Watch the ${i?'channel':'summit'} ↗</a><details><summary>More from ${name}</summary>${more.map(x=>'<a href="https://youtu.be/'+x.id+'">'+x.title+' ↗<br><label>'+x.subtitle+' · '+x.duration+'</label></a>').join('')}</details></summary><summary><a class="play screen" href="https://youtu.be/${v.id}" aria-label="Play ${v.title} on YouTube, ${v.duration}">${i===1?'<img class="panel" src="/portfolio/videos/YRZhk4Fbhrc.webp" alt="">':'<video muted loop playsinline aria-hidden="true" preload="none" poster="/reel/'+(i?'haley':'opening')+'-preview.jpg" data-clip="/reel/'+(i?'haley':'opening')+'-preview.mp4"></video>'}<b><i aria-hidden="true"></i><em>${i?v.title:'The Future Is Imagined'}</em><small>${v.duration}</small></b></a><figcaption>${i?v.subtitle:'Day 1 opening film · Cultivator'}</figcaption></summary></section>`}).join('')}
 ${read(__dirname+'/ending.html')}
 ${read(__dirname+'/closing.html')}
-<dialog aria-label="Photo archive" id="viewer"><nav><button onclick="showPhoto(idx-1)">← Prev</button><output></output><button onclick="showPhoto(idx+1)">Next →</button><button onclick="viewer.close()">Close ×</button></nav><img id="large" alt="Selected photograph"><p id="info"></p><small id="eventName"></small></dialog>
-<script>const photos=${JSON.stringify(photos.map(x=>{let d=details[x.src]||{};return [x.src,d.bio||x.alt,[d.event,d.date].filter(Boolean).join(' · ')]}))};let idx=0;function showPhoto(n){idx=(n+photos.length)%photos.length;[large.src,info.textContent,eventName.textContent]=photos[idx];document.querySelector('output').textContent=(idx+1)+' / '+photos.length;if(!viewer.open)viewer.showModal()}document.onkeydown=e=>{if(viewer.open&&['ArrowLeft','ArrowRight'].includes(e.key))showPhoto(idx+(e.key==='ArrowLeft'?-1:1))}</script>`
+<dialog aria-label="Photo archive" id="viewer"><nav><button onclick="showPhoto(idx-1,collection)">← Prev</button><output></output><button onclick="showPhoto(idx+1,collection)">Next →</button><button onclick="viewer.close()">Close ×</button></nav><img id="large" alt="Selected photograph"><p id="info"></p><small id="eventName"></small></dialog>
+<script>const photos=${JSON.stringify(photos.map(x=>{let d=details[x.src]||{};return [x.src,d.bio||x.alt,[d.event,d.date].filter(Boolean).join(' · ')]}))};let idx=0,collection=photos,swipe
+function showPhoto(n,items=photos){
+ collection=items
+ idx=(n+items.length)%items.length
+ const [src,description,place]=items[idx]
+ large.src=src
+ large.alt=description
+ info.textContent=description
+ eventName.textContent=place
+ viewer.querySelector('output').textContent=(idx+1)+' / '+items.length
+ for(const button of viewer.querySelectorAll('nav button:not(:last-child)'))button.hidden=items.length===1
+ if(!viewer.open)viewer.showModal()
+}
+viewer.onkeydown=e=>{
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault()
+  showPhoto(idx+(e.key==='ArrowLeft'?-1:1),collection)
+ }
+}
+large.ontouchstart=e=>{swipe=e.touches.length===1?e.touches[0]:null}
+large.ontouchend=e=>{
+ if(!swipe)return
+ const end=e.changedTouches[0],dx=end.clientX-swipe.clientX
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(end.clientY-swipe.clientY))showPhoto(idx+(dx<0?1:-1),collection)
+ swipe=null
+}</script>`
 s=s.replace('REEL_DATA','/reel/jack-lesser-2026.mp4?v=panel26')
 s=s.replace('SUBTITLE_DATA','/reel/captions.vtt?v=panel26')
 s+=read(__dirname+'/spotlight.html')+read(__dirname+'/morph.html')+read(__dirname+'/shapes.html')+read(__dirname+'/approach.html')

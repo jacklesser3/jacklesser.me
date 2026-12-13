@@ -1,242 +1,115 @@
 <style>
-#places{display:grid;grid-template-columns:1fr 1fr;gap:2vw 6vw;border-top:1px solid #edc99655;padding:4vw 0}
-#places nav{grid-column:1/-1;gap:8px;flex-wrap:wrap;justify-content:center}
-#places nav button{font-size:16px;padding:11px 17px;border:1px solid transparent;border-radius:40px}
-#places nav button[aria-pressed=true]{border-color:#efc58399;color:#ffda96}
-.orbit{position:relative;padding:0;display:block;width:100%;aspect-ratio:1}
-.orbit canvas{display:block;width:100%;touch-action:pan-y;cursor:grab;aspect-ratio:1}
-.orbit canvas:active{cursor:grabbing}
-.orbit button{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#ffdf96 0 19%,#ffe09366 23%,transparent 65%)}
-.orbit button[aria-pressed=true],.orbit button:hover{outline:1px solid #ffdd92;box-shadow:0 0 20px #ffba5555}
-#places article{padding:0;min-width:0}
-#places h2{font-size:clamp(40px,4.5vw,84px);margin:12px 0 20px}
-#places img{border-radius:4px;aspect-ratio:1.84;object-position:center 40%}
-#places p{min-height:4.5em;margin:14px 0 0;max-width:35em}
-#places .credit{font-size:14px;color:#c0ccda;min-height:1.4em;margin-top:8px}
-#places .location{display:flex;align-items:center;justify-content:space-between;padding:0;gap:6px}
-.location button{font-size:24px;width:42px;height:42px;border:1px solid #efc58366;border-radius:50%}
-.location small{margin-right:auto}
-@media(max-width:790px){
- #places{grid-template-columns:100%;gap:12px;padding:20px 0}
- .orbit{width:min(68vw,310px);margin:auto}
- #places nav{gap:2px}
- #places nav button{padding:10px 11px;font-size:14px}
- #places h2{margin:6px 0 16px}
- #places p{min-height:4.5em}
+#places{--height:clamp(214px,22vw,420px);display:flex;justify-content:flex-start;align-items:center;gap:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0;padding:0 0 clamp(36px,5vw,90px);user-select:none}
+#places::-webkit-scrollbar{display:none}
+#places .sequence{display:flex;gap:0;flex:none;padding:0;align-items:center}
+#places button{position:relative;isolation:isolate;overflow:hidden;flex:none;height:var(--height);aspect-ratio:1.48;margin-right:clamp(8px,1vw,20px);cursor:zoom-in}
+#places .portrait{aspect-ratio:.76}
+#places .wide{aspect-ratio:1.87;height:calc(var(--height)*.84)}
+#places .square{aspect-ratio:1;height:calc(var(--height)*.9)}
+#places img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto;transition:transform .85s ease}
+#places button:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#051426cf);pointer-events:none}
+#places small{position:absolute;left:clamp(14px,1.6vw,32px);bottom:clamp(12px,1.2vw,24px);font-size:clamp(11px,.85vw,14px);color:#ffda96;z-index:1}
+#places button:focus-visible{outline:2px solid #ffda96;outline-offset:-3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ body:not(.motionPaused) #places button:hover img{transform:scale(1.045)}
 }
-#places .album{position:relative;display:block;padding:0}
-#places .album img{touch-action:pan-y pinch-zoom}
-#places .frames:not([hidden]){position:absolute;bottom:10px;right:10px;display:flex;align-items:center;gap:0;background:#081b32e6;color:#fffaf0;border-radius:24px;padding:0;font:14px D;font-variant-numeric:tabular-nums}
-#places .frames[hidden]{display:none}
-#places .frames button{color:#ffda96;width:44px;height:44px;font:26px/1 D;border-radius:50%}
-#places .frames button:is(:hover,:focus-visible){background:#efc58333}
-#places .thumbs{display:flex;gap:8px;padding:0;margin-top:10px}
-#places .thumbs button{width:min(22%,88px);height:clamp(44px,4vw,54px);padding:2px;background:none;border:1px solid transparent;border-radius:5px;overflow:hidden}
-#places .thumbs img{width:100%;height:100%;object-fit:cover;opacity:.7}
-#places .thumbs button[aria-pressed=true]{border-color:#ffda96}
-#places .thumbs button:is(:hover,:focus-visible,[aria-pressed=true]) img{opacity:1}
-#places .thumbs:empty{margin:0}
+#viewer img{touch-action:pan-y pinch-zoom}
+#viewer button[hidden]{display:none}
+#viewer button{min-height:44px}
 </style>
-<section id="places" aria-label="Places I've worked and photographed">
- <div class="orbit"><canvas aria-hidden="true"></canvas></div>
- <article>
-  <div class="location"><small></small><button aria-label="Previous place">←</button><button aria-label="Next place">→</button></div>
-  <figure aria-live="polite" aria-atomic="true"><h2></h2><div class="album">
-   <img alt="" draggable="false">
-   <div class="frames" hidden><button aria-label="Previous photo">‹</button><output></output><button aria-label="Next photo">›</button></div>
-  </div><div class="thumbs" role="group" aria-label="Choose a photo"></div><p></p><p class="credit"></p></figure>
- </article>
- <nav aria-label="Explore by place"></nav>
+<section id="places" aria-label="Photography by location">
+ <div class="sequence"></div>
 </section>
 <script>
 (()=>{
- const section=document.querySelector('#places'),orbit=section.querySelector('.orbit')
- const canvas=orbit.querySelector('canvas'),ctx=canvas.getContext('2d')
- const places=[
-  ['Austin',-97.74,30.27,'Yoga & Takeover','teaching-rooftop.webp','Jack leading rooftop yoga in Austin','Some days in Austin I’m coordinating a summit at Bitcoin Park. On this rooftop, I’m asking everyone to put their phones away and take a breath.','Photo by @julz.delviscio'],
-  ['Nashville',-86.78,36.16,'Imagine IF','if26-cathie-wood.webp','Cathie Wood on stage at Imagine IF','Before the first speaker took the stage at Imagine IF, I worked on the website, campaigns, and speaker coordination that brought the room together.'],
-  ['Washington, D.C.',-77.04,38.91,'AI Hack for Freedom III','dc-hack-iii.webp','Two participants hugging at AI Hack for Freedom III','I photographed teams working around a library table and presenting their ideas on stage. I also caught this hug.'],
-  ['Peru',-75,-10,'Photography','peru-2026-03-IMG_1714.webp','A weaver surrounded by colorful textiles in Peru','I took the mountain photograph at the top of this page in Peru. In this one, the color comes from the thread.'],
-  ['Seoul',127.06,37.51,'COEX','seoul-library.webp','Towering bookshelves at COEX in Seoul','At COEX, the bookshelves reach almost to the glass roof.'],
-  ['Japan',138,36,'Photography','japan-shrine-path.webp','A stone path between green banners in Japan','A narrow path, green banners, and a little light coming through the trees. One of the quieter frames from my time in Japan.'],
-  ['San Francisco',-122.478,37.82,'Photography','sf-twilight.webp','Lights along the Golden Gate Bridge at twilight','At twilight the lights came on along the Golden Gate. For a few minutes you could follow the curve of the cables all the way across the water.']
+ const albums=[
+  {"name": "Peru", "format": "landscape", "photos": [["peru-2026-03-IMG_1714.webp", "A weaver surrounded by colorful textiles in Peru"], ["peru-2026-01-IMG_0703.webp", "A town and fields at the bottom of a mountain valley"], ["peru-2026-06-IMG_2058.webp", "Bands of red and green rock along a ridge in Peru"]]},
+  {"name": "Austin", "format": "portrait", "photos": [["teaching-rooftop.webp", "Jack leading rooftop yoga in Austin", "Photo by @julz.delviscio"], ["teaching-wild-thing.webp", "Yoga students reaching overhead in Wild Thing", "Photo by @julz.delviscio"], ["takeover-panel-exchange.webp", "Two panelists in conversation at Takeover in Austin"]]},
+  {"name": "San Francisco", "format": "wide", "photos": [["sf-twilight.webp", "Lights along the Golden Gate Bridge at twilight"], ["sf-locks.webp", "Padlocks fastened to a fence near the bridge"], ["sf-bay.webp", "The bay and distant shoreline framed by the headlands"], ["sf-bridge.webp", "Golden Gate Bridge in warm evening light"]]},
+  {"name": "Seoul", "format": "portrait", "photos": [["seoul-library.webp", "Towering bookshelves at COEX in Seoul"]]},
+  {"name": "Washington, D.C.", "format": "landscape", "photos": [["dc-hack-iii.webp", "Two participants hugging at AI Hack for Freedom III"], ["dc-table.webp", "Hackathon participants working around a library table"], ["dc-stage.webp", "A participant presenting to the room at AI Hack for Freedom III"]]},
+  {"name": "Japan", "format": "square", "photos": [["japan-shrine-path.webp", "A stone path between green banners in Japan"], ["japan-wooded-steps.webp", "Stone steps winding uphill under a canopy of trees"], ["japan-temple-interior.webp", "A gold altar framed by dark wooden doors"], ["japan-light-installation.webp", "Blue and violet lights hanging in long strands"]]},
+  {"name": "Nashville", "format": "landscape", "photos": [["if26-cathie-wood.webp", "Cathie Wood on stage at Imagine IF"], ["if26-speed-to-power-panel.webp", "Three panelists beneath the wide stage screen at Imagine IF"], ["if26-04-IMG_4899.webp", "A speaker under blue stage lights at Imagine IF"]]}
  ]
- const extras={
-  Austin:[
-   ['teaching-wild-thing.webp','Yoga students reaching overhead in Wild Thing','From the back of the rooftop, you can see the whole class move through Wild Thing together.','Photo by @julz.delviscio'],
-   ['takeover-panel-exchange.webp','Two panelists in conversation at Takeover in Austin','At Takeover, the chairs are close enough for the panelists to turn and talk directly to each other.']
-  ],
-  Nashville:[
-   ['if26-speed-to-power-panel.webp','Three panelists beneath the wide stage screen at Imagine IF','From the back of the room, you can see how much of the stage belongs to the screen.'],
-   ['if26-04-IMG_4899.webp','A speaker under blue stage lights at Imagine IF','Up close, the screen falls away and the light catches a single face.']
-  ],
-  'Washington, D.C.':[
-   ['dc-table.webp','Hackathon participants working around a library table','At the library table, everyone had a laptop open and a chair pulled close.'],
-   ['dc-stage.webp','A participant presenting to the room at AI Hack for Freedom III','By the time the teams took the microphone, they had to explain what they’d built to the whole room.']
-  ],
-  Peru:[
-   ['peru-2026-01-IMG_0703.webp','A town and fields at the bottom of a mountain valley','From above, the fields look like patches of fabric stitched along the valley floor.'],
-   ['peru-2026-06-IMG_2058.webp','Bands of red and green rock along a ridge in Peru','Higher up, the stripes of color run right through the rock.']
-  ],
-  'San Francisco':[
-   ['sf-locks.webp','Padlocks fastened to a fence near the bridge','A few steps back from the view, the fence was covered in padlocks.'],
-   ['sf-bay.webp','The bay and distant shoreline framed by the headlands','Looking back across the bay from the headlands, the city almost disappears into the haze.'],
-   ['sf-bridge.webp','Golden Gate Bridge in warm evening light','The last of the sun caught the steel while the shoreline below was already in shadow.']
-  ],
-  Japan:[
-   ['japan-wooded-steps.webp','Stone steps winding uphill under a canopy of trees','A staircase under the trees. You can just see where the sun breaks through at the top.'],
-   ['japan-temple-interior.webp','A gold altar framed by dark wooden doors','From the doorway, the first thing I could make out was the gold.'],
-   ['japan-light-installation.webp','Blue and violet lights hanging in long strands','A room full of light, one tiny point at a time.']
-  ]
- }
- // Land samples in tenths of a degree from Natural Earth via world-atlas 2, 1:50m.
- const land=LAND_POINTS
- const rad=Math.PI/180,reduce=matchMedia('(prefers-reduced-motion: reduce)')
- let active=0,lon=-97.74,lat=23,spin=0,drag
- const image=section.querySelector('img'),heading=section.querySelector('h2')
- const labels=[],pins=[]
- const motion=()=>!reduce.matches&&!document.body.classList.contains('motionPaused')
- places.forEach(([name],i)=>{
-  const pin=document.createElement('button'),label=document.createElement('button')
-  pin.title=name;pin.tabIndex=-1;pin.setAttribute('aria-label','Show '+name)
-  label.textContent=name
-  pin.onclick=label.onclick=()=>select(i)
-  orbit.append(pin);section.querySelector('nav').append(label)
-  pins.push(pin);labels.push(label)
- })
- const dots=land.map(([x,y])=>[x*rad/10,Math.sin(y*rad/10),Math.cos(y*rad/10)])
- function draw(){
-  const size=Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio))
-  if(!size)return
-  if(canvas.width!==size||canvas.height!==size)canvas.width=canvas.height=size
-  ctx.setTransform(size/500,0,0,size/500,size/2,size/2)
-  ctx.clearRect(-250,-250,500,500)
-  const c=Math.cos(lat*rad),s=Math.sin(lat*rad),r=221
-  function point(x,y,z){
-   const d=x-lon*rad,front=z*Math.cos(d)
-   return [r*z*Math.sin(d),r*(s*front-c*y),s*y+c*front]
-  }
-  const project=(a,b)=>point(a*rad,Math.sin(b*rad),Math.cos(b*rad))
-  const glow=ctx.createRadialGradient(-68,-82,16,0,0,r)
-  glow.addColorStop(0,'#274667');glow.addColorStop(.8,'#132d48');glow.addColorStop(1,'#091c33')
-  ctx.fillStyle=glow;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill()
-  ctx.lineWidth=.7;ctx.strokeStyle='#edc68b80';ctx.stroke()
-  ctx.beginPath()
-  for(let i=0;i<120;i++){
-   let a=i*Math.PI/60,b=i%5===0?239:234
-   ctx.moveTo(230*Math.cos(a),230*Math.sin(a));ctx.lineTo(b*Math.cos(a),b*Math.sin(a))
-  }
-  ctx.stroke()
-  function line(fn,limit){
-   let pen=false
-   for(let k=0;k<=limit;k+=2){
-    const [x,y,z]=fn(k)
-    if(z<0){pen=false;continue}
-    if(pen)ctx.lineTo(x,y);else ctx.moveTo(x,y)
-    pen=true
-   }
-  }
-  ctx.strokeStyle='#9bc6eb35';ctx.beginPath()
-  for(let a=-75;a<=75;a+=15)line(k=>project(k,a),360)
-  for(let a=0;a<360;a+=20)line(k=>project(a,k-90),180)
-  ctx.stroke()
-  ctx.fillStyle='#a1bfd5a8';ctx.beginPath()
-  for(const d of dots){
-   const [x,y,z]=point(...d)
-   if(z<=0)continue
-   const radius=.52+.92*z
-   ctx.moveTo(x+radius,y);ctx.arc(x,y,radius,0,Math.PI*2)
-  }
-  ctx.fill()
-  places.forEach(([,a,b],i)=>{
-   const [x,y,z]=project(a,b),pin=pins[i]
-   pin.hidden=z<=0
-   pin.style.left=(50+x/5)+'%';pin.style.top=(50+y/5)+'%'
-   if(i===active&&z>0){
-    ctx.strokeStyle='#ffd89488';ctx.beginPath();ctx.arc(x,y,18,0,Math.PI*2);ctx.stroke()
-   }
-  })
- }
- const frames=section.querySelector('.frames')
- const thumbs=section.querySelector('.thumbs')
+ const strip=document.getElementById('places'),sequence=strip.firstElementChild
  const photoUrl=file=>'/portfolio/photos/'+file
- function buildThumbs(){
-  thumbs.replaceChildren()
-  if(album.length<2)return
-  album.forEach(([file,alt],i)=>{
-   const button=document.createElement('button'),preview=new Image()
-   button.setAttribute('aria-label','Photo '+(i+1)+' of '+album.length+' — '+alt)
-   preview.loading='lazy'
-   preview.alt=''
-   preview.src=photoUrl(file)
-   button.append(preview)
-   button.onclick=()=>showPhoto(i)
-   thumbs.append(button)
-  })
+ for(const {name,format,photos} of albums){
+  const button=document.createElement('button'),image=new Image(),label=document.createElement('small')
+  button.className=format
+  button.setAttribute('aria-label','Explore '+name+' · '+photos.length+(photos.length===1?' photo':' photos'))
+  button.setAttribute('aria-haspopup','dialog')
+  image.alt=photos[0][1]
+  image.loading='lazy'
+  image.draggable=false
+  image.src=photoUrl(photos[0][0])
+  label.textContent=name
+  button.append(image,label)
+  sequence.append(button)
  }
- let album=[],photo=0,touch
- function showPhoto(index){
-  photo=(index+album.length)%album.length
-  const [file,alt,story,credit]=album[photo]
-  image.src=photoUrl(file)
-  Array.from(thumbs.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(photo===i)))
-  image.alt=alt
-  frames.hidden=album.length===1
-  frames.querySelector('output').textContent=(photo+1)+' / '+album.length
-  section.querySelector('figure p').textContent=story
-  section.querySelector('.credit').textContent=credit||''
+ // The outer copies keep the seam off screen. Only the middle set is tab-accessible.
+ function copy(){
+  const row=sequence.cloneNode(true)
+  row.setAttribute('aria-hidden','true')
+  for(const b of row.children)b.tabIndex=-1
+  return row
  }
- const [back,forward]=frames.querySelectorAll('button')
- back.onclick=()=>showPhoto(photo-1)
- forward.onclick=()=>showPhoto(photo+1)
- frames.onkeydown=e=>{
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
-   e.preventDefault()
-   showPhoto(photo+(e.key==='ArrowLeft'?-1:1))
+ strip.prepend(copy())
+ strip.append(copy())
+ const width=()=>sequence.getBoundingClientRect().width
+ strip.scrollLeft=width()*.96
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let hover=false,visible=false,drag=null,moved=false,rest=0,raf=0,last=0,remainder=0
+ function loop(now){
+  const dt=Math.min(50,now-last)
+  last=now
+  if(now>=rest&&!drag&&!hover&&!strip.querySelector(':focus-visible')){
+   remainder+=dt*.016
+   const step=Math.floor(remainder)
+   if(step){strip.scrollLeft+=step;remainder-=step}
+  }
+  raf=requestAnimationFrame(loop)
+ }
+ function sync(){
+  cancelAnimationFrame(raf)
+  if(visible&&!document.hidden&&!reduced.matches&&!document.body.classList.contains('motionPaused')&&!document.querySelector('dialog[open]')){
+   last=performance.now()
+   raf=requestAnimationFrame(loop)
   }
  }
- image.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null}
- image.ontouchend=e=>{
-  if(!touch||album.length<2)return
-  const end=e.changedTouches[0],dx=end.clientX-touch.clientX
-  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(end.clientY-touch.clientY))showPhoto(photo+(dx<0?1:-1))
-  touch=null
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(strip)
+ document.addEventListener('visibilitychange',sync)
+ reduced.addEventListener('change',sync)
+ const changes=new MutationObserver(sync)
+ changes.observe(document.body,{attributes:true,attributeFilter:['class']})
+ document.addEventListener('DOMContentLoaded',()=>{
+  for(const dialog of document.querySelectorAll('dialog'))changes.observe(dialog,{attributes:true,attributeFilter:['open']})
+ })
+ strip.onscroll=()=>{
+  if(strip.querySelector(':focus-visible'))return
+  const size=width()
+  if(strip.scrollLeft>=2*size)strip.scrollLeft-=size
+  else if(strip.scrollLeft<size*.5)strip.scrollLeft+=size
  }
- function select(index){
-  active=(index+places.length)%places.length
-  const [name,x,y,event,file,alt,story,credit]=places[active]
-  heading.textContent=name
-  const num=n=>String(n).padStart(2,'0')
-  section.querySelector('small').textContent=num(active+1)+' / '+num(places.length)+'   ·   '+event
-  album=[[file,alt,story,credit],...(extras[name]||[])]
-  buildThumbs()
-  showPhoto(0)
-  labels.forEach((b,i)=>[b,pins[i]].forEach(el=>el.setAttribute('aria-pressed',String(i===active))))
-  cancelAnimationFrame(spin)
-  const start=performance.now(),a=lon,b=lat,delta=((x-a)%360+540)%360-180
-  function frame(now){
-   const f=motion()?Math.min(1,(now-start)/850):1,u=f*f*(3-2*f)
-   lon=a+delta*u;lat=b+(y-7-b)*u
-   draw()
-   if(f<1)spin=requestAnimationFrame(frame)
-  }
-  frame(start)
+ strip.onpointerenter=e=>{hover=e.pointerType==='mouse'}
+ strip.onpointerleave=()=>{hover=false}
+ const hold=()=>{rest=performance.now()+3000}
+ strip.addEventListener('wheel',hold,{passive:true})
+ strip.onpointerdown=e=>{
+  moved=false
+  hold()
+  if(e.pointerType==='mouse'&&e.button===0)drag={start:e.clientX,x:e.clientX}
  }
- const [prev,next]=section.querySelectorAll('.location button')
- prev.onclick=()=>select(active-1);next.onclick=()=>select(active+1)
- canvas.onpointerdown=e=>{
-  cancelAnimationFrame(spin);canvas.setPointerCapture(e.pointerId)
-  drag=[e.clientX,e.clientY,lon,lat]
+ strip.onpointermove=e=>{
+  if(!drag)return
+  if(!moved&&Math.abs(e.clientX-drag.start)>5){moved=true;strip.setPointerCapture(e.pointerId)}
+  if(moved){strip.scrollLeft+=drag.x-e.clientX;drag.x=e.clientX}
  }
- canvas.onpointermove=e=>{
-  if(!drag||!canvas.hasPointerCapture(e.pointerId))return
-  const scale=155/canvas.clientWidth
-  lon=drag[2]-(e.clientX-drag[0])*scale
-  lat=Math.min(70,Math.max(-60,drag[3]+(e.clientY-drag[1])*scale))
-  draw()
+ strip.onpointerup=strip.onpointercancel=()=>{drag=null;hold()}
+ strip.onclick=e=>{
+  const button=e.target.closest('button')
+  if(!button||(moved&&e.detail))return
+  const album=albums[Array.from(button.parentElement.children).indexOf(button)]
+  showPhoto(0,album.photos.map(([file,alt,credit])=>[photoUrl(file),alt,[album.name,credit].filter(Boolean).join(' · ')]))
  }
- canvas.onlostpointercapture=()=>drag=null
- new ResizeObserver(draw).observe(canvas)
- select(0)
 })()
 </script>

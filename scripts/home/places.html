@@ -1,0 +1,152 @@
+<style>
+#places{display:grid;grid-template-columns:1fr 1fr;gap:2vw 6vw;border-top:1px solid #edc99655;padding:4vw 0}
+#places nav{grid-column:1/-1;gap:8px;flex-wrap:wrap;justify-content:center}
+#places nav button{font-size:16px;padding:11px 17px;border:1px solid transparent;border-radius:40px}
+#places nav button[aria-pressed=true]{border-color:#efc58399;color:#ffda96}
+.orbit{position:relative;padding:0;display:block;width:100%;aspect-ratio:1}
+.orbit canvas{display:block;width:100%;touch-action:pan-y;cursor:grab;aspect-ratio:1}
+.orbit canvas:active{cursor:grabbing}
+.orbit button{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#ffdf96 0 19%,#ffe09366 23%,transparent 65%)}
+.orbit button[aria-pressed=true],.orbit button:hover{outline:1px solid #ffdd92;box-shadow:0 0 20px #ffba5555}
+#places article{padding:0;min-width:0}
+#places h2{font-size:clamp(40px,4.5vw,84px);margin:12px 0 20px}
+#places img{border-radius:4px;aspect-ratio:1.84;object-position:center 40%}
+#places p{min-height:4.5em;margin:14px 0 0;max-width:35em}
+#places .credit{font-size:14px;color:#c0ccda;min-height:1.4em;margin-top:8px}
+#places .location{display:flex;align-items:center;justify-content:space-between;padding:0;gap:6px}
+.location button{font-size:24px;width:42px;height:42px;border:1px solid #efc58366;border-radius:50%}
+.location small{margin-right:auto}
+@media(max-width:790px){
+ #places{grid-template-columns:100%;gap:16px;padding:28px 0}
+ .orbit{width:min(73vw,340px);margin:auto}
+ #places nav{gap:2px}
+ #places nav button{padding:10px 11px;font-size:14px}
+ #places h2{margin:6px 0 16px}
+ #places p{min-height:6em}
+}
+</style>
+<section id="places" aria-label="Places I've worked and photographed">
+ <div class="orbit"><canvas aria-hidden="true"></canvas></div>
+ <article>
+  <div class="location"><small></small><button aria-label="Previous place">←</button><button aria-label="Next place">→</button></div>
+  <figure aria-live="polite" aria-atomic="true"><h2></h2><img alt=""><p></p><p class="credit"></p></figure>
+ </article>
+ <nav aria-label="Explore by place"></nav>
+</section>
+<script>
+(()=>{
+ const section=document.querySelector('#places'),orbit=section.querySelector('.orbit')
+ const canvas=orbit.querySelector('canvas'),ctx=canvas.getContext('2d')
+ const places=[
+  ['Austin',-97.74,30.27,'Higher Ground Yoga','teaching-rooftop.webp','Jack leading rooftop yoga in Austin','Some days in Austin I’m coordinating a summit at Bitcoin Park. On this rooftop, I’m asking everyone to put their phones away and take a breath.','Photo by @julz.delviscio'],
+  ['Nashville',-86.78,36.16,'Imagine IF','if26-cathie-wood.webp','Cathie Wood on stage at Imagine IF','Before the first speaker took the stage at Imagine IF, I worked on the website, campaigns, and speaker coordination that brought the room together.'],
+  ['Washington, D.C.',-77.04,38.91,'AI Hack for Freedom III','dc-hack-iii.webp','Two participants hugging at AI Hack for Freedom III','I photographed teams working around a library table and presenting their ideas on stage. I also caught this hug.'],
+  ['Peru',-75,-10,'Photography','peru-2026-03-IMG_1714.webp','A weaver surrounded by colorful textiles in Peru','I took the mountain photograph at the top of this page in Peru. In this one, the color comes from the thread.'],
+  ['Seoul',127.06,37.51,'COEX','seoul-library.webp','Towering bookshelves at COEX in Seoul','At COEX, the bookshelves reach almost to the glass roof.'],
+  ['Japan',138,36,'Photography','japan-shrine-path.webp','A stone path between green banners in Japan','A narrow path, green banners, and a little light coming through the trees. One of the quieter frames from my time in Japan.']
+ ]
+ // Land samples in tenths of a degree from Natural Earth via world-atlas 2, 1:50m.
+ const land=LAND_POINTS
+ const rad=Math.PI/180,reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ let active=0,lon=-97.74,lat=23,spin=0,drag
+ const image=section.querySelector('img'),heading=section.querySelector('h2')
+ const labels=[],pins=[]
+ const motion=()=>!reduce.matches&&!document.body.classList.contains('motionPaused')
+ places.forEach(([name],i)=>{
+  const pin=document.createElement('button'),label=document.createElement('button')
+  pin.title=name;pin.tabIndex=-1;pin.setAttribute('aria-label','Show '+name)
+  label.textContent=name
+  pin.onclick=label.onclick=()=>select(i)
+  orbit.append(pin);section.querySelector('nav').append(label)
+  pins.push(pin);labels.push(label)
+ })
+ const dots=land.map(([x,y])=>[x*rad/10,Math.sin(y*rad/10),Math.cos(y*rad/10)])
+ function draw(){
+  const size=Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio))
+  if(!size)return
+  if(canvas.width!==size||canvas.height!==size)canvas.width=canvas.height=size
+  ctx.setTransform(size/500,0,0,size/500,size/2,size/2)
+  ctx.clearRect(-250,-250,500,500)
+  const c=Math.cos(lat*rad),s=Math.sin(lat*rad),r=221
+  function point(x,y,z){
+   const d=x-lon*rad,front=z*Math.cos(d)
+   return [r*z*Math.sin(d),r*(s*front-c*y),s*y+c*front]
+  }
+  const project=(a,b)=>point(a*rad,Math.sin(b*rad),Math.cos(b*rad))
+  const glow=ctx.createRadialGradient(-68,-82,16,0,0,r)
+  glow.addColorStop(0,'#274667');glow.addColorStop(.8,'#132d48');glow.addColorStop(1,'#091c33')
+  ctx.fillStyle=glow;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill()
+  ctx.lineWidth=.7;ctx.strokeStyle='#edc68b80';ctx.stroke()
+  ctx.beginPath()
+  for(let i=0;i<120;i++){
+   let a=i*Math.PI/60,b=i%5===0?239:234
+   ctx.moveTo(230*Math.cos(a),230*Math.sin(a));ctx.lineTo(b*Math.cos(a),b*Math.sin(a))
+  }
+  ctx.stroke()
+  function line(fn,limit){
+   let pen=false
+   for(let k=0;k<=limit;k+=2){
+    const [x,y,z]=fn(k)
+    if(z<0){pen=false;continue}
+    if(pen)ctx.lineTo(x,y);else ctx.moveTo(x,y)
+    pen=true
+   }
+  }
+  ctx.strokeStyle='#9bc6eb35';ctx.beginPath()
+  for(let a=-75;a<=75;a+=15)line(k=>project(k,a),360)
+  for(let a=0;a<360;a+=20)line(k=>project(a,k-90),180)
+  ctx.stroke()
+  ctx.fillStyle='#a1bfd5a8';ctx.beginPath()
+  for(const d of dots){
+   const [x,y,z]=point(...d)
+   if(z<=0)continue
+   const radius=.52+.92*z
+   ctx.moveTo(x+radius,y);ctx.arc(x,y,radius,0,Math.PI*2)
+  }
+  ctx.fill()
+  places.forEach(([,a,b],i)=>{
+   const [x,y,z]=project(a,b),pin=pins[i]
+   pin.hidden=z<=0
+   pin.style.left=(50+x/5)+'%';pin.style.top=(50+y/5)+'%'
+   if(i===active&&z>0){
+    ctx.strokeStyle='#ffd89488';ctx.beginPath();ctx.arc(x,y,18,0,Math.PI*2);ctx.stroke()
+   }
+  })
+ }
+ function select(index){
+  active=(index+places.length)%places.length
+  const [name,x,y,event,file,alt,story,credit]=places[active]
+  heading.textContent=name
+  section.querySelector('small').textContent='0'+(active+1)+' / 06   ·   '+event
+  image.src='/portfolio/photos/'+file;image.alt=alt
+  section.querySelector('figure p').textContent=story
+  section.querySelector('.credit').textContent=credit||''
+  labels.forEach((b,i)=>[b,pins[i]].forEach(el=>el.setAttribute('aria-pressed',String(i===active))))
+  cancelAnimationFrame(spin)
+  const start=performance.now(),a=lon,b=lat,delta=((x-a)%360+540)%360-180
+  function frame(now){
+   const f=motion()?Math.min(1,(now-start)/850):1,u=f*f*(3-2*f)
+   lon=a+delta*u;lat=b+(y-7-b)*u
+   draw()
+   if(f<1)spin=requestAnimationFrame(frame)
+  }
+  frame(start)
+ }
+ const [prev,next]=section.querySelectorAll('article button')
+ prev.onclick=()=>select(active-1);next.onclick=()=>select(active+1)
+ canvas.onpointerdown=e=>{
+  cancelAnimationFrame(spin);canvas.setPointerCapture(e.pointerId)
+  drag=[e.clientX,e.clientY,lon,lat]
+ }
+ canvas.onpointermove=e=>{
+  if(!drag||!canvas.hasPointerCapture(e.pointerId))return
+  const scale=155/canvas.clientWidth
+  lon=drag[2]-(e.clientX-drag[0])*scale
+  lat=Math.min(70,Math.max(-60,drag[3]+(e.clientY-drag[1])*scale))
+  draw()
+ }
+ canvas.onlostpointercapture=()=>drag=null
+ new ResizeObserver(draw).observe(canvas)
+ select(0)
+})()
+</script>

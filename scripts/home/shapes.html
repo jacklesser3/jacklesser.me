@@ -32,12 +32,12 @@
   })
   items.push({svg,paths,phase,play,visible:true})
  }
- large.replaceChildren();register(large,0,17)
- document.querySelectorAll('.intro h3,.screen i').forEach((el,i)=>{
+
+ document.querySelectorAll('.intro h3 button,.screen i').forEach((el,i)=>{
   let svg=document.createElementNS(ns,'svg')
   svg.setAttribute('viewBox','-110 -110 220 220');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','sigil')
   el.prepend(svg)
-  if(el.matches('h3'))register(svg,[0,1,2][i-1],4)
+  if(el.matches('button'))register(svg,[0,1,2][i-1],4)
   else{
    svg.setAttribute('viewBox','-84 -110 208 220')
    register(svg,0,6,true)

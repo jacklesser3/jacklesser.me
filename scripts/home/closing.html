@@ -1,0 +1,33 @@
+<style>
+#contact{margin:0;border:0;display:flex;flex-direction:column;align-items:center;padding:10vw 6% 3vw;text-align:center;gap:30px;background:linear-gradient(#11243a,rgba(20,29,52,.57) 40%,#081627cc 82%,#081627),linear-gradient(175deg,#43365766,#ef945944 48%,#0b1c30aa 66%),url(/portfolio/photos/peru-2026-02-IMG_1019.webp) center 48%/cover}
+#contact h2{font-size:clamp(48px,7.5vw,140px);max-width:13em;text-wrap:balance;text-shadow:0 3px 24px #07122480}
+#contact .mail{padding:15px 26px;background:#efc583;color:#11243a;border-radius:100px}
+#contact .mail:hover{background:#fffaf0}
+#contact nav{width:100%;margin-top:7vw;gap:20px;justify-content:space-between}
+#contact nav a{font-size:16px}
+#contact svg{position:static;margin:0;width:166px;height:auto;color:#efc583}
+#contact path{stroke-dasharray:1;stroke-dashoffset:0}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.motionPaused) #contact:not(.signed) path{stroke-dashoffset:1}
+ body:not(.motionPaused) #contact.signed path{transition:stroke-dashoffset 1.8s ease-in-out}
+ #contact.signed path+path{transition-delay:.8s}
+}
+@media(max-width:700px){#contact{padding:76px 5% 28px}#contact nav{display:grid;grid-template-columns:1fr auto;text-align:left;gap:24px 6px}#contact nav a{font-size:14px}#contact svg{grid-column:1/-1;justify-self:center}}
+</style>
+<footer id="contact">
+ <h2>What should we bring to life<i>?</i></h2>
+ <a class="mail" href="mailto:jacklesser44@gmail.com">Get in touch ↗</a>
+ <nav aria-label="Contact and résumé">
+  <svg viewBox="0 0 270 94" role="img" aria-label="Jack Lesser" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+   <path pathLength="1" d="M8 35 Q38 13 76 16 Q50 15 47 25 C41 49 29 90 12 80 C-5 67 45 54 56 52 C59 39 42 51 47 58 Q50 62 60 45 Q52 70 72 48 C69 39 56 65 73 56 L84 47 C113 9 92 4 83 38 L76 60 Q85 45 90 45 L81 53 Q85 64 109 51"/>
+   <path pathLength="1" d="M109 54 C142 37 165 -8 144 11 C123 29 134 53 109 78 Q102 84 115 70 Q128 55 165 72 Q194 84 255 60 M139 56 C155 52 158 40 146 48 C127 67 166 56 169 43 C155 46 178 57 159 59 Q177 54 184 42 C170 46 195 59 173 60 L193 53 C207 39 187 44 187 55 Q188 65 212 44 L206 57 Q215 45 222 46 Q220 55 259 41"/>
+  </svg>
+  <a href="mailto:jacklesser44@gmail.com">jacklesser44@gmail.com ↗</a>
+  <a href="https://jacklesser.me/documents/Jack_Lesser_2026_Resume.pdf">Résumé ↗</a>
+ </nav>
+</footer>
+<script>
+new IntersectionObserver(([entry],observer)=>{
+ if(entry.isIntersecting){entry.target.closest('footer').classList.add('signed');observer.disconnect()}
+}).observe(document.querySelector('#contact svg'))
+</script>

@@ -15,7 +15,7 @@ svg{width:53%;margin:3vw 0 0 4vw;display:block}
 .line{border-top:1px solid #edc99655;padding:3vw 0 2vw}.line p{margin:0;font-size:17px}
 .gallery{padding:0 7%;gap:1vw;grid-template-columns:1.1fr 1.6fr 1fr;grid-template-rows:19vw 17vw}
 .gallery button{min-height:0;overflow:hidden}.gallery button:first-child{grid-row:1/3}.gallery button:last-child{grid-column:2/4}
-.gallery img{height:100%;aspect-ratio:auto;transition:transform .5s}.gallery button:nth-child(4) img{object-position:center 17%}.gallery button:hover img{transform:scale(1.04)}
+.gallery img{height:100%;aspect-ratio:auto;transition:transform .5s}.gallery button:nth-child(4) img{object-position:center 9%}.gallery button:hover img{transform:scale(1.04)}
 .caption{padding:1.3vw 0 5vw;color:#c6d1de;font-size:15px}.caption button{color:#efca91}
 .project{padding:3vw 0;border-bottom:1px solid #ffffff26;display:grid;grid-template-columns:40% 54%;gap:6%}
 .project img{aspect-ratio:1.83;object-position:50% 26%}.project h3{margin-top:16px}.play{position:relative;display:block}.play:after{content:'▶';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#10233bce;border:1px solid #fff9;border-radius:50%;padding:16px 20px}
@@ -36,8 +36,12 @@ dialog{background:#10243b;color:white;border:0;padding:20px;margin:auto;width:mi
 <section class="pillar"><h3><button type="button">Soul <small>Experience production</small></button></h3><p>I bring speakers, partners, and production crews together. I plan the sessions and leave time for the conversations that happen between them.</p></section>
 <section class="pillar"><h3><button type="button">Time <small>Media & distribution</small></button></h3><p>I turn a conversation into a show, a newsletter, or a short film so people who missed the event can still be part of it.</p></section><a href="https://jacklesser.me/freedom-from-tech">Explore the practice ↗</a></summary></section>
 <section class="line" id="work"><h2>Produced locally<i>.</i></h2><p>Experiential marketing and event design, from visual identity and venue details to programming and live production.</p></section>
-<div class="gallery">${[pics.GFTS[0],pics.GFTS[1],pics.GFTS[11],pics.GFTS[3]].map(x=>'<button onclick="showPhoto('+photos.indexOf(x)+')"><img alt="'+x.alt+'" src="'+x.src+'"></button>').join('')}</div>
-<section class="caption">Global Freedom Tech Summit　 /　 2026<button onclick="openArchive()">Browse all ${photos.length} photographs　→</button></section>
+<div class="gallery">${[pics.GFTS[0],pics.GFTS[1],pics.GFTS[11],pics.IF26[0]].map(x=>{
+ const feature=x.src.endsWith('/if26-stage-feature.webp')
+ const responsive=feature?' srcset="/portfolio/photos/if26-stage-feature-1200.webp 1200w, /portfolio/photos/if26-stage-feature.webp 2400w" sizes="(max-width:700px) 90vw, 60vw"':''
+ return '<button onclick="showPhoto('+photos.indexOf(x)+')"><img alt="'+x.alt+'" src="'+x.src+'"'+responsive+'></button>'
+}).join('')}</div>
+<section class="caption">Global Freedom Tech Summit &amp; Imagine IF　 /　 2026<button onclick="openArchive()">Browse all ${photos.length} photographs　→</button></section>
 ${read(__dirname+'/places.html')}
 <section class="line" id="projects"><h2>Distributed globally<i>.</i></h2><p>Create the feeling. Capture the moment. Share with the world.</p></section>
 ${['Imagine IF','Bitcoin Park','Tangents'].map((name,i)=>{

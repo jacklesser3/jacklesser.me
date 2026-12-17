@@ -256,5 +256,31 @@
       "src": "/portfolio/photos/japan-temple-interior.webp",
       "alt": "Gold and stillness"
     }
+  ],
+  "Event design": [
+    {
+      "src": "/portfolio/photos/gfts-dinner.webp",
+      "alt": "Guests gather around long communal tables at the Beefsteak dinner."
+    },
+    {
+      "src": "/portfolio/photos/imagine-if-table-mark.webp",
+      "alt": "A tabletop version of the Imagine IF stage sculpture carries the event identity into the foyer."
+    },
+    {
+      "src": "/portfolio/photos/ai-hack-discussion.webp",
+      "alt": "A participant speaks among seated attendees at AI Hack for Freedom III."
+    },
+    {
+      "src": "/portfolio/photos/ai-summit-redwoods.webp",
+      "alt": "AI for Individual Rights Summit attendees in the Bay Area redwoods."
+    },
+    {
+      "src": "/portfolio/photos/imagine-if-2026-stage.webp",
+      "alt": "Russ Greene and Gideon Powell on the main stage at Imagine IF."
+    },
+    {
+      "src": "/portfolio/photos/gfts-acoustic-set.webp",
+      "alt": "A guitarist plays in front of the orange GFTS 2026 backdrop during the Beefsteak gathering."
+    }
   ]
 }

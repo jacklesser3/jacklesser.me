@@ -35,7 +35,7 @@ dialog{background:#10243b;color:white;border:0;padding:20px;margin:auto;width:mi
 <section class="pillar"><h3><button type="button">Aura <small>Creative strategy</small></button></h3><p>I find the story behind a gathering and shape how people first encounter it, from the campaign and invitation to the music they hear when they walk in.</p></section>
 <section class="pillar"><h3><button type="button">Soul <small>Experience production</small></button></h3><p>I bring speakers, partners, and production crews together. I plan the sessions and leave time for the conversations that happen between them.</p></section>
 <section class="pillar"><h3><button type="button">Time <small>Media & distribution</small></button></h3><p>I turn a conversation into a show, a newsletter, or a short film so people who missed the event can still be part of it.</p></section><a href="https://jacklesser.me/freedom-from-tech">Explore the practice ↗</a></summary></section>
-<section class="line" id="work"><h2>Produced locally<i>.</i></h2><p>People, places, and moments I’ve photographed.</p></section>
+<section class="line" id="work"><h2>Produced locally<i>.</i></h2><p>Experiential marketing and event design, from visual identity and venue details to programming and live production.</p></section>
 <div class="gallery">${[pics.GFTS[0],pics.GFTS[1],pics.GFTS[11],pics.GFTS[3]].map(x=>'<button onclick="showPhoto('+photos.indexOf(x)+')"><img alt="'+x.alt+'" src="'+x.src+'"></button>').join('')}</div>
 <section class="caption">Global Freedom Tech Summit　 /　 2026<button onclick="openArchive()">Browse all ${photos.length} photographs　→</button></section>
 ${read(__dirname+'/places.html')}

@@ -7,16 +7,21 @@ body:not(.motionPaused) main::before{translate:0 var(--lift,0)}
 body:not(.motionPaused) main #watch{scale:var(--grow,1)}
 #trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;margin:0;z-index:4;overflow:visible}
 #approach{align-items:center;display:grid;grid-template-columns:52% 42%;gap:6%;margin:0 5%;padding:6vw 0}
-#approach article{position:relative;width:100%;isolation:isolate;aspect-ratio:1.09;overflow:hidden;padding:clamp(20px,3vw,64px);display:flex;flex-direction:column;justify-content:space-between}
+#approach article{width:100%;min-width:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;row-gap:clamp(8px,1.1vw,18px)}
 #approach summary{width:100%}
-#approach article .cinema,#approach .cinema video,#approach article:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;z-index:-2}
-#approach article:after{content:'';z-index:-1;background:linear-gradient(155deg,#06193088,transparent 40%),linear-gradient(transparent 30%,#05162ad9)}
-#approach .cinema{background:#0d2239;isolation:isolate}
-#approach .cinema video{opacity:0;transition:opacity .65s}
+#approach article .cinema{position:relative;grid-area:2 / 1 / auto / -1;aspect-ratio:3 / 2;margin:0}
+#approach .cinema video{
+ position:absolute;top:50%;left:0;width:100%;height:auto;aspect-ratio:3 / 2;translate:0 -50%;
+ object-fit:contain;opacity:0;transition:opacity .65s;
+ mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 90%,transparent),linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);
+ mask-composite:intersect
+}
+#approach .cinema video:is([data-index="1"],[data-index="2"]){aspect-ratio:24 / 13}
 #approach .cinema video.active{opacity:1}
 #approach article small,.chapter small,#archive small{color:var(--gold)}
-#approach article h2{font:clamp(45px,5.5vw,115px)/.97 B;letter-spacing:-.02em}
-#approach article svg{position:absolute;inset:3% 3% auto auto;margin:0;width:31%;height:auto;filter:drop-shadow(0 1px 5px #08213d)}
+#approach article small{grid-area:1 / 1;padding-inline:clamp(8px,1.3vw,20px)}
+#approach article h2{grid-area:3 / 1 / auto / -1;max-width:none;margin:0;padding-inline:clamp(8px,1.3vw,20px);font:clamp(45px,5.5vw,115px)/.97 B;letter-spacing:-.02em}
+#approach article svg{grid-area:1 / 2;position:static;margin:0 clamp(8px,1.3vw,20px) 0 0;width:clamp(42px,5vw,76px);height:auto}
 #approach .pillar{border-top:1px solid #edc99644;padding:1.4vw 0}
 #approach .pillar p{margin:8px 0;font-size:clamp(16px,1.23vw,24px)}
 #approach h3 button{width:100%;font-size:clamp(32px,3.2vw,68px)}
@@ -39,23 +44,24 @@ body:not(.motionPaused) main #watch{scale:var(--grow,1)}
 #chapter-2{grid-template-columns:59% 35%}
 #chapter-2>figure{grid-column:1;grid-row:1}
 #chapter-2>article{grid-column:2}
-#archive{background:#0c1e33;width:100%;height:100%;max-width:none;max-height:none;padding:3vw 5%;color:#fffaf0}
-#archive nav{justify-content:space-between;align-items:center;position:sticky;top:0;background:#0c1e33;z-index:150;margin:0;padding:14px 0;border-bottom:1px solid #edc99644}
+#archive{background:#11243a;width:100%;height:100%;max-width:none;max-height:none;padding:3vw 5%;color:#fffaf0}
+#archive nav{justify-content:space-between;align-items:center;position:sticky;top:0;background:#11243a;z-index:150;margin:0;padding:14px 0;border-bottom:1px solid #edc99644}
 #archive h2{font:clamp(36px,4.2vw,96px)/1 B;margin-right:auto}
 #archive button[aria-pressed=true]{color:var(--gold);text-decoration:underline;text-underline-offset:7px}
 #archive .desk{position:relative;display:block;height:65vh;margin:1vh auto;padding:0}
-.desk .print{position:absolute;left:var(--x);top:var(--y);width:min(24vw,35vh);transform:translate(-50%,-50%) rotate(var(--a));background:#f6f0df;color:#182940;padding:clamp(5px,.7vw,16px);box-shadow:0 10px 32px #0209137a;cursor:grab;touch-action:none;user-select:none}
+.desk .print{position:absolute;left:var(--x);top:var(--y);width:min(21vw,32svh);transform:translate(-50%,-50%) rotate(var(--a));background:#152b43;color:#e2e9f1;padding:clamp(4px,.45vw,8px);border:1px solid #8299b44d;box-shadow:0 8px 22px #0209135c;cursor:grab;touch-action:none;user-select:none}
 #archive .print img{height:auto;width:100%;aspect-ratio:1.42;object-fit:cover;object-position:50% 35%;pointer-events:none}
-#archive .print em{display:block;font:italic clamp(12px,1.18vw,21px) Georgia;text-align:left;margin:8px 3px 1px}
+#archive .print em{display:block;font:400 clamp(11px,.9vw,15px)/1.3 D,sans-serif;text-align:left;margin:7px 4px 2px;color:#e6d4b8}
 .desk .print:active{cursor:grabbing}
-.desk .print:hover,.desk .print:focus-visible{z-index:120!important;rotate:2deg}
+.desk .print:hover,.desk .print:focus-visible{z-index:120!important;border-color:var(--gold)}
+.desk .print:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 #archive .tiles{display:grid;grid-template-columns:repeat(4,1fr);padding:24px 0;gap:12px}
 #archive .tiles em{display:none}
 #archive aside{position:static;display:flex;justify-content:space-between;gap:12px;letter-spacing:normal;font:16px D}
 #archive aside[hidden]{display:none}
 @media(max-width:790px){
  #approach{display:block;padding:44px 0}
- #approach article{aspect-ratio:1.4;margin-bottom:18px}
+ #approach article{margin-bottom:24px}
  #approach .pillar{padding:12px 0}
  #approach h3 small{font-size:12px}
  #approach .pillar p{margin:6px 0;font-size:16px}
@@ -72,11 +78,9 @@ body:not(.motionPaused) main #watch{scale:var(--grow,1)}
  #archive aside{font-size:14px;bottom:auto;margin:0;padding:0}
 }
 @media(prefers-reduced-motion:reduce){#approach .cinema video{transition:none}}
-#approach article:after{background:linear-gradient(165deg,#041528a3,transparent 40%),linear-gradient(transparent 28%,#05162ae3)}
 .chapter .story img{height:auto;aspect-ratio:16/9;object-fit:contain}
 @media(max-width:790px){
  #approach article small{font-size:10px;letter-spacing:.1em}
- #approach article svg{top:4%;width:26%}
  #approach article h2{font-size:clamp(36px,11vw,54px)}
 }
 </style>
@@ -159,8 +163,8 @@ function render(){
  scatter.setAttribute('aria-pressed',String(!tiles));grid.setAttribute('aria-pressed',String(tiles))
  desk.replaceChildren()
  topZ=10
- const layout=narrow.matches?[[26,19],[73,17],[29,49],[74,52],[26,82],[73,81]]:[[14,28],[37,22],[62,28],[87,24],[13,72],[39,75],[61,69],[86,75]]
- const angles=[-9,6,-6,10,5,-7,8,-4]
+ const layout=narrow.matches?[[26,18],[74,20],[27,50],[74,51],[26,82],[74,81]]:[[14,27],[38,23],[62,26],[86,23],[14,73],[38,76],[62,70],[86,74]]
+ const angles=[-2,1.5,-1,2,1,-1.5,2,-1]
  const items=tiles?order:order.slice(page*count,page*count+count)
  items.forEach((id,j)=>{
   const b=document.createElement('button'),img=new Image(),title=document.createElement('em')

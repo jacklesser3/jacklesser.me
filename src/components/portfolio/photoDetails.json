@@ -432,5 +432,41 @@
     "event": "Peru",
     "date": "2026",
     "bio": "A bird soaring over snow-dusted ridges beneath a cloudy sky. Photographed by Jack Lesser."
+  },
+  "/portfolio/photos/gfts-dinner.webp": {
+    "name": "Guests gather around long communal tables at the Beefsteak dinner.",
+    "event": "Global Freedom Tech Summit",
+    "date": "2026",
+    "bio": "Guests gather around long communal tables at the Beefsteak dinner."
+  },
+  "/portfolio/photos/imagine-if-table-mark.webp": {
+    "name": "A tabletop version of the Imagine IF stage sculpture carries the event identity into the foyer.",
+    "event": "Imagine IF",
+    "date": "2026",
+    "bio": "A tabletop version of the Imagine IF stage sculpture carries the event identity into the foyer."
+  },
+  "/portfolio/photos/ai-hack-discussion.webp": {
+    "name": "A participant speaks among seated attendees at AI Hack for Freedom III.",
+    "event": "AI Hack for Freedom III",
+    "date": "2026",
+    "bio": "A participant speaks among seated attendees at AI Hack for Freedom III."
+  },
+  "/portfolio/photos/ai-summit-redwoods.webp": {
+    "name": "AI for Individual Rights Summit attendees in the Bay Area redwoods.",
+    "event": "AI for Individual Rights Summit",
+    "date": "2026",
+    "bio": "AI for Individual Rights Summit attendees in the Bay Area redwoods."
+  },
+  "/portfolio/photos/imagine-if-2026-stage.webp": {
+    "name": "Russ Greene and Gideon Powell on the main stage at Imagine IF.",
+    "event": "Imagine IF",
+    "date": "2026",
+    "bio": "Russ Greene and Gideon Powell on the main stage at Imagine IF."
+  },
+  "/portfolio/photos/gfts-acoustic-set.webp": {
+    "name": "A guitarist plays in front of the orange GFTS 2026 backdrop during the Beefsteak gathering.",
+    "event": "Global Freedom Tech Summit",
+    "date": "2026",
+    "bio": "A guitarist plays in front of the orange GFTS 2026 backdrop during the Beefsteak gathering."
   }
 }

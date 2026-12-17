@@ -59,6 +59,14 @@ body:not(.motionPaused) main #watch{scale:var(--grow,1)}
 #archive .tiles em{display:none}
 #archive aside{position:static;display:flex;justify-content:space-between;gap:12px;letter-spacing:normal;font:16px D}
 #archive aside[hidden]{display:none}
+#archive nav button,#archive aside button,#viewer nav button:not([hidden]),.caption button{min-width:44px;min-height:44px}
+#archive nav button,#archive aside button,#viewer nav button:not([hidden]){padding-inline:6px}
+@media(max-width:420px){
+ #archive nav{column-gap:8px}
+ #archive .desk{min-height:calc(90vw + 6rem)}
+ #viewer nav{gap:4px;flex-wrap:wrap}
+ #viewer nav output{min-width:44px;text-align:center}
+}
 @media(max-width:790px){
  #approach{display:block;padding:44px 0}
  #approach article{margin-bottom:24px}
@@ -169,7 +177,8 @@ function render(){
  items.forEach((id,j)=>{
   const b=document.createElement('button'),img=new Image(),title=document.createElement('em')
   const [src,desc,event]=photos[id]
-  img.alt=desc;img.src=src;img.draggable=false;img.loading='lazy'
+  img.alt=desc;img.draggable=false;img.loading='lazy';img.decoding='async'
+  img.src='/portfolio/archive-thumbs/'+src.split('/').pop()+'.webp'
   title.textContent=event.split(' · ')[0]||'Field notes'
   b.className='print';b.append(img,title);desk.append(b)
   let drag,moved=false
@@ -186,8 +195,11 @@ function render(){
    if(!drag)return
    const dx=e.clientX-drag[0],dy=e.clientY-drag[1],r=desk.getBoundingClientRect()
    if(Math.hypot(dx,dy)>5)moved=true
-   const cap=v=>Math.min(89,Math.max(11,v))
-   if(moved)place(cap((drag[2]+dx-r.left)*100/r.width),cap((drag[3]+dy-r.top)*100/r.height))
+   const clamp=(position,half,size)=>Math.min(size-half,Math.max(half,position))*100/size
+   if(moved){
+    const card=b.getBoundingClientRect()
+    place(clamp(drag[2]+dx-r.left,card.width/2,r.width),clamp(drag[3]+dy-r.top,card.height/2,r.height))
+   }
   }
   b.onpointerup=b.onpointercancel=()=>drag=null
  })

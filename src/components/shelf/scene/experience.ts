@@ -177,6 +177,7 @@ export function createShelfExperience(
     const fromPos = entity.content.position.clone();
     const toPos = focusWorld(entity).sub(entity.anchor.position);
     const fromRot = entity.content.rotation.y;
+    const fromTilt = entity.content.rotation.z;
     const toRot = -Math.PI / 2; // cover faces the reader
 
     tweens.run({
@@ -185,7 +186,9 @@ export function createShelfExperience(
         entity.content.position.lerpVectors(fromPos, toPos, t);
         // Small arc outward so the book clears its neighbors before turning.
         entity.content.position.z += Math.sin(t * Math.PI) * 0.05;
-        entity.content.rotation.y = THREE.MathUtils.lerp(fromRot, toRot, t);
+        const turn = THREE.MathUtils.smoothstep(t, 0.25, 1);
+        entity.content.rotation.y = THREE.MathUtils.lerp(fromRot, toRot, turn);
+        entity.content.rotation.z = THREE.MathUtils.lerp(fromTilt, 0, turn);
       },
       onComplete: () => {
         if (disposed) return;
@@ -223,6 +226,7 @@ export function createShelfExperience(
     const pose = rig.browsePoseFor(entity.anchor.position.x);
     const fromPos = entity.content.position.clone();
     const fromRot = entity.content.rotation.y;
+    const fromTilt = entity.content.rotation.z;
 
     tweens.run({
       duration: 0.75 * speed,
@@ -233,12 +237,15 @@ export function createShelfExperience(
         camera.lookAt(look);
         entity.content.position.lerpVectors(fromPos, entity.home, t);
         entity.content.position.z += Math.sin(t * Math.PI) * 0.04;
-        entity.content.rotation.y = THREE.MathUtils.lerp(fromRot, 0, t);
+        const turn = THREE.MathUtils.smoothstep(t, 0, 0.75);
+        entity.content.rotation.y = THREE.MathUtils.lerp(fromRot, 0, turn);
+        entity.content.rotation.z = THREE.MathUtils.lerp(fromTilt, entity.restTilt, turn);
       },
       onComplete: () => {
         if (disposed) return;
         entity.content.position.copy(entity.home);
         entity.content.rotation.y = 0;
+        entity.content.rotation.z = entity.restTilt;
         selected = null;
         rig.snapTo(entity.anchor.position.x);
         setMode("browsing");

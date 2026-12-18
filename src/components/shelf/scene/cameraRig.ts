@@ -1,9 +1,9 @@
 import * as THREE from "three";
 
 export const BROWSE_VIEW = {
-  y: 0.175,
+  y: 0.30,
   z: 1.02,
-  lookY: 0.15,
+  lookY: 0.145,
 };
 
 /** Where a selected book is pulled forward to for inspection. */

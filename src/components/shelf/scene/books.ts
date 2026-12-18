@@ -1,8 +1,11 @@
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { surfaceTexture } from "./surfaces";
 import type { BookInfo } from "../booksData";
 import { loadGltf } from "./gltf-runtime";
 
-const SLOT_GAP = 0.028;
+const SLOT_GAP = 0.006;
+const LEAN_ANGLE = THREE.MathUtils.degToRad(4);
 
 export type BookLoadState = "placeholder" | "loading" | "ready" | "failed";
 
@@ -18,6 +21,7 @@ export interface BookEntity {
   content: THREE.Group;
   /** Content-group position when the book is resting in its slot. */
   home: THREE.Vector3;
+  restTilt: number;
   /** Invisible padded box used for pointer raycasts. */
   hitMesh: THREE.Mesh;
   loadState: BookLoadState;
@@ -37,18 +41,30 @@ export function createBooks(scene: THREE.Scene, books: BookInfo[]): ShelfLayout 
   books.forEach((info, index) => {
     const { height, thickness, depth } = info.size;
     const pitch = thickness + SLOT_GAP;
-    const x = cursor + pitch / 2;
-    cursor += pitch;
+    const neighbor = books[index + 1];
+    const lean = neighbor && info.id === "into-the-woods" ? LEAN_ANGLE : 0;
+    const sin = Math.sin(lean);
+    const cos = Math.cos(lean);
+    const x = cursor + (thickness * cos + height * sin + SLOT_GAP) / 2;
+    if (lean) {
+      // Leave room at the foot for the next spine to meet the tilted edge above it.
+      const contactHeight = Math.min(height * cos, neighbor.size.height);
+      cursor += thickness * cos + Math.tan(lean) * contactHeight;
+    } else {
+      cursor += pitch;
+    }
 
     const anchor = new THREE.Group();
     anchor.position.set(x, 0, 0);
     anchor.name = `book-anchor-${info.id}`;
 
-    // Book base rests on the board (y = 0), spine flush with the front plane (z = 0).
-    const home = new THREE.Vector3(0, height / 2, -depth / 2);
+    // Stagger the spines slightly while keeping every book on the board.
+    const setback = ((index * 7) % 11) * 0.0005;
+    const home = new THREE.Vector3(0, (height * cos + thickness * sin) / 2, -depth / 2 - setback);
     const content = new THREE.Group();
     content.name = `book-content-${info.id}`;
     content.position.copy(home);
+    content.rotation.z = -lean;
     content.add(createPlaceholderVolume(info, index));
 
     const hitMesh = new THREE.Mesh(
@@ -67,6 +83,7 @@ export function createBooks(scene: THREE.Scene, books: BookInfo[]): ShelfLayout 
       anchor,
       content,
       home,
+      restTilt: -lean,
       hitMesh,
       loadState: "placeholder",
       hoverLift: 0,
@@ -87,61 +104,92 @@ function createPlaceholderVolume(info: BookInfo, index: number): THREE.Group {
   const volume = new THREE.Group();
   volume.name = `book-placeholder-${info.id}`;
 
+  const weave = surfaceTexture(64, 64, (x, y, noise) => {
+    const shade = 128 + (x % 2 - y % 2) * 25 + (noise - 0.5) * 20;
+    return [shade, shade, shade];
+  });
+  weave.wrapS = weave.wrapT = THREE.RepeatWrapping;
+  weave.repeat.set(3, 5);
   const cloth = new THREE.MeshStandardMaterial({
-    color: new THREE.Color(info.cloth),
-    roughness: 0.85,
-    metalness: 0.02,
+    color: info.cloth,
+    roughness: 0.92,
+    bumpMap: weave,
+    bumpScale: 0.00045,
   });
-  const caseMesh = new THREE.Mesh(new THREE.BoxGeometry(thickness, height, depth), cloth);
-  caseMesh.castShadow = true;
-  caseMesh.receiveShadow = true;
-  volume.add(caseMesh);
+  const letteredCloth = new THREE.MeshStandardMaterial({
+    map: createSpineTexture(info, index),
+    roughness: cloth.roughness,
+    bumpMap: weave,
+    bumpScale: cloth.bumpScale,
+  });
 
-  // Text block peeking out at the top edge.
-  const paper = new THREE.MeshStandardMaterial({ color: 0xefe7d5, roughness: 0.9 });
-  const block = new THREE.Mesh(
-    new THREE.BoxGeometry(thickness * 0.72, 0.004, depth * 0.9),
-    paper,
+  const coverThickness = 0.003;
+  const spineDepth = 0.014;
+  const spine = new THREE.Mesh(
+    new RoundedBoxGeometry(thickness, height, spineDepth, 3, 0.0035),
+    [cloth, cloth, cloth, cloth, letteredCloth, cloth],
   );
-  block.position.set(0, height / 2 + 0.002, -0.004);
-  volume.add(block);
+  spine.position.z = (depth - spineDepth) / 2;
+  volume.add(spine);
 
-  const foil = new THREE.MeshStandardMaterial({
-    color: new THREE.Color(info.foil),
-    roughness: 0.35,
-    metalness: 0.65,
-  });
-
-  // Foil rules across the spine; layout varies per volume.
-  const spineZ = depth / 2 + 0.0008;
-  const ruleGeo = new THREE.BoxGeometry(thickness * 0.78, 0.0035, 0.0012);
-  const layout = index % 3;
-  const ruleFractions =
-    layout === 0
-      ? [0.82, 0.76]
-      : layout === 1
-        ? [0.86, 0.18]
-        : [0.8, 0.74, 0.14];
-  for (const fraction of ruleFractions) {
-    const rule = new THREE.Mesh(ruleGeo, foil);
-    rule.position.set(0, height * (fraction - 0.5), spineZ);
-    volume.add(rule);
+  const coverDepth = depth - spineDepth + 0.001;
+  const coverGeometry = new RoundedBoxGeometry(coverThickness, height, coverDepth, 2, 0.0014);
+  for (const side of [-1, 1]) {
+    const cover = new THREE.Mesh(coverGeometry, cloth);
+    cover.position.x = side * (thickness - coverThickness) / 2;
+    cover.position.z = (coverDepth - depth) / 2;
+    volume.add(cover);
   }
 
-  // A small abstract foil motif mid-spine.
-  const motifSize = thickness * 0.45;
-  const motifGeo =
-    index % 2 === 0
-      ? new THREE.CircleGeometry(motifSize / 2, 24)
-      : new THREE.PlaneGeometry(motifSize, motifSize);
-  const motif = new THREE.Mesh(motifGeo, foil);
-  motif.position.set(0, 0, spineZ + 0.0004);
-  if (index % 2 !== 0) motif.rotation.z = Math.PI / 4;
-  volume.add(motif);
+  const pageEdges = surfaceTexture(128, 64, (x, _y, noise) => {
+    const line = x % 5 === 0 ? -28 : 0;
+    const shade = line + (noise - 0.5) * 12;
+    return [226 + shade, 213 + shade, 186 + shade];
+  });
+  pageEdges.colorSpace = THREE.SRGBColorSpace;
+  const block = new THREE.Mesh(
+    new THREE.BoxGeometry(thickness - coverThickness * 2, height - 0.009, depth - 0.012),
+    new THREE.MeshStandardMaterial({ map: pageEdges, roughness: 0.94 }),
+  );
+  volume.add(block);
+  for (const part of volume.children) {
+    part.castShadow = true;
+    part.receiveShadow = true;
+  }
 
   addCoverPlate(volume, info);
 
   return volume;
+}
+
+function createSpineTexture(info: BookInfo, index: number): THREE.CanvasTexture {
+  const texture = surfaceTexture(128, 768, (x, y, noise) => {
+    const edgeShade = 40 * Math.pow(Math.abs(x / 64 - 1), 3);
+    const shade = 255 - edgeShade - (x % 2 + y % 2) * 4 - noise * 12;
+    return [shade, shade, shade];
+  });
+  const canvas = texture.image as HTMLCanvasElement;
+  const context = canvas.getContext("2d")!;
+  context.globalCompositeOperation = "multiply";
+  context.fillStyle = info.cloth;
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.globalCompositeOperation = "source-over";
+
+  context.fillStyle = info.foil;
+  const rules = index % 2 === 0 ? [40, 53, 711, 725] : [60, 705];
+  for (const y of rules) context.fillRect(16, y, 96, 3);
+
+  context.save();
+  context.translate(64, 384);
+  context.rotate(Math.PI / 2);
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  context.font = `${index % 3 === 0 ? "italic " : ""}42px Georgia, serif`;
+  context.fillText(info.title, 0, 0, 580);
+  context.restore();
+
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
 }
 
 /**
@@ -332,11 +380,18 @@ function measure(object: THREE.Object3D): THREE.Vector3 {
 }
 
 export function disposeObject(object: THREE.Object3D): void {
+  const textures = new Set<THREE.Texture>();
   object.traverse((obj) => {
     if (obj instanceof THREE.Mesh) {
       obj.geometry.dispose();
       const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-      mats.forEach((m) => m.dispose());
+      for (const material of mats) {
+        for (const value of Object.values(material)) {
+          if (value instanceof THREE.Texture) textures.add(value);
+        }
+        material.dispose();
+      }
     }
   });
+  textures.forEach((texture) => texture.dispose());
 }

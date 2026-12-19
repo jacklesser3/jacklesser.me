@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import localFont from "next/font/local";
 import "@/styles/globals.css";
 import { SiteChrome } from "@/components/layout/SiteChrome";
@@ -69,6 +70,13 @@ export default function RootLayout({
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="flex min-h-screen flex-col">
         <SiteChrome>{children}</SiteChrome>
+        <Script id="google-analytics">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-WZ5S3RRH03');`}
+        </Script>
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-WZ5S3RRH03" />
       </body>
     </html>
   );

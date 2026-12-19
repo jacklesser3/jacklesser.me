@@ -1,25 +1,25 @@
+<section id="about"><img loading="lazy" decoding="async" src="/portfolio/photos/jack-lesser-peru.jpg" alt="Jack in the mountains of Peru"><summary><h2>I’m Jack<i>.</i></h2><p>I went from helping teams adopt new technology at Deloitte to running events and producing media at Bitcoin Park. The thread through both jobs is getting people in a room and giving them a reason to keep talking.</p><p>I’m interested in freedom technology and freedom from technology. Away from a screen, I teach yoga, travel, and take photographs.</p><a href="https://jacklesser.me/timeless">Notes, reading & reflections ↗</a></summary></section>
 <section id="balance">
-<article><img src="/portfolio/photos/takeover-panel-exchange.webp" alt="Panelists in conversation at Takeover"><h2>Freedom technology<i>.</i></h2><p>At Bitcoin Park, I bring people together to explore how technology can give us more control over our money and our lives.</p><a href="https://jacklesser.me/freedom-tech">Explore freedom technology ↗</a></article>
-<article class="practice"><img src="/portfolio/photos/teaching-rooftop.webp" alt="Jack teaching a rooftop yoga class"><h2>Freedom from technology<i>.</i></h2><p>When I teach yoga, we put our phones away. We pay attention to the breath, the body, and the people sharing the space.</p><a href="https://jacklesser.me/freedom-from-tech">Explore the practice ↗</a></article>
+<article><img loading="lazy" decoding="async" src="/portfolio/photos/takeover-panel-exchange.webp" alt="Panelists in conversation at Takeover"><h2>Freedom technology<i>.</i></h2><p>At Bitcoin Park, I bring people together to explore how technology can give us more control over our money and our lives.</p><a href="https://jacklesser.me/freedom-tech">Explore freedom technology ↗</a></article>
+<article class="practice"><img loading="lazy" decoding="async" src="/portfolio/photos/teaching-rooftop.webp" alt="Jack teaching a rooftop yoga class"><h2>Freedom from technology<i>.</i></h2><p>When I teach yoga, we put our phones away. We pay attention to the breath, the body, and the people sharing the space.</p><a href="https://jacklesser.me/freedom-from-tech">Explore the practice ↗</a></article>
 </section>
-<section id="about"><img src="/portfolio/photos/jack-lesser-peru.jpg" alt="Jack in the mountains of Peru"><summary><h2>I’m Jack<i>.</i></h2><p>I’m a creative operator and experiential marketer. I went from helping teams navigate change at Deloitte to running events and producing media at Bitcoin Park.</p><p>I’m interested in freedom technology and freedom from technology. Away from a screen, I teach yoga, travel, and take photographs.</p><a href="https://jacklesser.me/timeless">Notes, reading & reflections ↗</a></summary></section>
 <script>
-const film=document.querySelector('#film'),player=film.querySelector('video')
-document.querySelector('#watch').onclick=event=>{
- const from=event.currentTarget.getBoundingClientRect()
- film.showModal()
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const to=player.getBoundingClientRect()
-  const dx=from.left+from.width/2-to.left-to.width/2
-  const dy=from.top+from.height/2-to.top-to.height/2
-  const scale=Math.min(from.width/to.width,from.height/to.height)
-  player.animate([{transform:`translate(${dx}px,${dy}px) scale(${scale})`},{transform:'none'}],
-   {duration:460,easing:'cubic-bezier(.2,.76,.23,1)'})
- }
- if(!player.src)player.src='REEL_DATA'
- player.play().catch(()=>player.focus())
+{
+ const reel = document.querySelector('#reel-player')
+ const trigger = document.querySelector('.reel-toggle')
+ const video = reel.querySelector('video')
+ trigger.addEventListener('click', () => {
+  reel.showModal()
+  if (!video.src) video.src = 'REEL_DATA'
+  video.play().catch(() => video.focus())
+ })
+ reel.addEventListener('click', event => {
+  if (event.target === reel) reel.close()
+ })
+ reel.addEventListener('close', () => {
+  video.pause()
+  reel.querySelector('details').open = false
+  trigger.focus({preventScroll:true})
+ })
 }
-film.querySelector('button').onclick=()=>film.close()
-film.onclick=e=>{if(e.target===film)film.close()}
-film.onclose=()=>{film.querySelector('details').open=false;player.pause();player.currentTime=0}
 </script>

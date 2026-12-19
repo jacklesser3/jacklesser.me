@@ -124,3 +124,41 @@ body .screen b i{width:34px;height:34px}
  reduce.addEventListener('change',update)
 })()
 </script>
+
+<style>
+main .hero-copy{display:block;min-width:0;padding:0;position:relative;z-index:2}
+@media(min-width:791px){main .hero-copy{flex:0 1 43vw}}
+.hero-copy p{max-width:27ch;margin:clamp(12px,2vw,26px) 0 0;font:clamp(17px,2vw,30px)/1.35 D;color:#fffaf0;text-wrap:balance;text-shadow:0 2px 10px #061526,0 0 22px #061526}
+main header nav a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+main header nav a:focus-visible{outline:2px solid #efc583;outline-offset:4px}
+@media(max-width:480px){
+ main header nav{width:100%;justify-content:space-between}
+ .hero-copy p{margin-top:12px}
+}
+</style>
+<style>
+main .role-line{display:block;margin-bottom:14px;color:#ffda96;font:500 clamp(12px,1vw,16px)/1.4 D;letter-spacing:.13em;text-transform:uppercase}
+main article{padding-block:clamp(20px,4vh,52px)}
+main .hero-copy p{max-width:34ch;font-size:clamp(18px,1.65vw,28px)}
+.portfolio-paths{
+ position:relative;z-index:2;margin:0 5% 52px;padding:0;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;align-items:stretch
+}
+.portfolio-paths a{
+ display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:18px 0 4px;
+ border-top:1px solid #efc58388;text-decoration:none;color:#fffaf0
+}
+.portfolio-paths strong{font:clamp(26px,2.3vw,42px)/1.08 B}
+.portfolio-paths span{font:clamp(15px,1.12vw,19px)/1.48 D;color:#dce4ed;border:0;padding:0}
+main .portfolio-paths em{display:block;font:clamp(14px,1.08vw,18px)/1.5 D;color:#efc583}
+.portfolio-paths a:is(:hover,:focus-visible){border-color:#efc583}
+.portfolio-paths a:is(:hover,:focus-visible) em{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:790px){
+ main article{gap:22px}
+ .portfolio-paths{grid-template-columns:1fr;gap:14px}
+ .portfolio-paths a{padding:14px 0 0;gap:6px}
+ main header nav{gap:14px;font-size:14px}
+ main header{flex-wrap:wrap;padding-block:10px}
+}
+@media(max-width:480px){main header{gap:0}main header nav{gap:6px}}
+</style>

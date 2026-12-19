@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 665">
+  <defs>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.55"/></filter>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop offset="0" stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="white"/>
+    </linearGradient>
+  </defs>
+  <!-- Only the hair silhouette is feathered. -->
+  <path fill="white" filter="url(#soft)" d="M513 292 Q500 261 508 251 Q500 239 517 226 Q519 215 542 205 L554 200 Q560 188 574 190 Q598 176 610 190 L615 198 Q627 206 640 202 Q644 216 657 229 Q666 236 662 252 Q674 264 664 290 L645 299 L526 299 Z"/>
+  <path fill="url(#edge)" d="M510 270 H666 L666 289 H511Z"/>
+  <path fill="white" d="M519 412 L525 406 L540 398 V378 L530 362 L525 345 L516 341 L509 329 L506 310 L511 303 L510 289 H666 L674 305 L669 329 L660 338 L654 340 L647 368 L650 395 L665 403 L673 479 H519 Z"/>
+</svg>

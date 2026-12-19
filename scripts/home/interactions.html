@@ -2,9 +2,7 @@
 :root{--gold:#efc583}
 /* Keep the progress line and its tip behind the entire filmstrip. */
 #places{position:relative;z-index:5;background:#11243a;background-clip:content-box}
-main #watch{transform-origin:80% 50%}
 body:not(.motionPaused) main::before{translate:0 var(--lift,0)}
-body:not(.motionPaused) main #watch{scale:var(--grow,1)}
 #trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;margin:0;z-index:4;overflow:visible}
 #approach{align-items:center;display:grid;grid-template-columns:52% 42%;gap:6%;margin:0 5%;padding:6vw 0}
 #approach article{width:100%;min-width:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;row-gap:clamp(8px,1.1vw,18px)}
@@ -113,12 +111,11 @@ function update(){
 }
 window.chooseScene=i=>{current=i;update()}
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;update()}).observe($('.cinema'))
-const hero=$('main'),watch=$('#watch'),trail=$('#trail'),path=trail.firstElementChild,point=trail.lastElementChild
+const hero=$('main'),trail=$('#trail'),path=trail.firstElementChild,point=trail.lastElementChild
 const heading=$('main h1')
 function transition(){
  const y=Math.max(0,scrollY),h=hero.offsetHeight,u=stopped()?0:Math.min(1,y/h)
  hero.style.setProperty('--lift',u*100+'px')
- watch.style.setProperty('--grow',1+u*(innerWidth<790?.04:.17))
  trail.style.display=u>0?'block':'none'
  if(!u)return
  const dot=heading.querySelector('i').getBoundingClientRect(),r=$('#ribbon')?.getBoundingClientRect()
@@ -126,7 +123,7 @@ function transition(){
  const top=r?r.top+r.height*.836:dot.top+dot.height*.8
  const mobile=innerWidth<=790,rail=innerWidth*(mobile?.02:.034)
  // Draw down to the margin, then extend the same stroke as the page scrolls.
- const bend=mobile?Math.max(20,watch.offsetTop+watch.offsetParent.getBoundingClientRect().top-top-6):h*.31
+ const bend=Math.max(8, Math.min(28, heading.nextElementSibling.getBoundingClientRect().top-top-4))
  const turn=Math.min(h*.32,bend)
  const t=Math.min(1,y/turn),q=1-t
  const dx=rail-x

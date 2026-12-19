@@ -80,11 +80,11 @@
   </svg>
  </article>
  <ol>
-  <li><details>
+  <li><details id="bitcoin-park-results" open>
    <summary>
     <span class="employer"><small>Apr 2025 – Present</small><strong>Bitcoin Park</strong></span>
     <span class="role"><b>General Manager · Operations Lead &amp; Chief of Staff</b>
-     <span>I run Austin operations, produce summits, build campaigns, and lead editorial for Tangents Daily.</span></span>
+     <span>I run Austin operations, produce summits, build campaigns, and lead editorial for Tangents Daily. I also used AI to build a member reservation tool for Bitcoin Park.</span></span>
     <i aria-hidden="true"></i>
    </summary>
    <dl>
@@ -111,4 +111,15 @@
    <span class="role"><b>Kelley School of Business</b><span>Bachelor’s degree in Marketing and Digital Media</span></span>
   </li>
  </ol>
+<p class="tools"><b>Tools</b> &nbsp; Riverside · Restream · Adobe Lightroom · Affinity · Canva · Asana · Codex · Claude Code · Hermes</p>
 </section>
+
+<script>
+{
+ const resultsLinks = document.querySelectorAll('main a[href="#experience"]');
+ const results = document.getElementById('bitcoin-park-results');
+ function revealResults() { results.open = true; }
+ resultsLinks.forEach(link => link.addEventListener('click', revealResults));
+ if (location.hash === '#experience') revealResults();
+}
+</script>

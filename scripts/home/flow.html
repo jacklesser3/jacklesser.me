@@ -1,0 +1,152 @@
+<style>
+main .portfolio-paths{grid-template-columns:repeat(4,minmax(0,1fr));gap:2.4vw}
+main .portfolio-paths a{display:grid;grid-template-rows:auto 1fr auto;gap:9px;padding:16px 0 8px}
+main .portfolio-paths strong{font-size:clamp(24px,2.1vw,38px)}
+main .portfolio-paths span{font:clamp(15px,1.15vw,18px)/1.45 D;color:#e3eaf2}
+main .portfolio-paths em{display:block;font:15px/1.5 D;color:#efc583}
+main .portfolio-paths a:hover strong{color:#efc583}
+main header nav{gap:clamp(14px,2vw,36px)}
+.flow{display:block;padding:6vw 0;border-top:1px solid #efc58355}
+.flow small{color:#efc583}
+.flow h2{margin:14px 0 3vw}
+#ai .ai-projects, #ai .ai-uses{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4vw;padding:0
+}
+#ai .ai-uses{grid-template-columns:repeat(3,minmax(0,1fr))}
+#ai article{border-top:1px solid #efc58366;padding:20px 0 0}
+#ai .ai-projects h3,#ai .ai-heading{font:clamp(32px,3.1vw,60px)/1.08 B}
+#ai .ai-projects h3{margin-top:12px}
+#ai .ai-heading{margin:clamp(28px,4vw,68px) 0 24px}
+#ai h4{font:clamp(25px,2.1vw,38px)/1.12 B}
+#ai .ai-uses article{display:flex;flex-direction:column}
+#ai .ai-uses p,#experience .tools{font:clamp(16px,1.14vw,22px)/1.5 D}
+#ai .ai-uses a,#ai details{margin-top:auto}
+#ai summary,#ai .ai-uses a{color:#efc583;cursor:pointer;font:16px/1.45 D;padding:8px 0}
+#ai details img{aspect-ratio:auto;margin-top:10px}
+#ai .ai-uses:has(details[open]) article{display:block}
+#experience .tools{margin:32px 0 0;max-width:none}
+#experience .tools b,.chapter p.outcome{color:#efc583}
+@media(max-width:1000px){
+ main .portfolio-paths{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main header{flex-wrap:wrap}
+ main header nav{font-size:14px}
+}
+@media(max-width:790px){
+ main header nav{display:flex;width:100%;overflow-x:auto;gap:20px}
+ main .portfolio-paths a{padding-top:12px}
+ .flow{padding:42px 0}
+ .flow h2{margin-bottom:24px}
+ #ai .ai-projects,#ai .ai-uses{grid-template-columns:1fr;gap:20px}
+ .flow h3{font-size:32px}
+}
+@media(max-width:600px){
+ main header nav{display:flex;gap:10px;font-size:13px}
+ main header nav a[href="#about"]{display:none}
+ main article{padding-block:12px;gap:14px}
+ main .portfolio-paths{gap:10px 16px}
+ main .portfolio-paths a{padding:9px 0 0;gap:4px}
+ main .portfolio-paths em{display:none}
+ main .portfolio-paths strong::after{content:" ↓";color:#efc583;font:14px D}
+ main .portfolio-paths strong{letter-spacing:-.015em}
+ main .portfolio-paths span{line-height:1.35}
+ main .role-line{margin-bottom:8px}
+ main header{padding-block:4px}
+ main .portfolio-paths strong{font-size:clamp(17px,5vw,21px)}
+ main .portfolio-paths span,main .portfolio-paths em{font-size:14px}
+}
+main header .work-prefix{border:0;padding:0}
+@media(max-width:370px){
+ main header .work-prefix{display:none}
+ main header a[href="#projects"]{text-transform:capitalize}
+ main header nav{gap:6px}
+}
+@media(max-width:359px){main .portfolio-paths{grid-template-columns:1fr}}
+main::before{background-color:#20344d30;background-blend-mode:normal,normal,multiply}
+main .personal-reel::before{
+ content:"";position:absolute;inset:-18% -10% 6%;pointer-events:none;
+ background:radial-gradient(ellipse at 52% 44%,#f7dabc38,transparent 65%);
+}
+main .hero-portrait{
+ display:block;position:relative;
+ width:min(100%,390px);aspect-ratio:1;overflow:hidden;clip-path:inset(0 0 24%);margin-bottom:max(-24cqw,-93.6px);
+ mask-image:linear-gradient(to bottom,#000 47%,#000e 55%,#0005 67%,transparent 76%);
+}
+main .hero-portrait .original-portrait{
+ position:absolute;width:235.25%;height:auto;max-width:none;aspect-ratio:auto;
+ left:-66.9%;top:-34.7%;
+ mask-image:url("/portfolio/hero/portrait-mask.svg");mask-size:100% 100%;
+}
+main .hero-portrait .shirt{
+ position:absolute;inset:0;width:100%;height:100%;
+ mask-image:radial-gradient(ellipse 46% 57% at 50% 38%,#000 49%,#0009 68%,transparent 95%);
+ clip-path:polygon(0 45%,39% 45%,40% 51%,43% 55%,47% 58%,52% 59%,57% 58%,61% 54%,64% 49%,64% 45%,100% 45%,100% 100%,0 100%)
+}
+main .hero-copy{z-index:2}
+main .personal-reel{
+ position:relative;width:100%;margin:0;container-type:inline-size;
+ display:grid;justify-items:center;align-items:center;grid-template-rows:auto 48px
+}
+main .reel-toggle{
+ grid-row:2;position:relative;display:inline-flex;align-items:center;gap:14px;min-height:46px;
+ border:1px solid #efc583aa;padding:0 22px;border-radius:30px;
+ background:#0c2039cc;color:#fffaf0;font:16px D;cursor:pointer
+}
+main .reel-toggle:hover{background:#11243a;border-color:#efc583}
+.reel-toggle small{letter-spacing:.05em;color:#efc583}
+body:has(#reel-player[open]){overflow:hidden}
+#reel-player{padding:0;width:min(92vw,1120px,141vh);background:#0c2036;border-radius:8px;max-height:95dvh}
+#reel-player::backdrop{background:#030e1acc;backdrop-filter:blur(6px)}
+#reel-player form{text-align:right;padding:0 16px}
+#reel-player button,#reel-player summary{color:#efc583;font:15px D;cursor:pointer;padding:12px 4px}
+#reel-player video{display:block;width:100%;aspect-ratio:16/9;background:#071426}
+#reel-player details{padding:0 16px}
+#reel-player p{font:14px/1.45 D;max-width:68ch;margin:0 0 16px}
+@media(prefers-reduced-motion:no-preference){
+ #reel-player[open]{animation:reel-in .2s ease-out}
+ @keyframes reel-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+@media(min-width:791px){
+ main article{
+  display:grid;grid-template-columns:min(41vw,66vh) min(38vw,52vh,410px);
+  align-content:center;justify-content:center;column-gap:1vw;
+  padding-block:clamp(14px,2vh,32px)
+ }
+ main h1{font-size:min(9vw,14vh)}
+ main .hero-copy{width:100%}
+}
+@media(max-width:790px){
+ main .hero-copy{width:100%}
+ main .hero-copy h1{font-size:min(12vw,78px)}
+ main .hero-copy p{max-width:30ch;margin-top:16px}
+ main .hero-copy .role-line{font-size:11px}
+ main .personal-reel{width:min(100%,440px);align-self:center;margin:0}
+ main .personal-reel .hero-portrait{width:min(76%,300px);margin-bottom:max(-18.24cqw,-72px)}
+}
+@media(max-width:790px), (pointer:coarse){
+ #motionToggle{width:44px;height:44px}
+ #contact nav a,#contact .next a,#about a,#balance a,#experience article a,
+ #ai .ai-uses a,.chapter .story article > a{
+  display:inline-flex;align-items:center;min-height:44px
+ }
+ #reel-player button,#reel-player summary,#viewer button,#ai summary,.chapter summary{min-height:44px}
+ #reel-player button{padding-inline:12px}
+ #reel-player{max-height:95svh;overflow:auto}
+ #reel-player video{max-height:calc(95svh - 104px)}
+}
+@media(max-width:600px){
+ main .personal-reel{width:min(100%,max(245px,36svh))}
+ main .hero-copy p{margin-top:12px}
+ main .portfolio-paths{margin-bottom:64px}
+ main .portfolio-paths strong{display:flex;justify-content:space-between;gap:2px}
+ main .portfolio-paths strong::after{content:"↓";align-self:center}
+ main .portfolio-paths a{min-width:0}
+ main .personal-reel::before{inset-inline:0}
+ #contact .next{flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:600px) and (max-height:740px){
+ main article{gap:8px;padding-block:8px 12px}
+ main .hero-copy p{margin-top:8px;font-size:17px}
+ main .hero-copy h1{font-size:11vw}
+ main .personal-reel{width:min(100%,220px)}
+}
+</style>

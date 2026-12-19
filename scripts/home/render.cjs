@@ -2,7 +2,7 @@ const fs=require('fs'),root=process.cwd()+'/src/components/portfolio/',read=f=>f
 const chapters=require('./chapters.json')
 const asset=f=>'data:'+({woff2:'font/woff2',jpg:'image/jpeg',webp:'image/webp'}[f.split('.').pop()])+';base64,'+fs.readFileSync(f).toString('base64')
 vid.Tangents.sort((a,b)=>Number(b.id==='Ev57R9u_tps')-Number(a.id==='Ev57R9u_tps'))
-const hero=old.replace('BARLOW_FONT',asset('src/app/fonts/barlow-condensed-500.woff2'))
+const hero=old.replace('SKILLS_OVERVIEW',read(__dirname+'/skills.html')).replace('BARLOW_FONT',asset('src/app/fonts/barlow-condensed-500.woff2'))
  .replace('DM_FONT',asset('src/app/fonts/dm-sans.woff2'))
 let s=hero.replace('<main>','<div class="landing"><main>')+read(__dirname+'/extra.html')+`<style>
 body{background:#11243a;color:#f6f3ed}a,button{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;font:inherit;cursor:pointer}a:hover,button:hover{color:#edc07c}
@@ -24,38 +24,36 @@ figcaption{font:18px D;margin-top:14px}label{font-size:15px}.project details{mar
 dialog{background:#10243b;color:white;border:0;padding:20px;margin:auto;width:min(94vw,920px)}dialog::backdrop{background:#050d19ea}dialog img{height:57vh;object-fit:contain;aspect-ratio:auto}dialog nav{margin:16px 0}dialog p{font-size:16px;max-width:none;margin:12px 0}
 @media(max-width:700px){section,.project{display:block;margin:0 5%;padding:32px 0}.intro{padding:34px 0;position:relative}.intro article,.intro summary{width:100%}.intro article{padding-bottom:30px}.intro h3,h3{font-size:32px}.intro h3 small{font-size:13px}.intro h2{max-width:70%}svg{position:absolute;width:26%;right:0;top:37px}h2{font-size:44px}.line{padding:30px 0 18px}.line p{margin-top:12px}.gallery{padding:0 5%;grid-template-columns:1fr 1fr;grid-template-rows:32vw 32vw 45vw;gap:2vw}.gallery button:last-child{grid-column:1/3}.caption{padding:15px 0 36px}.caption button{display:block;margin-top:12px}.project{padding:24px 0}.play{margin-top:24px}#about img{width:100%;aspect-ratio:1.5;margin-bottom:24px}footer{padding:32px 0}dialog nav{gap:8px}}
 </style>
-<section class="lead" aria-label="Introduction">
-  <p>I <i>bring people together</i> through live experiences, thoughtful marketing, and <i>stories that travel beyond the room.</i></p>
-  <a href="#approach">View my work <i aria-hidden="true">↓</i></a>
-</section>
 </div>
-<section class="intro" id="approach" tabindex="-1"><article><figure class="cinema"><video muted playsinline loop preload="none" poster="/reel/aura.jpg" data-index="0" src="/reel/aura.mp4"></video><video muted playsinline loop preload="none" poster="/reel/soul.jpg" data-index="1" src="/reel/soul.mp4"></video><video muted playsinline loop preload="none" poster="/reel/time.jpg" data-index="2" src="/reel/time.mp4"></video></figure><small>What I bring to a team</small><h2>It starts with<br>how it feels<i>.</i></h2>
-<svg viewBox="0 0 400 350" fill="none" stroke="#ebbf7c">${Array.from({length:17},(_,n)=>'<path opacity="'+(1-n*.047)+'" transform="translate(200 227) rotate('+n*3+') scale('+Math.pow(.91,n)+') translate(-200 -227)" d="M200 16L17 333H383Z"/>').join('')}</svg></article>
-<summary>
-<section class="pillar"><h3><button type="button">Aura <small>Creative strategy</small></button></h3><p>I find the story behind a gathering and shape how people first encounter it, from the campaign and invitation to the music they hear when they walk in.</p></section>
-<section class="pillar"><h3><button type="button">Soul <small>Experience production</small></button></h3><p>I bring speakers, partners, and production crews together. I plan the sessions and leave time for the conversations that happen between them.</p></section>
-<section class="pillar"><h3><button type="button">Time <small>Media & distribution</small></button></h3><p>I turn a conversation into a show, a newsletter, or a short film so people who missed the event can still be part of it.</p></section><a href="https://jacklesser.me/freedom-from-tech">Explore the practice ↗</a></summary></section>
+<section class="line" id="projects"><h2>Selected work<i>.</i></h2><p>From a two-day summit to a daily newsletter.</p></section>
+${[0,2,1].map((i,position)=>{
+ const name=['Imagine IF','Bitcoin Park','Tangents'][i]
+ const [v,...more]=vid[name]
+ const {location,headline,body,roles,credit,poster}=chapters[i]
+ return `<section class="project chapter" id="chapter-${i+1}">
+ <article><small>0${position+1}　 /　 ${location}</small><h3>${name}<i>.</i></h3>
+ <p>${headline}</p><button class="behind" aria-expanded="false" aria-controls="story-${i}">${i === 2 ? "Production process &amp; results" : "My role &amp; results"} <i>＋</i></button></article>
+ <figure><a class="play screen" href="https://youtu.be/${v.id}" aria-label="Play ${v.title} on YouTube, ${v.duration}">${i===1?'<img class="panel" src="/portfolio/videos/YRZhk4Fbhrc.webp" alt="">':'<video muted loop playsinline aria-hidden="true" preload="none" poster="/reel/'+(i?'haley':'opening')+'-preview.jpg" data-clip="/reel/'+(i?'haley':'opening')+'-preview.mp4"></video>'}<b><i aria-hidden="true"></i><em>${i?v.title:'The Future Is Imagined'}</em><small>${v.duration}</small></b></a><figcaption>${i?v.subtitle:'Day 1 opening film · Cultivator'}</figcaption></figure>
+ <div class="story" id="story-${i}" hidden><img src="${poster}" loading="lazy" alt="${i === 2 ? 'Tangents Weekly thumbnail for Full Stack Energy with Stephen Barbour' : ''}">
+ <article><small>My role</small><p>${body}</p><p class="outcome">${chapters[i].outcome}</p><label>${roles}</label><p class="by">${credit}</p>${i === 2 ? '<p>I built a news scanner for Tangents Daily that screens feeds for relevant stories and flags repeat coverage. A second workflow turns selected sources into drafts and a newsletter preview. The editor verifies the facts and publishes.</p>' : ''}<a href="https://www.youtube.com/${['playlist?list=PLLwxDBDGP_Js','@BitcoinPark/videos','@tangents_d/videos'][i]}">Watch the ${i?'channel':'summit'} ↗</a><details><summary>More from ${name}</summary>${more.map(x=>'<a href="https://youtu.be/'+x.id+'">'+x.title+' ↗<br><label>'+x.subtitle+' · '+x.duration+'</label></a>').join('')}</details></article></div></section>`
+}).join('')}
 <section class="line" id="work"><h2>Produced locally<i>.</i></h2><p>Experiential marketing and event design, from visual identity and venue details to programming and live production.</p></section>
 <div class="gallery">${[pics.GFTS[0],pics.GFTS[1],pics.GFTS[11],pics.IF26[0]].map(x=>{
  const feature=x.src.endsWith('/if26-stage-feature.webp')
  const responsive=feature?' srcset="/portfolio/photos/if26-stage-feature-1200.webp 1200w, /portfolio/photos/if26-stage-feature.webp 2400w" sizes="(max-width:700px) 90vw, 60vw"':''
- return '<button onclick="showPhoto('+photos.indexOf(x)+')"><img alt="'+x.alt+'" src="'+x.src+'"'+responsive+'></button>'
+ return '<button onclick="showPhoto('+photos.indexOf(x)+')"><img loading="lazy" decoding="async" alt="'+x.alt+'" src="'+x.src+'"'+responsive+'></button>'
 }).join('')}</div>
 <section class="caption">Global Freedom Tech Summit &amp; Imagine IF　 /　 2026<button onclick="openArchive()">Browse all ${photos.length} photographs　→</button></section>
 ${read(__dirname+'/places.html')}
-<section class="line" id="projects"><h2>Distributed globally<i>.</i></h2><p>Create the feeling. Capture the moment. Share with the world.</p></section>
-${['Imagine IF','Bitcoin Park','Tangents'].map((name,i)=>{
- const [v,...more]=vid[name]
- const {location,headline,body,roles,credit,poster}=chapters[i]
- return `<section class="project chapter" id="chapter-${i+1}">
- <article><small>0${i+1}　 /　 ${location}</small><h3>${name}<i>.</i></h3>
- <p>${headline}</p><button class="behind" aria-expanded="false" aria-controls="story-${i}">Behind the scenes <i>＋</i></button></article>
- <figure><a class="play screen" href="https://youtu.be/${v.id}" aria-label="Play ${v.title} on YouTube, ${v.duration}">${i===1?'<img class="panel" src="/portfolio/videos/YRZhk4Fbhrc.webp" alt="">':'<video muted loop playsinline aria-hidden="true" preload="none" poster="/reel/'+(i?'haley':'opening')+'-preview.jpg" data-clip="/reel/'+(i?'haley':'opening')+'-preview.mp4"></video>'}<b><i aria-hidden="true"></i><em>${i?v.title:'The Future Is Imagined'}</em><small>${v.duration}</small></b></a><figcaption>${i?v.subtitle:'Day 1 opening film · Cultivator'}</figcaption></figure>
- <div class="story" id="story-${i}" hidden><img src="${poster}" loading="lazy" alt="">
- <article><small>My role</small><p>${body}</p><label>${roles}</label><p class="by">${credit}</p><a href="https://www.youtube.com/${['playlist?list=PLLwxDBDGP_Js','@BitcoinPark/videos','@tangents_d/videos'][i]}">Watch the ${i?'channel':'summit'} ↗</a><details><summary>More from ${name}</summary>${more.map(x=>'<a href="https://youtu.be/'+x.id+'">'+x.title+' ↗<br><label>'+x.subtitle+' · '+x.duration+'</label></a>').join('')}</details></article></div></section>`
-}).join('')}
-${read(__dirname+'/ending.html')}
+${read(__dirname+'/ai.html')}
 ${read(__dirname+'/experience.html')}
+${read(__dirname+'/ending.html')}
+<section class="intro" id="approach" tabindex="-1"><article><figure class="cinema"><video muted playsinline loop preload="none" poster="/reel/aura.jpg" data-index="0" src="/reel/aura.mp4"></video><video muted playsinline loop preload="none" poster="/reel/soul.jpg" data-index="1" src="/reel/soul.mp4"></video><video muted playsinline loop preload="none" poster="/reel/time.jpg" data-index="2" src="/reel/time.mp4"></video></figure><small>Vibes Architecture</small><h2>It starts with<br>how it feels<i>.</i></h2>
+<svg viewBox="0 0 400 350" fill="none" stroke="#ebbf7c">${Array.from({length:17},(_,n)=>'<path opacity="'+(1-n*.047)+'" transform="translate(200 227) rotate('+n*3+') scale('+Math.pow(.91,n)+') translate(-200 -227)" d="M200 16L17 333H383Z"/>').join('')}</svg></article>
+<summary>
+<section class="pillar"><h3><button type="button">Aura <small>Brand strategy</small></button></h3><p>The invitation makes the first promise. The light, music, and pace of the room should keep it.</p></section>
+<section class="pillar"><h3><button type="button">Soul <small>Event planning &amp; production</small></button></h3><p>I plan the sessions and leave room for the conversations between them. Often that’s where two people decide to work together.</p></section>
+<section class="pillar"><h3><button type="button">Time <small>Content production &amp; distribution</small></button></h3><p>A good question can outlast the event. I look for the moments worth sharing with someone who couldn’t be there.</p></section><a href="https://jacklesser.me/freedom-from-tech">Explore the practice ↗</a></summary></section>
 ${read(__dirname+'/closing.html')}
 <dialog aria-label="Photo archive" id="viewer"><nav><button onclick="showPhoto(idx-1,collection)">← Prev</button><output></output><button onclick="showPhoto(idx+1,collection)">Next →</button><button onclick="viewer.close()">Close ×</button></nav><img id="large" alt="Selected photograph"><p id="info"></p><small id="eventName"></small></dialog>
 <script>const photos=${JSON.stringify(photos.map(x=>{let d=details[x.src]||{};if(x.src.endsWith('/if26-02-IMG_4725.webp'))return ['/portfolio/photos/sf-twilight.webp','The Golden Gate Bridge at twilight.','San Francisco · 2026']
@@ -103,4 +101,4 @@ gtag('config', 'G-WZ5S3RRH03');
 </script>
 </head>`)
 for(const photo of photos) fs.accessSync('out'+photo.src)
-fs.writeFileSync('out/index.html',s+'</body></html>')
+fs.writeFileSync('out/index.html',s+read(__dirname+'/flow.html')+'</body></html>')

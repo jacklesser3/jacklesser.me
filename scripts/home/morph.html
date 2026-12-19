@@ -9,7 +9,6 @@ main h1.moving,main h1.moving i{color:transparent}
 <script>
 (async()=>{
  const heading=document.querySelector('main h1'),reduce=matchMedia('(prefers-reduced-motion:reduce)')
- const preview=document.querySelector('#teaser')
  await document.fonts.load('250px B')
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
  if(!ctx)return
@@ -78,20 +77,18 @@ main h1.moving,main h1.moving i{color:transparent}
  }
  const toggle=document.createElement('button')
  toggle.id='motionToggle';toggle.type='button'
- let paused=false,visible=true,reverse=false,previous=0,request
+ let paused=false,visible=true,previous=0,elapsed=0,request
  function tick(now){
-  // One title change per preview loop, centered on the first stage cut.
-  const time=preview.currentTime
-  if(time<previous-1)reverse=!reverse
-  previous=time
-  const blend=Math.max(0,Math.min(1,(time-1.8)/1.8))
-  draw(reverse?1-blend:blend)
-  // Fill once per complete Jack → Vibes → Jack cycle.
-  if(preview.duration)preview.parentElement.style.setProperty('--elapsed',((reverse?1:0)+time/preview.duration)/2)
+  if(previous) elapsed+=now-previous
+  previous=now
+  const phase=elapsed%12000
+  const blend=Math.max(0,Math.min(1,((phase%6000)-3000)/1800))
+  draw(phase<6000?blend:1-blend)
   request=requestAnimationFrame(tick)
  }
  function sync(){
   cancelAnimationFrame(request)
+  previous=0
   toggle.textContent=paused?'▶':'Ⅱ'
   toggle.setAttribute('aria-label',paused?'Play page animations':'Pause page animations')
   if(!paused&&visible&&!document.hidden&&!reduce.matches&&!document.querySelector('dialog[open]'))request=requestAnimationFrame(tick)

@@ -92,5 +92,15 @@ s=s.replaceAll('Bitcoin Takeover','Takeover')
 // Keep the portfolio metadata and icons from Next's static export.
 const tags = read('out/index.html').match(/<meta (?:property|name)="(?:og:|twitter:|description|robots)[^>]*>|<link rel="(?:canonical|icon|apple-touch-icon)"[^>]*>/g)
 s=s.replace('</head>', tags.join('\n')+'</head>')
+
+s=s.replace('</head>', `
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WZ5S3RRH03"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-WZ5S3RRH03');
+</script>
+</head>`)
 for(const photo of photos) fs.accessSync('out'+photo.src)
 fs.writeFileSync('out/index.html',s+'</body></html>')

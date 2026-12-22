@@ -115,7 +115,9 @@ body:has(.book-reader[open]) { overflow: hidden }
   column-gap: 0;
   font: 400 clamp(17px,1.36vw,20px)/1.55 Georgia,serif;
   overflow-wrap: anywhere;
-  hyphens: auto;
+  word-break: normal;
+  -webkit-hyphens: none;
+  hyphens: none;
 }
 .reader-columns p { margin: 0 0 .8em; orphans: 2; widows: 2 }
 .reader-columns h3 { font: bold 1.12em/1.25 Georgia,serif; color: inherit; margin-bottom: .6em; break-after: avoid }
@@ -184,7 +186,7 @@ body:has(.book-reader[open]) { overflow: hidden }
   }
 }
 
-.book-reader[data-expanded="false"] .reader-columns { font: 15px/1.44 Georgia,serif }
+.book-reader[data-expanded="false"] .reader-columns { font: 14px/1.48 Georgia,serif }
 .book-reader[data-expanded="false"] .reader-frontispiece strong { font-size: 24px }
 .reader-frontispiece span { font: 13px/1.35 var(--font-dm-sans),sans-serif; color: #57432d }
 .reader-frontispiece em { font-size: 14px }

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import type { BookInfo } from "./booksData";
+import { BookVideo, bookVideos } from "./BookVideo";
 import { PageTurn, type DragMotion } from "./PageTurn";
 import "./reader.css";
 
@@ -38,6 +39,7 @@ export function BookReader({ book, showCover, close }: { book: BookInfo; showCov
   const dialog = useRef<HTMLDialogElement>(null);
   const sample = useRef<HTMLDivElement>(null);
 
+  const [watching, setWatching] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const ownsFullscreen = useRef(false);
   const bookmark = useRef<ReturnType<typeof firstPassage>>(null);
@@ -129,7 +131,7 @@ export function BookReader({ book, showCover, close }: { book: BookInfo; showCov
   }, [text]);
 
   const flip = (direction: 1 | -1) => {
-    if (turn) return;
+    if (turn || watching) return;
     if (direction === -1 && page === 0) {
       showCover();
       return;
@@ -194,18 +196,32 @@ export function BookReader({ book, showCover, close }: { book: BookInfo; showCov
     ? <h3 key={i}>{block.slice(2)}</h3> : <p key={i}>{block}</p>);
 
   function sheet(n: number, measure = false) {
-    return <div className="reader-sheet" aria-hidden="true">
+    // Only the visible inside cover is interactive. The curl uses decorative copies.
+    const playable = measure && n === 0 && !turn && bookVideos[book.id];
+    const art = { backgroundImage: 'url(' + book.cover + ')' };
+    return <div className="reader-sheet" aria-hidden={playable ? undefined : true}>
       <small>{n % 2 ? book.title : "Timeless Practice"}</small>
       <div className="reader-window">
         <div className="reader-columns" ref={measure ? sample : undefined}
           style={{ transform: 'translateX(-' + n * 100 + '%)' }}>
           <div className="reader-frontispiece">
             <strong>{book.title}</strong>
-            {book.cover && <div role="img" aria-label={book.title} style={{ backgroundImage: 'url(' + book.cover + ')' }} />}
+            {playable ? (
+              <button className="cover-play" type="button" style={art}
+                aria-label={`Play ${playable[0][1]} — ${book.title} on YouTube`}
+                onTouchStart={e => e.stopPropagation()}
+                onTouchEnd={e => e.stopPropagation()}
+                onClick={e => { e.stopPropagation(); setWatching(true); }}>
+                <svg viewBox="0 0 48 34" width="46" aria-hidden="true">
+                  <rect width="48" height="34" rx="8" fill="#e00" />
+                  <path d="M20 9L33 17L20 25Z" fill="white" />
+                </svg>
+              </button>
+            ) : book.cover && <div role="img" aria-label={book.title} style={art} />}
             {book.source && <span>{book.source.speaker}<br />{book.source.show}</span>}
             <em>{book.source ? "Reflection by Jack Lesser" : "Jack Lesser"}</em>
           </div>
-          {content}
+          <div className="reader-prose" aria-hidden="true">{content}</div>
         </div>
       </div>
       <span>{n < count ? n + 1 : "✦"}</span>
@@ -274,6 +290,7 @@ export function BookReader({ book, showCover, close }: { book: BookInfo; showCov
         <span aria-live="polite">{page + 1}{spread === 2 && page + 1 < count ? '–' + (page + 2) : ''} / {count}</span>
         <button aria-label="Next page" disabled={page + spread >= count} onClick={() => flip(1)}>→</button>
       </footer>
+      {watching && <BookVideo book={book} close={() => setWatching(false)} />}
       <article className="sr-only">{book.source && <p>{book.source.speaker} · {book.source.show}. Reflection by Jack Lesser.</p>}{content}</article>
     </dialog>
   );

@@ -292,3 +292,40 @@ body:has(.book-reader[open]) { overflow: hidden }
 @media (prefers-reduced-motion: reduce) {
   .page-corner { display: none }
 }
+
+.reader-frontispiece .cover-play {
+  width: 92%;
+  height: 48%;
+  min-height: 40px;
+  background: center / contain no-repeat;
+  border: 0;
+  padding: 0;
+}
+.cover-play svg { filter: drop-shadow(0 2px 6px #0005); transition: transform .16s }
+.cover-play:is(:hover,:focus-visible) svg { transform: scale(1.1) }
+.book-video {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(92vw, 860px, 125dvh);
+  max-height: 94dvh;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  pointer-events: auto;
+}
+.book-video::backdrop { background: #061122d9 }
+.book-video iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0 }
+.video-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  padding: 6px 16px;
+  font-size: 14px;
+}
+.video-actions strong { flex: 1; font: 500 23px/1.12 var(--display) }
+.video-actions a { margin-left: auto }
+.video-actions button[aria-pressed="true"] { color: var(--gold); text-decoration: underline; text-underline-offset: 5px }

@@ -1,0 +1,117 @@
+Talk about hitting the ground running to start the year of 2026! The first month felt like it could’ve been the first 6. And in this short period of time I’ve realized that the problems we face are not only getting larger, but the opportunity for solving them is riding that same wave hand in hand.
+
+# We are facing a crisis (been known).
+
+First off, let me just say that we’re going to win. Freedom tech will be the underpinning thesis for all human centered innovation and abundance over the coming decades. The world is changing fast and by focusing on freedom, privacy, and sovereignty will we build a future that is ripe for abundance.
+
+But we’re facing a crisis. There is a doomer ethos that is spreading across our timelines and conversations which creates a vibe of hopelessness and despair.
+
+We’re spending more time on our devices than ever and the fear and greed index is as bad as I’ve seen it. I fear people are falling victim to apathy.
+
+But what if it didn’t have to be this way? I saw a quote the other day that may help keep you going:
+
+As a self proclaimed Vibes Architect, I disavow this negative energy and want to help shift the conversation.
+
+# Experiences that were not related but also wholly related
+
+There were 3 core experiences I partook in during January that on the surface seem unrelated: the first AI Hack for Freedom in Austin Texas, our 4th annual Nashville Energy & Mining Summit (NEMS) in Nashville TN, and the Global Bitcoin Circular Economy & PlanB Summit in El Salvador.
+
+These are 3 events seem unrelated. 3 very different audiences, topics, and desired outcomes.
+
+Our weekend hackathon with activists looking to use open source, self-sovereign tools to advance their cause of fighting for human rights against dictators and tyrants.
+
+NEMS was the examination of large scale energy producers across the Tennessee Valley (and world) to utilize tools like Bitcoin mining, AI, and HPC to increase human flourishing and provide the power to maintain America’s role as the leader in the global economy.
+
+The Global BCE brought together community leaders and educators from over 25 countries teaching the developing world about how Bitcoin is money, and that by using permissionless money we can build a new system that solves the problems of inflation and economic malpractice that has deteriorated, ignored or suppressed their quality of living for decades. PlanB helped spread this message even further.
+
+I guess at a simple analysis Bitcoin is the underlying theme/technology across these 3 experiences. But the more I examine my last month, the more I realize how the Bitcoin network only plays a fraction of the role here. At the end of the day it’s really the proof of work. It’s that without effort, results, and continuing to stretch the boundaries of what these tools are providing, there is no progress. No growth. No hope.
+
+Because at the end of the day these were experiences that created a bedrock of fighting for freedom. Freedom is a broad term and I mean it as such.
+
+This includes advancing technologies that can unlock new productivity previously unheard of and providing platforms for community leaders, operators, entrepreneurs, policy makers, and capital allocators to see that the future is being built right in front of us, with the tools that are both available and accessible.
+
+I generally see my role here as helping set up the parameters or sandbox to make the experts and innovators successful. It’s allowing them to just show up and know that I’ve created a container that allows for collaborations, connections, and opportunities.
+
+Architecting good vibes.
+
+Because money underpins much of our society and everyday life, we continuously see the running thread of how a better money and monetary network can solve the problems and broken incentives that are deeply embedded in the system. Digital scarcity secured by the strongest decentralized compute network in the world is valuable to the success of these projects.
+
+However, I think it’s becoming more than this.
+
+There’s a bubbling of people who are hungry to win back their sovereignty and freedom in other ways, too.
+
+It’s the Ph.D who is tired of just talking about nuclear theory and looking for those bold enough to build out his careers’ work. It’s the journalist who is on the ground covering a genocide and in need of an SOS system if things go south (which can happen in an instant). It’s the Argentinian who has known his money has been broken since he was in the cradle, and knew right away that digital scarcity was the escape route from all the bouts of hyperinflation over the last 1/2 century.
+
+Sound money plays like music to the ears of these individuals, with the instrument being the simple task of getting the work done and spreading the message to those who need it.
+
+It’s this collision of worlds and people like me and Alonso from Pichilemu, Chile who generally have nothing in common other than the vision to build a better life for ourselves, our friends, and our families. And with each of these problems a technology that provides a stored, digital value by means of proof of work consensus helps drive these solutions forward.
+
+# So why is freedom tech the answer?
+
+Well ultimately we are falling back into some of the same traps we experienced in the 2010s. Besides the fact that these tools will invade our privacy, it’s also the seduction of endless scrolls and a horrible diet of information intake. AI content is making the dead internet theory look more and more real every single day.
+
+There are only a few ways to verify that bots are not completely in control of the accounts we spend most of our time observing.
+
+This is becoming an inherently fragile approach to life. A numbness to our outside world and a dependency on quick hits of dopamine by way of fake news and AI generated slop. A complete disconnect from our true consciousness and awareness.
+
+Screen times are way up and with that has come a crisis of mental health for seemingly everyone. Remember - covid lockdowns were only 6 years ago. I think we’re really just starting to see the long term impacts here. Things will continue to get crazy.
+
+But, simplifying and strengthening our ability to execute on tasks with the least amount of friction is key. We then gain leverage for the freedom and return of our time.
+
+So what is truly value? It is a steady and sustainable simplicity towards being of service to yourself and others.
+
+I believe the true wealth we can unlock here is freedom from technology and connection to others.
+
+It’s having both trusted and non-trusted tools in place that just work. It’s the ability to go experience nature and disconnect from the notifications and stresses of our unrelenting news cycle.
+
+For example, Pathos is a tool that is being built by one of the hackathon teams from the other week. Pathos at the end of the day is a new social network. But, it’s different from X/Twitter or Instagram in that there isn’t a single point of failure. Unilateral autonomy is removed from the equation. So anyone can use it and communicate with it. There’s no centralized interest pushing onto you. That’s the NOSTR protocol in a nutshell.
+
+These help decrease reliance on anyone else who may be incentivized to keep you sucked into their algorithm.
+
+It sounds simple but it’s not easy. Computers can be confusing. It took me 4 months to figure out what a Github repo actually was and how it interacts with vibe coding tools. Took me another 5 months to then understand how to connect this code to other external tools building dynamic websites and applications. Now I’m learning how to work in the terminal and becoming a super user of these.
+
+But I also believe it’s only a matter of time until all things said in the previous paragraph are basically obfuscated from the regular person and it’s as simple as just using any other search bar or chat bot to yield the same results.
+
+Building has never been easier. And soon the productivity unlocks will create a new genre of jobs and work we have yet to imagine.
+
+That’s a good thing. But it also means that the way we work with change drastically. Dependencies are a barbell. It’ll create some of the best work you’ve seen and some of the worst slop you could imagine.
+
+So, systems become a non-negotiable where the tools you use (Grok, Claude, ChatGPT, Gemini, etc.) are interchangeable. It’s a freedom from the technology we use. And then once we can automate and streamline the inputs it becomes agentic.
+
+And by having the freedom from the technology, you then have the ability to turn off the cell phone or shut the laptop. It creates the opening to connect with others and find true meaning to life.
+
+Because freedom from the technology also permits a return to true self. A pause in the chaos. And a moment to find presence in the breath.
+
+I’m still figuring this out myself. But it’s not dystopian, it’s opportunity for a renaissance. And then that will unlock the time to come inwards. Focus on the real important things like health and spirituality.
+
+Too many are just worried about how to stay ahead instead of building a structure that protects them right where they are.
+
+Opportunity is right there for the taking.
+
+I view the 3 prongs of wealth being physical, spiritual/mental, and financial - with Proof of Work falling in the center of these venn diagrams.
+
+Remember that creativity loves constraints. It’s setting up boundaries to achieve a desired outcome. Small wins are still wins. And they compound.
+
+Then from there the knowledge and flow state will naturally take over. I’ve seen it both in my own life and in the lives of those who come to experience Bitcoin Park. It’s addicting honestly. Because when you are mission aligned then the work doesn’t really feel like it. It becomes a day building and trying, only to fail and then try again.
+
+Too many of us are living in a constant state of stress. The fight or flight sympathetic nervous system is the default mode of our day to day.
+
+But it doesn’t have to be this way.
+
+It’s not the hippie ideals of just simply turn if off (although that’s not always the worst move), it’s the challenge to create a life that uses technology and these insane leaps of AI/compute to our advantage. It’s to use it as a tool to build instead of a tool to ruin.
+
+I think those who find ways to disconnect over the coming ½ decade will be the real winners of this new economy. Because true wealth is found in the connections and peace we have to ourselves and others.
+
+# Freedom technology 🤝 Freedom from technology.
+
+If we can focus on using the advantages and blessings we have as a way to continuing building and creating true abundance, then the only thing that can really stop us is ourselves. And for that reason I’m bullish.
+
+It’s the convergence of AI, Energy, and Bitcoin. With each underlying pillar being the promises of freedom technology.
+
+And don’t forget to take intentional breaths throughout your day.
+
+Aho,
+
+P.S. Stay up to date on everything I’m hosting at the Park related to Freedom Technology: bitcoinpark.com/schedule
+
+And of course thank you to all my teachers, mentors, and guides who have helped me curate this wealth of information to share with all of you reading this.

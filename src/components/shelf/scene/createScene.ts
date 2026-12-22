@@ -4,9 +4,8 @@ import { disposeObject } from "./books";
 import { createWoodTexture } from "./surfaces";
 
 export const PALETTE = {
-  paper: 0xf5efe3,
+  shadow: 0x100f17,
   paperDeep: 0xede4d3,
-  wall: 0xefe7d6,
   walnutDark: 0x46311f,
   ink: 0x2a2118,
 };
@@ -24,11 +23,12 @@ export interface SceneHandles {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
   renderer: THREE.WebGLRenderer;
+  placeLamps: (center: number, aspect: number) => void;
   dispose: () => void;
 }
 
 export function createScene(canvas: HTMLCanvasElement, totalWidth: number): SceneHandles {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -37,13 +37,12 @@ export function createScene(canvas: HTMLCanvasElement, totalWidth: number): Scen
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(PALETTE.paper);
-  scene.fog = new THREE.Fog(PALETTE.paper, 2.4, 5.5);
+  scene.fog = new THREE.Fog(PALETTE.shadow, 2.4, 5.5);
 
   const camera = new THREE.PerspectiveCamera(42, 1, 0.05, 20);
   camera.position.set(0, 0.17, 1.02);
 
-  buildLighting(scene, totalWidth);
+  const placeLamps = buildLighting(scene, totalWidth);
   buildShelf(scene, totalWidth);
 
   const dispose = () => {
@@ -54,16 +53,16 @@ export function createScene(canvas: HTMLCanvasElement, totalWidth: number): Scen
     renderer.dispose();
   };
 
-  return { scene, camera, renderer, dispose };
+  return { scene, camera, renderer, placeLamps, dispose };
 }
 
-function buildLighting(scene: THREE.Scene, totalWidth: number): void {
-  const hemi = new THREE.HemisphereLight(0xfff6e6, 0xd8c9ae, 0.83);
+function buildLighting(scene: THREE.Scene, totalWidth: number) {
+  const hemi = new THREE.HemisphereLight(0xffe7c4, 0xab765a, 0.56);
   scene.add(hemi);
 
   // Warm key light from the upper left, casting the books' contact shadows.
-  const key = new THREE.DirectionalLight(0xffedd2, 1.65);
-  key.position.set(totalWidth / 2 - 0.55, 1.4, 2.6);
+  const key = new THREE.DirectionalLight(0xffddb0, 1.32);
+  key.position.set(totalWidth / 2 - 1.2, 1.9, 2.6);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
   key.shadow.camera.near = 0.2;
@@ -75,13 +74,30 @@ function buildLighting(scene: THREE.Scene, totalWidth: number): void {
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.002;
   key.shadow.radius = 12;
-  key.shadow.intensity = 0.43;
+  key.shadow.intensity = 0.65;
   key.target.position.set(totalWidth / 2, 0.1, 0);
   scene.add(key, key.target);
 
-  const fill = new THREE.DirectionalLight(0xe8ecf2, 0.28);
+  const fill = new THREE.DirectionalLight(0xcbdfff, 0.36);
   fill.position.set(1.2, 0.6, 1.0);
   scene.add(fill);
+
+  // Local pools of light pick out the raised bindings and fall off toward
+  // the foot of the books. The backdrop stays still as the shelf scrolls.
+  const left = new THREE.PointLight(0xffab52, 0.30, 0.88, 2);
+  const right = left.clone();
+  // Reflected light reaches the cover as it comes forward past the sconces.
+  // The short range keeps this light off the books still on the shelf.
+  const bounce = new THREE.PointLight(0xffdfab, 0.21, 0.60, 2);
+  scene.add(left, right, bounce);
+  return (center: number, aspect: number) => {
+    // The narrow crop shows the left sconce and cuts off the right one.
+    const span = Math.min(0.6, aspect * 0.35);
+    left.position.set(center - Math.max(0.13, span), 0.425, 0.19);
+    right.position.set(center + Math.max(0.34, span), 0.425, 0.19);
+    right.intensity = aspect <= 1.2 ? 0.10 : left.intensity;
+    bounce.position.set(center + (aspect <= 1.2 ? -0.17 : 0.17), 0.44, 0.67);
+  };
 }
 
 function buildShelf(scene: THREE.Scene, totalWidth: number): void {
@@ -94,11 +110,7 @@ function buildShelf(scene: THREE.Scene, totalWidth: number): void {
     roughness: 0.55,
     metalness: 0.05,
   });
-  const wallMat = new THREE.MeshStandardMaterial({
-    color: PALETTE.wall,
-    roughness: 0.96,
-    metalness: 0,
-  });
+  const wallMat = new THREE.ShadowMaterial({ opacity: 0.24 });
 
   const runLength = totalWidth + SHELF.overhang * 2;
   const centerX = totalWidth / 2;
@@ -127,7 +139,7 @@ function buildShelf(scene: THREE.Scene, totalWidth: number): void {
     shelfGroup.add(end);
   }
 
-  // Back wall in warm plaster.
+  // Receive shadows over the library backdrop behind the canvas.
   const wall = new THREE.Mesh(new THREE.PlaneGeometry(runLength + 4, 4), wallMat);
   wall.position.set(centerX, 0.7, SHELF.wallZ);
   wall.receiveShadow = true;

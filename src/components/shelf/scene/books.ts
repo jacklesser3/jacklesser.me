@@ -1,3 +1,4 @@
+import { drawBinding, stampCover } from "../binding";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { surfaceTexture } from "./surfaces";
@@ -105,23 +106,19 @@ function createPlaceholderVolume(info: BookInfo, index: number): THREE.Group {
   volume.name = `book-placeholder-${info.id}`;
 
   const weave = surfaceTexture(64, 64, (x, y, noise) => {
-    const shade = 128 + (x % 2 - y % 2) * 25 + (noise - 0.5) * 20;
+    const shade = 128 + Math.sin(x*2+y)*8 + (noise - 0.5) * 105;
     return [shade, shade, shade];
   });
   weave.wrapS = weave.wrapT = THREE.RepeatWrapping;
   weave.repeat.set(3, 5);
   const cloth = new THREE.MeshStandardMaterial({
     color: info.cloth,
-    roughness: 0.92,
+    roughness: 0.58,
     bumpMap: weave,
     bumpScale: 0.00045,
   });
-  const letteredCloth = new THREE.MeshStandardMaterial({
-    map: createSpineTexture(info, index),
-    roughness: cloth.roughness,
-    bumpMap: weave,
-    bumpScale: cloth.bumpScale,
-  });
+  const letteredCloth = bindingMaterial(createSpineTexture(info, index), weave,
+    context => stampSpine(context, info, index));
 
   const coverThickness = 0.003;
   const spineDepth = 0.014;
@@ -134,11 +131,19 @@ function createPlaceholderVolume(info: BookInfo, index: number): THREE.Group {
 
   const coverDepth = depth - spineDepth + 0.001;
   const coverGeometry = new RoundedBoxGeometry(coverThickness, height, coverDepth, 2, 0.0014);
+  const hinge = new THREE.Group();
+  hinge.name = "front-hinge";
+  hinge.position.set(thickness / 2, 0, coverDepth - depth / 2);
+  volume.add(hinge);
   for (const side of [-1, 1]) {
     const cover = new THREE.Mesh(coverGeometry, cloth);
     cover.position.x = side * (thickness - coverThickness) / 2;
     cover.position.z = (coverDepth - depth) / 2;
-    volume.add(cover);
+    if (side === 1) {
+      cover.position.sub(hinge.position);
+      cover.castShadow = cover.receiveShadow = true;
+      hinge.add(cover);
+    } else volume.add(cover);
   }
 
   const pageEdges = surfaceTexture(128, 64, (x, _y, noise) => {
@@ -147,9 +152,12 @@ function createPlaceholderVolume(info: BookInfo, index: number): THREE.Group {
     return [226 + shade, 213 + shade, 186 + shade];
   });
   pageEdges.colorSpace = THREE.SRGBColorSpace;
+  // The +X face is the title page revealed beneath the hinged cover.
+  const titlePage = new THREE.MeshStandardMaterial({ map: createLabelTexture(info), roughness: 0.94 });
+  const edges = new THREE.MeshStandardMaterial({ map: pageEdges, roughness: 0.94 });
   const block = new THREE.Mesh(
     new THREE.BoxGeometry(thickness - coverThickness * 2, height - 0.009, depth - 0.012),
-    new THREE.MeshStandardMaterial({ map: pageEdges, roughness: 0.94 }),
+    [titlePage, edges, edges, edges, edges, edges],
   );
   volume.add(block);
   for (const part of volume.children) {
@@ -157,9 +165,48 @@ function createPlaceholderVolume(info: BookInfo, index: number): THREE.Group {
     part.receiveShadow = true;
   }
 
-  addCoverPlate(volume, info);
+  const artwork = document.createElement("canvas");
+  drawBinding(artwork, info);
+  const texture = new THREE.CanvasTexture(artwork);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 8;
+  const front = new THREE.Mesh(
+    new THREE.PlaneGeometry(coverDepth - 0.001, height - 0.002),
+    bindingMaterial(texture, weave, context => stampCover(context, info, index)),
+  );
+  front.rotation.y = Math.PI / 2;
+  front.position.set(0.00015, 0, -coverDepth / 2);
+  hinge.add(front);
 
   return volume;
+}
+
+// Green controls roughness and blue controls metalness in Three.js. Packing
+// both into one linear texture keeps the foil aligned down to the finest rule.
+function bindingMaterial(
+  artwork: THREE.CanvasTexture,
+  grain: THREE.Texture,
+  stamp: (context: CanvasRenderingContext2D) => void,
+) {
+  const finish = document.createElement("canvas");
+  finish.width = artwork.image.width;
+  finish.height = artwork.image.height;
+  const context = finish.getContext("2d")!;
+  context.fillStyle = "rgb(0, 148, 0)"; // Matte leather
+  context.fillRect(0, 0, finish.width, finish.height);
+  context.fillStyle = context.strokeStyle = "rgb(0, 87, 75)"; // Satin gold
+  stamp(context);
+  const mask = new THREE.CanvasTexture(finish);
+  mask.anisotropy = artwork.anisotropy;
+  return new THREE.MeshStandardMaterial({
+    map: artwork,
+    metalness: 1,
+    metalnessMap: mask,
+    roughness: 1,
+    roughnessMap: mask,
+    bumpMap: grain,
+    bumpScale: 0.00035,
+  });
 }
 
 function createSpineTexture(info: BookInfo, index: number): THREE.CanvasTexture {
@@ -176,74 +223,28 @@ function createSpineTexture(info: BookInfo, index: number): THREE.CanvasTexture 
   context.globalCompositeOperation = "source-over";
 
   context.fillStyle = info.foil;
-  const rules = index % 2 === 0 ? [40, 53, 711, 725] : [60, 705];
+  stampSpine(context, info, index);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+function stampSpine(context: CanvasRenderingContext2D, info: BookInfo, index: number) {
+  const rules = [40, 49, 684, 693];
+  context.textAlign = "center";
+  context.font = "27px Georgia, serif";
+  context.fillText(String(index+1).padStart(2,"0"),64,735);
   for (const y of rules) context.fillRect(16, y, 96, 3);
 
   context.save();
-  context.translate(64, 384);
+  context.translate(64, 366);
   context.rotate(Math.PI / 2);
   context.textAlign = "center";
   context.textBaseline = "middle";
   context.font = `${index % 3 === 0 ? "italic " : ""}42px Georgia, serif`;
   context.fillText(info.title, 0, 0, 580);
   context.restore();
-
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
 }
 
-/**
- * Tipped-in plate on the front cover (+X face, the one shown to the reader
- * when a book is pulled from the shelf): the story's cover art on a cream
- * paper backing, or a typographic label when the story has no artwork.
- */
-function addCoverPlate(volume: THREE.Group, info: BookInfo): void {
-  const { height, thickness, depth } = info.size;
-
-  const plate = new THREE.Group();
-  plate.name = `book-cover-${info.id}`;
-  plate.rotation.y = Math.PI / 2;
-  plate.position.set(thickness / 2 + 0.0008, height * 0.04, 0);
-  volume.add(plate);
-
-  const paper = new THREE.MeshStandardMaterial({ color: 0xf3ead8, roughness: 0.92 });
-
-  if (!info.cover) {
-    const labelHeight = Math.min(height * 0.52, (depth * 0.72) / 0.78);
-    const labelWidth = labelHeight * 0.78;
-    const label = new THREE.Mesh(
-      new THREE.PlaneGeometry(labelWidth, labelHeight),
-      new THREE.MeshStandardMaterial({ map: createLabelTexture(info), roughness: 0.88 }),
-    );
-    plate.add(label);
-    return;
-  }
-
-  new THREE.TextureLoader().load(info.cover, (texture) => {
-    texture.colorSpace = THREE.SRGBColorSpace;
-    const image = texture.image as { width: number; height: number };
-    const aspect = image.width / image.height;
-    let plateWidth = depth * 0.78;
-    let plateHeight = plateWidth / aspect;
-    const maxHeight = height * 0.62;
-    if (plateHeight > maxHeight) {
-      plateHeight = maxHeight;
-      plateWidth = plateHeight * aspect;
-    }
-    const backing = new THREE.Mesh(
-      new THREE.PlaneGeometry(plateWidth * 1.08, plateHeight * 1.1),
-      paper,
-    );
-    const art = new THREE.Mesh(
-      new THREE.PlaneGeometry(plateWidth, plateHeight),
-      new THREE.MeshStandardMaterial({ map: texture, roughness: 0.62 }),
-    );
-    art.position.z = 0.0005;
-    plate.add(backing, art);
-  });
-}
-
-/** Cream paper label with the title set in serif, for stories without cover art. */
 function createLabelTexture(info: BookInfo): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = 512;

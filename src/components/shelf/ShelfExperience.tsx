@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { BOOKS } from "./booksData";
 import { BOOK_MODEL_URLS } from "./registry";
@@ -11,6 +12,11 @@ export default function ShelfExperience() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const controllerRef = useRef<ShelfController | null>(null);
 
+  const [openingAngle, setOpeningAngle] = useState<number | null>(null);
+  function openReader(angle: number | null) {
+    controllerRef.current?.setReading(angle);
+    setOpeningAngle(angle);
+  }
   const [activeIndex, setActiveIndex] = useState(9);
   const [mode, setMode] = useState<ShelfMode>("browsing");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -32,8 +38,10 @@ export default function ShelfExperience() {
       .then(({ createShelfExperience }) => {
         if (cancelled) return;
         controller = createShelfExperience(canvas, BOOKS, BOOK_MODEL_URLS, {
+          onRead: openReader,
           onActiveIndex: setActiveIndex,
           onMode: (nextMode, bookIndex) => {
+            if (nextMode === "returning") setOpeningAngle(null);
             setMode(nextMode);
             setSelectedIndex(bookIndex);
             if (nextMode !== "browsing") setHover(null);
@@ -64,13 +72,15 @@ export default function ShelfExperience() {
   }, []);
 
   return (
-    <div className="bg-[#f5efe3] text-[#2a2118]">
+    <div>
       <div
         ref={containerRef}
-        className="relative h-svh min-h-[36rem] overflow-hidden motion-reduce:hidden"
+        className="shelf-library relative h-svh min-h-[36rem] overflow-hidden motion-reduce:hidden"
       >
         <canvas ref={canvasRef} className="block h-full w-full" aria-hidden="true" />
         <ShelfUI
+          openingAngle={openingAngle}
+          onRead={openReader}
           books={BOOKS}
           activeIndex={activeIndex}
           mode={mode}
@@ -79,22 +89,26 @@ export default function ShelfExperience() {
           progress={progress}
           webglFailed={webglFailed}
           onStep={(direction) => controllerRef.current?.step(direction)}
-          onSelectActive={() => controllerRef.current?.select(activeIndex)}
+          onSelectActive={(index) => controllerRef.current?.select(index)}
           onClose={() => controllerRef.current?.deselect()}
         />
       </div>
-      <section id="shelf-volumes" tabIndex={-1} className="mx-auto max-w-3xl px-6 py-10">
-        <a href="/" className="mb-4 inline-flex min-h-11 items-center text-inherit underline motion-safe:hidden">← jacklesser.me</a>
-        <h1 className="text-4xl motion-safe:hidden" style={{ color: "#2a2118" }}>The Shelf</h1>
-        <h2 className="text-3xl" style={{ color: "#2a2118" }}>Browse all volumes</h2>
-        <ul className="mt-4 divide-y divide-[#2a2118]/20">
-          {BOOKS.map(book => (
-            <li key={book.id} className="py-3">
-              <a href={book.href} className="inline-flex min-h-11 items-center font-medium text-inherit underline underline-offset-4 hover:text-[#68462a]">{book.title}</a>
+      <section id="shelf-volumes" tabIndex={-1} className="shelf-index">
+        <Link href="/" className="mb-4 inline-flex min-h-11 items-center text-inherit underline motion-safe:hidden">← jacklesser.me</Link>
+        <h1 className="text-4xl motion-safe:hidden">The Shelf</h1>
+        <div className="shelf-index-heading">
+          <h2>Volume index<span>.</span></h2>
+          <Link href="/timeless">Timeless ↗</Link>
+        </div>
+        <ol>
+          {BOOKS.map((book, i) => (
+            <li key={book.id}>
+              <small>{String(i + 1).padStart(2, "0")} / {book.kind}</small>
+              <a href={book.href}>{book.title} <span>↗</span></a>
               <p>{book.context}</p>
             </li>
           ))}
-        </ul>
+        </ol>
       </section>
     </div>
   );

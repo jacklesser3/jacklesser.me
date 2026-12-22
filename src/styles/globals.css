@@ -298,23 +298,6 @@ hr {
 .animate-delay-400 { animation-delay: 400ms; }
 .animate-delay-500 { animation-delay: 500ms; }
 
-/* ── The Shelf (/shelf) — cream editorial page, ink links ── */
-.shelf-ui a {
-  color: #2a2118;
-}
-
-.shelf-ui a:hover {
-  color: #2a2118;
-}
-
-.shelf-ui a.shelf-read-link {
-  color: #5a4030;
-}
-
-.shelf-ui a.shelf-read-link:hover {
-  color: #2a2118;
-}
-
 .skip-link {
   position: fixed;
   z-index: 60;
@@ -330,7 +313,6 @@ hr {
 .skip-link:focus { transform: none; }
 
 body:has(.site-navigation) :is([id], a, button, input) { scroll-margin-block-start: 6rem; }
-.shelf-ui :focus-visible { outline-color: #68462a; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

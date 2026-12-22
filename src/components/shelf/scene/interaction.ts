@@ -90,6 +90,7 @@ export function attachInteraction(
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
+    if (event.target instanceof Element && event.target.closest("dialog")) return;
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       handlers.onArrow(-1);

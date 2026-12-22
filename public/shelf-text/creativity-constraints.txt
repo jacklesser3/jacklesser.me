@@ -1,0 +1,99 @@
+Welcome back to this week’s edition of The ₿ridge Report!
+
+Today’s report is broken up into 3 parts:
+
+The Bitcoin Meetup - a review of some broader happenings surrounding bitcoin and how it continues to influence culture and grow as a global community.
+
+The Blockchain Audit - an insight in my personal journey as I continue to integrate a bitcoin standard into my life and the broader world around me.
+
+The Volatility Index - a review of newsworthy articles, podcasts, and events of the week, an AI generated summary, and my Dose of analysis.
+
+# Bitcoin Meetup
+
+Creativity Loves Constraints
+
+I used to think creativity was about removing limitations—finding freedom in wide open spaces. Now I know the opposite is often true. Constraints create the canvas. Without them, you’re just spinning in circles.
+
+This paradox came into focus during recent meetups at Bitcoin Park Austin. As we enter a busy stretch—stacked with meetups, summits, and new collaborations—I’ve been thinking a lot about the environment we’re creating for people to actually build something meaningful.
+
+Because there’s always a problem to solve. Always another opportunity or distraction at our fingertips. But if we don’t cultivate systems that promote focus and discipline, we’ll miss deadlines, lose momentum, and spin out into burnout.
+
+I’m not here to preach hustle culture. Distractions aren’t always bad. But too many in a row and you stop moving forward.
+
+That’s why I love meetups. Not just as gatherings—but as creative constraints. They give shape to the chaos. They’re recurring rituals that demand vision, attention, and care. And when done right, they foster a level of quality and connection that’s hard to replicate.
+
+Lately, I’ve been inspired by the Savannah Bananas. Yes, the baseball team. Jesse Cole—aka the guy in the yellow tux—has taken entertainment to a new level with a singular focus on delivering unforgettable fan experiences. They’re now selling out football stadiums. I’m not really in the target demographic; however, I can’t help but pay attention to the crowds they draw. It’s so impressive.
+
+I don’t even know if the MLB could do that.
+
+I know our meetups should leave people feeling that same way: surprised, delighted, and already telling their friends.
+
+That’s the bar: high quality people, high quality content, and high quality vibes.
+
+Let’s keep raising it.
+
+Come to a meetup. Ask your questions. Find your footing. 👉 RSVP at bitcoinpark.com/austin
+
+→ If you want to get more involved and have these kinds of conversations in person, I recommend you find your local meetup.
+
+# Jack’s Blockchain Audit
+
+Last Friday, I led my first Men in the Arena workout here in Austin. It was hot, intense, and brutally simple. The theme was Proof of Work. I touched on how it went in last week’s edition, but I wanted to expand on it here and how it played a larger role into everything I’m working on today.
+
+In Bitcoin, proof of work is solving a cryptographic puzzle. In life, it’s doing what you said you would do—without shortcuts, without guarantees.
+
+This idea hit home for me last year. I knew it was time to leave my previous role. I was showing up to interviews, submitting polished resumes, trying to force the fit. But nothing clicked.
+
+Why? I didn’t have receipts.
+
+So I got to work:
+
+I posted daily about Bitcoin education and local community.
+
+I volunteered at every opportunity—Austin Bitcoin Club, TopBuilder, NEMS in Nashville.
+
+I made myself undeniable.
+
+That work led to a moment in Nashville where my now boss, Rod, pulled me aside and told me he was bringing operations to Austin. He needed someone on the ground. I said yes.
+
+Fast forward: I’m now leading operations at Bitcoin Park Austin.
+
+But with new opportunity comes new difficulty. Like the Bitcoin network, the "difficulty adjustment" keeps us honest. Each success just raises the bar.
+
+The workout I led mirrored this. Teams (or “pools”) had 3 minutes to finish a set of reps. Finish in time? You earn extra rest—the block reward. Miss it? You keep going. And next round, the difficulty adjusts.
+
+That’s life. That’s Bitcoin. You don’t fake a heavy lift. You don’t fake proof of work.
+
+I’m proud of how far we’ve come. But we’re just getting started. Setbacks happen. We miss blocks. But we keep mining.
+
+Big thank you to the Men in the Arena crew for letting me lead. And to Bitcoin Park for always showing up.
+
+— Next Men in the Arena workout: Friday, July 25 at Squatch Frontier Fitness, 4:00pm
+
+Again, shoutout CJ for making a sick edit of the workout:
+
+# Volatility Index
+
+What Mattered This Week in Bitcoin
+
+1. Satlantis: Building a Social Atlas for Bitcoin Nomads by Kirubai | July 14, 2025 Aleks Svetski's latest venture ditches algorithms in favor of trusted connections. Satlantis is a travel app where discovery flows through your social graph—not anonymous ratings. The platform’s mission is to help sovereign individuals navigate the world through meaningful relationships and shared values.
+
+My Dose: This is the kind of tool that matches our time: location-agnostic, tribe-centric, and values-driven. I’m seeing more nomads prioritize who they connect with over where they go. Satlantis captures that shift. It’s Yelp for the sovereign era.
+
+2. Rumble Launches Bitcoin Wallet With MoonPay by Decrypt | July 10, 2025 Rumble, the video platform favored by creators on the political right, just launched its own crypto wallet—powered by MoonPay and anchored by a growing Bitcoin treasury. Their pitch: "We're building freedom tools for expression and finance."
+
+My Dose: Say what you want about the culture wars—but Rumble is putting real Bitcoin on the balance sheet and building actual tools. We’re watching creator economies and sound money start to overlap in meaningful ways.
+
+3. Mainstream Media’s Bitcoin Blindspot Perception App Report | Q2 2025 The Wall Street Journal ran just two Bitcoin articles last quarter. Forbes? 194. CNBC? 141. This report breaks down the editorial failure of elite media to grasp the relevance of the best-performing asset of the century.
+
+My Dose: This isn’t Bitcoin’s legitimacy problem. It’s theirs. If your financial intelligence is based on legacy newsrooms, you’re missing the plot. Bitcoin is already mainstream—it’s just the media that hasn’t caught up.
+
+4. Quaise Energy’s Geothermal Breakthrough by Alyssa Ochs | July 8, 2025 Quaise Energy, leveraging old MIT tech, is drilling with millimeter waves instead of drill bits—making deep geothermal energy viable. They’re tapping heat reserves that could power the planet for millions of years.
+
+My Dose: This feels like Bitcoin mining meets Prometheus. A decentralized energy source paired with decentralized money? That’s a future worth building.
+
+If you're looking to begin saving in Bitcoin, please reach out to me on LinkedIn or Twitter and I’d be happy to help get you started.
+
+Happy stacking. Aho.
+
+Thanks for reading! Subscribe and share 👇

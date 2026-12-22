@@ -1,0 +1,23 @@
+This past weekend at the first ever AI Hack for Freedom in Austin, TX, I watched something remarkable unfold as we fight for the former answer to this question.
+
+Working with the Human Rights Foundation (HRF), we paired 8 global activists with some of the best Bitcoin, NOSTR, and open source developers in the world. The task of the hackathon was simple: build a tool using AI and vibe coding to build a tool that will advance the freedom tech movement through each activists' first hand experience needs.
+
+I have been operating with the mindset that Austin is ripe for this caliber of building, and the AI Hack for Freedom proved this to be true.
+
+I was also reminded of the power that comes from working on something bigger than ourselves. When you combine the right platform with the ability to build, incredible things happen in remarkably short time.
+
+While the teams were hacking away at their projects, I made it a personal weekend challenge to build my own freedom tech adjacent tool: a better way for people to follow all of the meetups, workshops, and summits we're hosting at Bitcoin Park to advance the freedom tech movement.
+
+You can check out (and stay updated) at bitcoinpark.com/schedule.
+
+Dictators will use AI to suppress freedoms and strip away our human rights. But, these same tools are accessible enough that we can use them to defend our own privacy, property, and freedom.
+
+It's been inspiring to see the work HRF has done pairing freedom fighters with freedom builders. The builders build and the activists leverage their platform and distribution. It's an incredible collaboration.
+
+As part of leading Bitcoin Park, I'm humbled that we can provide a container where these projects move from ideas to working, deployed products in under 48 hours.
+
+AI will shape our future. And we're building the one we want to see.
+
+Aho!
+
+Recap of the weekend from our friends at Stacker.News: https://stacker.news/items/1415288

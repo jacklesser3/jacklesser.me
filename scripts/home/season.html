@@ -1,0 +1,98 @@
+<style>
+header #season{flex:none;order:2;margin-left:20px}
+main header nav{margin-left:auto}
+@media(max-width:900px){main header{flex-wrap:wrap}header #season{order:0;margin-left:auto}main header nav{width:100%;justify-content:space-between;margin:0}}
+.winter main{color:#102944;background:#f3f8ff}
+.winter main::after{background:linear-gradient(transparent,#eef6ff)}
+.winter main header,.winter main .portfolio-paths a{border-color:#20486b55}
+.winter main :is(header,header a,header strong,.hero-copy p,.portfolio-paths strong,.portfolio-paths span,#motionToggle){color:#102944;text-shadow:none}
+.winter main :is(header i,.role-line,p i,.portfolio-paths em, header a:hover,.portfolio-paths a:hover strong){color:#205782}
+.winter #ribbon{filter:invert(1) sepia(1) saturate(4) hue-rotate(165deg) brightness(1.6)}
+.winter #motionToggle{border-color:#10294480}
+/* Keep text on opaque surfaces separate from controls over photography. */
+:root.winter {
+  --paper:#eef6ff;
+  --ink:#102944;
+  --copy:#304c65;
+  --gold:#124b72;
+  --rule:#98b0c6;
+}
+.winter body,.winter #places,.winter #archive,.winter #archive nav,
+.winter dialog#viewer,.winter #thumbnail-viewer,.winter #reel-player {
+  background-color:var(--paper);
+  background-image:none;
+  color:var(--ink);
+  text-shadow:none;
+}
+.winter #page-top {
+  background:#f6fafffa;
+  color:var(--ink);
+  border-color:var(--rule);
+  text-shadow:none;
+}
+#page-top nav {margin-left:auto}
+@media(max-width:900px){
+  #page-top{flex-wrap:wrap}
+  #page-top nav{width:100%;justify-content:space-between;gap:0}
+}
+.winter #experience{--gold:#124b72}
+.winter :is(section p,.caption,.project figcaption,.story .by,#experience .role span,
+ #experience dd,#ai .architecture-flow,#approach h3 small){color:var(--copy)}
+.winter :is(#experience .role b,#experience dd b,#archive .print em){color:var(--ink)}
+.winter :is(section a,section:not(#places) small:not(.screen small),.caption button,.behind,.chapter p.outcome,
+ .project details summary,.story label,#experience .tools b,#ai .architecture-flow strong,
+ #ai summary,#ai .ai-uses a,#ai .thumbnail-examples figcaption,
+ #approach h3 .sigil,#approach h3 button[aria-pressed=true],
+ #contact nav a,#contact svg,#contact .available,#page-top i,#page-top a[aria-current],
+ #thumbnail-viewer button,#reel-player button,#reel-player summary,
+ #viewer button,#archive button,section i:not(.screen i)){color:var(--gold)}
+.winter :is(.line,.project,.pillar,.behind,.flow,#ai article,#experience,#experience li,
+ #experience article a,#experience summary i,#archive nav,details a){border-color:var(--rule)}
+.winter #experience summary:is(:hover,:focus-visible) i,
+.winter #experience details[open] i{color:white}
+.winter #ai .architecture-flow li::after,.winter .available::before{background:var(--gold)}
+.winter #ai .architecture-flow li::before{border-color:var(--rule)}
+.winter #archive .print{background:white;color:var(--ink)}
+.winter #contact {
+  background:linear-gradient(var(--paper),#f4f9ffb8 40%,#f0f7ffea 90%),
+    url(/portfolio/photos/peru-winter.webp) center 48%/cover;
+}
+.winter #contact :is(h2,p){text-shadow:none}
+.winter #contact :is(h2 i,.next a+a){color:var(--gold);border-color:currentColor}
+.winter #page-top nav a[aria-current]{text-decoration:underline;text-underline-offset:5px}
+.winter #contact .next a+a:hover{color:var(--ink)}
+.winter #viewer :is(p,button),.winter #archive nav button{color:var(--ink)}
+.winter #reel-player :is(summary,button){color:var(--gold)}
+.winter :is(a,button):hover:not(.screen,.mail,.reel-toggle,#practice-toggle,#season,#motionToggle){
+  color:#062b4d;text-decoration:underline;text-underline-offset:4px
+}
+.winter :focus-visible{outline:3px solid #125681;outline-offset:3px}
+.winter main::before {
+  background:linear-gradient(90deg,#f1f7fff2,#f1f7ffad 37%,transparent 69%),
+    linear-gradient(#eaf4ffde,transparent 44%,#edf6fff5 73%),url(/portfolio/photos/peru-winter.webp) center 47%/cover;
+}
+.winter main :is(.hero-copy p i,.role-line){color:#123d60}
+.winter main .portfolio-paths a{color:var(--ink)}
+.winter main .portfolio-paths strong::after{color:var(--gold)}
+.winter :is(main .reel-toggle,#contact .mail,#practice-toggle){
+  background:#123554;color:white;text-shadow:none;
+}
+.winter .chapter .screen b{background:#0b223bed;color:white}
+.winter .chapter .screen b small{color:white}
+.winter .chapter .screen b i{color:#ffda94}
+.winter #places small{color:white;background:#102944e8;padding:4px 8px;border-radius:4px}
+.winter label{opacity:1}
+@media(max-width:700px){
+  .winter main::before{background:linear-gradient(#edf6fff2,#edf6ffd9 32%,#edf6ff40 48%,#edf6fffa 66%),url(/portfolio/photos/peru-winter.webp) center 47%/cover}
+  .winter main .portfolio-paths{background:linear-gradient(#eef6ffbd,#eef6ffed 12%)}
+}
+</style>
+<link rel="stylesheet" href="/season.css">
+<script src="/season.js"></script>
+<style>
+#page-top #season{width:58px;height:30px;padding:0 8px}
+#page-top #season::before{inset:-7px 0}
+#page-top #season svg{width:14px;height:14px}
+#page-top #season span{width:24px;height:24px;left:31px}
+#page-top #season[aria-checked=true] span{left:3px}
+</style>

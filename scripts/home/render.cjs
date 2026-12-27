@@ -105,4 +105,4 @@ gtag('config', 'G-WZ5S3RRH03');
 </script>
 </head>`)
 for(const photo of photos) fs.accessSync('out'+photo.src)
-fs.writeFileSync('out/index.html',s+read(__dirname+'/flow.html')+'</body></html>')
+fs.writeFileSync('out/index.html',s+read(__dirname+'/flow.html')+read(__dirname+'/season.html')+'</body></html>')

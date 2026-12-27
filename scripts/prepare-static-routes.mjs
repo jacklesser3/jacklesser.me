@@ -34,7 +34,13 @@ const analytics = `<script async src="https://www.googletagmanager.com/gtag/js?i
 for (const file of await readdir("out", { recursive: true })) {
   if (!/\.html?$/i.test(file)) continue;
   const destination = path.join("out", file);
-  const html = await readFile(destination, "utf8");
+  let html = await readFile(destination, "utf8");
+  const readingPage = /^(timeless|shelf|freedom-tech|freedom-from-tech)(\/index)?\.html$/.test(file)
+    || html.includes("editorial-accessibility.css");
+  if (readingPage && !html.includes('/season.js')) {
+    html = html.replace(/<\/head>/i, '<link rel="stylesheet" href="/season.css"><script defer src="/season.js"></script></head>');
+    await writeFile(destination, html);
+  }
   if (html.includes(measurementId)) continue;
   if (!/<\/head>/i.test(html)) throw new Error(`Missing head in ${file}`);
   await writeFile(destination, html.replace(/<\/head>/i, analytics + "\n</head>"));

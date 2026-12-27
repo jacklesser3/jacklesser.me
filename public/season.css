@@ -1,0 +1,154 @@
+/* The incoming scene passes over a stationary snapshot of the previous one. */
+.season-change::view-transition-old(root),
+.season-change::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.season-change::view-transition-new(root){
+  mask-image:linear-gradient(to bottom,black 43%,transparent 57%);
+  mask-size:100% 240%;
+  animation:weather-reveal 1.55s cubic-bezier(.4,.08,.36,1) both;
+}
+.season-change:not(.winter)::view-transition-new(root){
+  mask-image:radial-gradient(ellipse at 100% 0%,black 38%,transparent 52%);
+  mask-size:100% 100%;
+  animation-name:nightfall;
+}
+@keyframes weather-reveal{
+  from{mask-position:0 100%}
+  to{mask-position:0 0}
+}
+@keyframes nightfall{
+  from{mask-size:1% 1%;filter:brightness(.65)}
+  to{mask-size:270% 270%;filter:brightness(1)}
+}
+.season-change:not(.winter)::view-transition-new(root){
+  mask-position:100% 0;mask-repeat:no-repeat;
+}
+.season-change::view-transition-group(weather){z-index:2}
+.season-change::view-transition-new(weather){
+  animation:stars 1.75s ease both;
+}
+.winter.season-change::view-transition-new(weather){
+  animation:snowfall 1.7s linear both;
+}
+@keyframes stars{
+  0%,100%{opacity:0}
+  32%,70%{opacity:1}
+  82%{opacity:.78}
+}
+@keyframes snowfall{
+  0%{opacity:0;transform:translate(0,-30vh)}
+  12%{opacity:1}
+  64%{opacity:1;transform:translate(-2vw,2vh)}
+  100%{opacity:0;transform:translate(-1vw,24vh)}
+}
+
+button.reading-theme {
+  position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;
+}
+#season {
+  --glass:rgba(14,34,56,.52);
+  --rim:#ffffff63;
+  --glint:72%;
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;isolation:isolate;box-sizing:border-box;
+  width:70px;height:38px;padding:0 10px;border:0;border-radius:999px;
+  color:#fff;background:radial-gradient(ellipse at var(--glint) 0%,#ffffff40,transparent 58%),var(--glass);
+  box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 2px #ffffff60,inset 0 -3px 6px #08193029,0 3px 10px #071a3024;
+  -webkit-backdrop-filter:blur(15px) saturate(175%);backdrop-filter:blur(15px) saturate(175%);
+  cursor:pointer;touch-action:manipulation;
+}
+#season::before{content:"";position:absolute;inset:-3px 0}
+#season.reading-theme{position:fixed}
+.winter #season{--glint:28%;--glass:#c3d6ea99;--rim:#486b8e55;color:#193956}
+#season svg{
+  position:relative;z-index:1;display:block;width:18px;height:18px;margin:0;
+  fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;
+  pointer-events:none;
+}
+#season svg+svg{fill:currentColor;stroke-width:1.4}
+#season[aria-checked=false] svg:first-child{color:#ffdc99}
+#season[aria-checked=true] svg:first-child{color:#924606}
+#season span{
+  position:absolute;top:3px;left:35px;width:32px;height:32px;
+  border:1px solid #ffffffad;padding:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(145deg,#ffffff6b,transparent 46%,#ffffff24 85%,#ffffff70);
+  box-shadow:inset 1px 1px 2px #fff9,inset -1px -2px 4px #cbeaff66,0 2px 5px #04172d40;
+}
+#season[aria-checked=true] span{left:3px;background-color:#ffffff91}
+#season:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+  #season span{transition:scale .2s ease}
+  #season:active span{scale:1.06 .96}
+  .season-change #season span{view-transition-name:season-lens}
+  .season-change::view-transition-group(season-lens){
+    animation-duration:.46s;animation-timing-function:cubic-bezier(.32,.04,.18,1);z-index:3;
+  }
+}
+html.winter:has(.reading-theme){
+  --color-bg-primary:#eef6ff;--color-bg-secondary:#e0edf8;--color-surface-elevated:white;
+  --color-text-primary:#102944;--color-text-secondary:#304c65;--color-text-muted:#425d75;
+  --color-text-on-dark:white;--color-border-subtle:#a2b6c9;
+  --color-accent-forge:#365673;--color-accent-ember:#124b72;
+  --bg:#eef6ff;--card:white;--text:#102944;--white:#102944;--muted:#425d75;
+  --accent:#124b72;--accent2:#593c88;--accent3:#006067;--accent4:#912553;--accent5:#19604b;
+}
+.winter body:has(.reading-theme){background:#eef6ff;color:#102944}
+.winter .site-navigation,.winter [class*="bg-[rgba(12,12,15"],.winter [class*="bg-[rgba(9,9,12"]{
+  background:#fffffffa;border-color:#b8c9d8;
+}
+.winter [class*="border-white"]{border-color:#adc2d3}
+.winter .site-navigation [aria-current],.winter .site-navigation a:hover{color:#124b72}
+.winter .shelf-site{--paper:#eef6ff;--ink:#102944;--gold:#124b72;--line:#98b0c6}
+.winter .shelf-library{
+  background-image:linear-gradient(#eef6fffa,#eef6ffd9 15%,transparent 36%,transparent 58%,#eef6ffea 80%,#eef6ff),url(/shelf-library.webp);
+}
+.winter .shelf-detail,.winter .shelf-caption{background:#eef6fffa;box-shadow:none;color:#102944}
+.winter .shelf-detail :is(p,aside),.winter .shelf-index li p,.winter .shelf-caption p{color:#304c65}
+.winter body:has(.editorial-nav) :is(h1,h2,h3,h4,blockquote,.quote-text strong,.talk-point h3,.fw-content h3){
+  color:#102944!important;-webkit-text-fill-color:#102944;background-image:none;
+}
+.winter body:has(.editorial-nav) :is(.section-number,footer a){color:#124b72!important}
+.winter .shelf-stage nav{color:var(--ink)}
+.winter main a[class*="bg-white/"],.winter main a[class*="bg-[var(--color-accent-ember)]/"]{
+  background:#fff;border-color:#a2b6c9;
+}
+
+main .mountain-weather,main .mountain-weather > div {
+  position:absolute;inset:0;display:block;padding:0;margin:0;
+  overflow:hidden;pointer-events:none;
+}
+main .mountain-weather{z-index:-1;container-type:size}
+main .mountain-weather .stars{
+  bottom:auto;height:31%;
+  mask-image:linear-gradient(black 72%,transparent);
+}
+main .mountain-weather b{
+  position:absolute;aspect-ratio:1;border-radius:50%;background:white;
+  animation:sky-glimmer ease-in-out infinite alternate;
+  box-shadow:0 0 3px #c8deff80;
+}
+main .mountain-weather .flurries b{
+  animation:sky-drift linear infinite;
+  box-shadow:0 0 2px #809fbc66;
+}
+.winter main .mountain-weather .stars,
+html:not(.winter) main .mountain-weather .flurries{display:none}
+@keyframes sky-glimmer{
+  from{opacity:.18}
+  to{opacity:.68}
+}
+@keyframes sky-drift{
+  0%{transform:translate(0,-5px);opacity:0}
+  14%{opacity:.62}
+  48%{transform:translate(-18px,48cqh);opacity:.42}
+  75%{opacity:.56}
+  100%{transform:translate(8px,100cqh);opacity:0}
+}
+:is(.motionPaused,body:has(dialog[open])) main .mountain-weather b{animation-play-state:paused}
+@media(max-width:700px){
+  main .mountain-weather .stars{height:36%}
+  main .mountain-weather b:nth-child(even){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  main .mountain-weather b{animation:none;opacity:.42}
+  main .mountain-weather .flurries{display:none}
+}

@@ -3,19 +3,52 @@
 /* Keep the progress line and its tip behind the entire filmstrip. */
 #places{position:relative;z-index:5;background:#11243a;background-clip:content-box}
 body:not(.motionPaused) main::before{translate:0 var(--lift,0)}
-#trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;margin:0;z-index:4;overflow:visible}
+#page-top{position:fixed;inset:0 0 auto;z-index:12;padding:0 5%;border-bottom:1px solid #ffffff38;
+ background:#10243be6;
+ box-shadow:inset 0 1px #ffffff1c,0 3px 14px #06152a24;
+ text-shadow:0 1px 3px #06152a80
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ #page-top{
+  background:linear-gradient(165deg,#ffffff10,transparent 45%,#adceff0a),rgba(12,30,51,.48);
+  -webkit-backdrop-filter:blur(18px) saturate(145%);
+  backdrop-filter:blur(18px) saturate(145%)
+ }
+}
+#page-top strong{font:32px/1.15 B;white-space:nowrap}
+#page-top nav{gap:clamp(14px,2vw,36px)}
+#page-top nav a{display:flex;align-items:center;white-space:nowrap;min-height:36px}
+#page-top .work-prefix{padding:0;border:0}
+#page-top a[aria-current]{color:#efc583}
+:is(#projects,#ai,#experience,#about,#contact,.chapter,#approach,#work){scroll-margin-top:44px}
+@media(max-width:1000px){
+ #page-top strong{font-size:24px}
+ #page-top nav{font-size:14px;gap:14px}
+}
+@media(max-width:790px){
+ #page-top{flex-wrap:wrap}
+ #page-top nav{width:100%;justify-content:space-between;gap:0;font-size:clamp(11px,3.15vw,14px)}
+ :is(#projects,#ai,#experience,#about,#contact,.chapter,#approach,#work){scroll-margin-top:70px}
+}
+@media(max-width:600px){
+ #page-top .work-prefix,main header nav .work-prefix{display:none}
+ main header nav a[href="#about"]{display:inline}
+ main header nav{justify-content:space-between;gap:0;font-size:clamp(11px,3.15vw,14px)}
+ :is(main header nav,#page-top) a[href="#projects"]{text-transform:capitalize}
+}
+#trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;margin:0;z-index:9;overflow:visible}
 #approach{align-items:center;display:grid;grid-template-columns:52% 42%;gap:6%;margin:0 5%;padding:6vw 0}
 #approach article{width:100%;min-width:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;row-gap:clamp(8px,1.1vw,18px)}
 #approach summary{width:100%}
 #approach article .cinema{position:relative;grid-area:2 / 1 / auto / -1;aspect-ratio:3 / 2;margin:0}
-#approach .cinema video{
+#approach .cinema :is(video,img){
  position:absolute;top:50%;left:0;width:100%;height:auto;aspect-ratio:3 / 2;translate:0 -50%;
  object-fit:contain;opacity:0;transition:opacity .65s;
  mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 90%,transparent),linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);
  mask-composite:intersect
 }
-#approach .cinema video:is([data-index="1"],[data-index="2"]){aspect-ratio:24 / 13}
-#approach .cinema video.active{opacity:1}
+#approach .cinema :is(video,img):is([data-index="1"],[data-index="2"]){aspect-ratio:24 / 13}
+#approach .cinema :is(video,img).active{opacity:1}
 #approach article small,.chapter small,#archive small{color:var(--gold)}
 #approach article small{grid-area:1 / 1;padding-inline:clamp(8px,1.3vw,20px)}
 #approach article h2{grid-area:3 / 1 / auto / -1;max-width:none;margin:0;padding-inline:clamp(8px,1.3vw,20px);font:clamp(45px,5.5vw,115px)/.97 B;letter-spacing:-.02em}
@@ -25,7 +58,10 @@ body:not(.motionPaused) main::before{translate:0 var(--lift,0)}
 #approach h3 button{width:100%;font-size:clamp(32px,3.2vw,68px)}
 #approach h3 small{margin-left:auto;font:14px D;letter-spacing:.01em;text-transform:none;color:#dae2ec}
 #approach .pillar:has([aria-pressed=true]){border-color:var(--gold)}
-#approach summary>a{display:inline-block;margin-top:12px}
+#balance[hidden]{display:none}
+#practice-toggle{color:#efca91;margin-top:12px;min-height:44px}
+#practice-toggle::after{content:"＋";margin-left:12px}
+#practice-toggle[aria-expanded=true]::after{content:"−"}
 .chapter{grid-template-columns:35% 59%;gap:28px 6%;padding:5vw 0}
 .chapter article{padding:0}
 .chapter h3{font:clamp(57px,7vw,148px)/1 B;letter-spacing:-.028em}
@@ -83,13 +119,14 @@ body:not(.motionPaused) main::before{translate:0 var(--lift,0)}
  #archive .desk{height:60svh}
  #archive aside{font-size:14px;bottom:auto;margin:0;padding:0}
 }
-@media(prefers-reduced-motion:reduce){#approach .cinema video{transition:none}}
+@media(prefers-reduced-motion:reduce){#approach .cinema :is(video,img){transition:none}}
 .chapter .story img{height:auto;aspect-ratio:16/9;object-fit:contain}
 @media(max-width:790px){
  #approach article small{font-size:10px;letter-spacing:.1em}
  #approach article h2{font-size:clamp(36px,11vw,54px)}
 }
 </style>
+
 <svg id="trail" aria-hidden="true"><path stroke="#efc583" stroke-width="1.2" fill="none"/><circle r="4" fill="#efc583"/></svg>
 <dialog id="archive" aria-label="Photography archive">
 <nav><h2>Field notes<i>.</i></h2><button aria-pressed="true">Scatter</button><button aria-pressed="false">Gallery</button><button>Close ×</button></nav>
@@ -100,11 +137,75 @@ body:not(.motionPaused) main::before{translate:0 var(--lift,0)}
 (()=>{
 const $=q=>document.querySelector(q),reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const stopped=()=>reduced.matches||document.body.classList.contains('motionPaused')
-const clips=[...document.querySelectorAll('.cinema video')]
+for(const control of document.querySelectorAll('.reel-toggle,#practice-toggle,#contact .mail')){
+ const reflect=e=>{
+  if(stopped())return
+  const bounds=control.getBoundingClientRect()
+  control.style.setProperty('--light-x',100*(e.clientX-bounds.left)/bounds.width+'%')
+  control.style.setProperty('--light-y',100*(e.clientY-bounds.top)/bounds.height+'%')
+ }
+ control.addEventListener('pointermove',reflect)
+ control.addEventListener('pointerdown',reflect)
+ control.addEventListener('pointerleave',()=>{
+  control.style.removeProperty('--light-x')
+  control.style.removeProperty('--light-y')
+ })
+}
+const header=$('main header'), links=header.querySelector('nav')
+const slot=document.createElement('div')
+slot.setAttribute('aria-hidden','true')
+const destinations=Array.from(links.querySelectorAll('a'),link=>[link,$(link.hash)])
+function syncMenu(){
+ const fixed=header.id==='page-top'
+ if(scrollY>0&&!fixed){
+  slot.style.height=header.offsetHeight+'px'
+  slot.style.flexShrink='0'
+  header.replaceWith(slot)
+  header.id='page-top'
+  document.body.prepend(header)
+ }else if(!scrollY&&fixed){
+  header.removeAttribute('id')
+  slot.replaceWith(header)
+ }
+ if(scrollY>0){
+  const gap=Math.max(0,(slot.offsetHeight-header.offsetHeight+2*parseFloat(header.style.paddingBlock||0))/2-scrollY*.5)
+  header.style.paddingBlock=gap+'px'
+ }else{
+  header.style.removeProperty('padding-block')
+ }
+ const active=destinations.filter(([,section])=>section.getBoundingClientRect().top<=innerHeight*.4).pop()
+ for(const pair of destinations){
+  if(pair===active)pair[0].setAttribute('aria-current','location')
+  else pair[0].removeAttribute('aria-current')
+ }
+}
+links.onclick=e=>{
+ const link=e.target.closest('a')
+ if(!link)return
+ const section=$(link.hash)
+ section.tabIndex=-1
+ section.focus({preventScroll:true})
+
+}
+addEventListener('scroll',syncMenu,{passive:true})
+addEventListener('resize',()=>{
+ if(slot.isConnected){
+  const sample=header.cloneNode(true)
+  sample.removeAttribute('id')
+  sample.style.cssText='position:absolute;visibility:hidden;width:100%'
+  slot.before(sample)
+  slot.style.height=sample.offsetHeight+'px'
+  sample.remove()
+ }
+ syncMenu()
+})
+syncMenu()
+const clips=[...document.querySelectorAll('.cinema :is(video,img)')]
 let current=0,visible=false
 function update(){
  clips.forEach((v,i)=>{
   v.classList.toggle('active',i===current)
+  if(v.tagName==='IMG')return
   if(i===current&&visible&&!stopped()&&!document.hidden&&!$('dialog[open]'))v.play().catch(()=>{})
   else v.pause()
  })
@@ -113,6 +214,33 @@ window.chooseScene=i=>{current=i;update()}
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;update()}).observe($('.cinema'))
 const hero=$('main'),trail=$('#trail'),path=trail.firstElementChild,point=trail.lastElementChild
 const heading=$('main h1')
+const practice=document.querySelector('#practice-toggle'), balance=document.querySelector('#balance')
+practice.onclick=()=>{
+ balance.hidden=!balance.hidden
+ practice.setAttribute('aria-expanded',String(!balance.hidden))
+ if(!balance.hidden) practice.scrollIntoView({block:'start',behavior:stopped()?'instant':'smooth'})
+}
+let flutter=0, targetFlutter=0, frame=0
+function easeThread(){
+ frame=0
+ flutter+=(targetFlutter-flutter)*.09
+ if(Math.abs(targetFlutter-flutter)<.01) flutter=targetFlutter
+ else if(!stopped()) frame=requestAnimationFrame(easeThread)
+ transition()
+}
+function sway(value){
+ targetFlutter=value
+ if(!frame&&!stopped()) frame=requestAnimationFrame(easeThread)
+}
+hero.addEventListener('pointermove',e=>{
+ if(e.pointerType==='mouse') sway(2*e.clientX/innerWidth-1)
+})
+hero.addEventListener('pointerleave',()=>sway(0))
+// Signed scales alternate the direction of the pen stroke.
+const flourishes=[
+ ['#projects h2',-.72], ['#work h2',.84],
+ ['#journey-heading',-.76], ['#approach article h2',1]
+].map(([selector,scale])=>[$(selector),scale])
 function transition(){
  const y=Math.max(0,scrollY),h=hero.offsetHeight,u=stopped()?0:Math.min(1,y/h)
  hero.style.setProperty('--lift',u*100+'px')
@@ -124,19 +252,59 @@ function transition(){
  const mobile=innerWidth<=790,rail=innerWidth*(mobile?.02:.034)
  // Draw down to the margin, then extend the same stroke as the page scrolls.
  const bend=Math.max(8, Math.min(28, heading.nextElementSibling.getBoundingClientRect().top-top-4))
- const turn=Math.min(h*.32,bend)
+ const turn=Math.min(h*.32,bend*3)
  const t=Math.min(1,y/turn),q=1-t
  const dx=rail-x
- const tipX=x+dx*t*t*(3-2*t)
  const across=top+bend
  const progress=Math.max(0,(y-turn)/Math.max(1,document.documentElement.scrollHeight-innerHeight-turn))
  const tipY=across+Math.max(0,y-turn)+(innerHeight-10-(across+y-turn))*progress
- // Subdivide the curve so its visible end and the dot always coincide.
- const mid=top+bend*.5
- const curveY=top+bend*(1.5*q*t+t*t*t)
+ // Let the stroke dip and curl back before it joins the vertical rail.
+ const wave=mobile?0:flutter
+ const reach=x+dx*(.32+.12*wave)
+ const dip=top+bend*(1.92+.36*wave)
+ const rise=top+bend*(.08+.28*wave)
+ // Split the cubic at the scroll position so the gold dot stays on its tip.
+ const tipX=q**3*x+3*q*q*t*reach+(3*q*t*t+t**3)*rail
+ const curveY=q**3*top+3*q*q*t*dip+3*q*t*t*rise+t**3*across
  const endY=t<1?curveY:tipY
- path.setAttribute('d','M'+x+' '+top+' C '+x+' '+(top+bend*.5*t)+' '+(x+dx*t*t)+' '+(mid-bend*.5*q*q)+' '+tipX+' '+curveY+' V '+endY)
- point.setAttribute('cx',tipX);point.setAttribute('cy',endY)
+ // Reveal only the portion of each fixed loop the pen has traced.
+ let stroke='', pen=[tipX,endY], drawing=false
+ for(const [label,scale] of flourishes){
+  if(t<1||!label)continue
+  const title=label.getBoundingClientRect()
+  const center=title.top+title.height*.48
+  const a=Math.min(Math.abs(scale)*.58,rail/30,(title.left-rail)/30)
+  if(a<=0||center<-100||endY<=center-94*a)continue
+  const pt=(x,y)=>[rail+x*a*Math.sign(scale),center+y*a]
+  const segments=[
+   [pt(0,-54),pt(23,-44),pt(17,-13)],
+   [pt(11,19),pt(-24,22),pt(-17,-3)],
+   [pt(-10,-27),pt(27,7),pt(9,37)],
+   [pt(-4,57),pt(0,70),pt(0,92)]
+  ]
+  let start=pt(0,-94)
+  stroke+=' V'+start[1]
+  let progress=(endY-start[1])/(186*a)
+  for(const [b,c,d] of segments){
+   if(progress>=.25){
+    stroke+=' C'+[b,c,d].join(' ')
+    start=d
+    progress-=.25
+    continue
+   }
+   // De Casteljau subdivision keeps the dot on the curve in either direction.
+   const mix=(p,q)=>p.map((v,i)=>v+(q[i]-v)*progress*4)
+   const first=mix(start,b),middle=mix(b,c),second=mix(first,middle)
+   pen=mix(second,mix(middle,mix(c,d)))
+   stroke+=' C'+[first,second,pen].join(' ')
+   drawing=true
+   break
+  }
+  if(drawing)break
+ }
+ if(!drawing)stroke+=' V'+endY
+ path.setAttribute('d',`M${x} ${top} C${q*x+t*reach} ${q*top+t*dip} ${q*q*x+2*q*t*reach+t*t*rail} ${q*q*top+2*q*t*dip+t*t*rise} ${tipX} ${curveY}${stroke}`)
+ point.setAttribute('cx',pen[0]);point.setAttribute('cy',pen[1])
  trail.style.opacity=Math.min(.82,u*14)
 }
 heading.addEventListener('titleframe',()=>{if(scrollY<hero.offsetHeight)transition()})

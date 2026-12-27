@@ -16,6 +16,11 @@ main header nav{gap:clamp(14px,2vw,36px)}
 #ai article{border-top:1px solid #efc58366;padding:20px 0 0}
 #ai .ai-projects h3,#ai .ai-heading{font:clamp(32px,3.1vw,60px)/1.08 B}
 #ai .ai-projects h3{margin-top:12px}
+#ai .park-book{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4vw;align-items:start}
+#ai .park-demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#101610;border-radius:10px}
+#ai #park-caption{font:15px/1.5 D;margin:10px 0 0}
+#ai .park-book details p{font:17px/1.5 D;margin:10px 0}
+@media(max-width:790px){#ai .park-book{grid-template-columns:1fr;gap:16px}}
 #ai .ai-heading{margin:clamp(28px,4vw,68px) 0 24px}
 #ai h4{font:clamp(25px,2.1vw,38px)/1.12 B}
 #ai .ai-uses article{display:flex;flex-direction:column}

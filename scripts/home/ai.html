@@ -2,24 +2,22 @@
   <small>Agentic tools &amp; team training</small>
   <h2 id="ai-title">AI case studies<i>.</i></h2>
   <div class="ai-projects">
-    <article class="park-book">
-      <div>
-        <small>Bitcoin Park</small>
-        <h3>Park Reservations</h3>
-        <p>I used AI to build Park Book, a reservation system for Bitcoin Park. Building it in-house saved us a subscription and let us set booking rules for each room.</p>
-        <p>Members can compare availability across 13 spaces in Austin and Nashville. By December 2026, Park Book had logged 1,230 booking records.</p>
-        <details>
-          <summary>How the booking system works</summary>
-          <p>In the walkthrough, four people need a room at 10 a.m. The room listing shows that Bowie seats six. When the member clicks “Reserve your seat,” the server checks capacity and looks for overlapping reservations, including requests awaiting approval.</p>
-          <p>I built the calendar and forms with React, TypeScript and Tailwind CSS. A Next.js API uses NextAuth to identify the member and Zod to validate the booking details.</p>
-          <p>Prisma saves the reservation in PostgreSQL. The room’s rules determine whether the booking is confirmed immediately or sent for approval. Resend handles confirmation emails.</p>
-          <small>Technical details from the February 2026 build</small>
-        </details>
-      </div>
-      <div class="park-demo">
+    <article>
+      <small>Bitcoin Park</small>
+      <h3>Park Reservations</h3>
+      <p>I used AI to build Park Book so members could reserve 13 spaces across Austin and Nashville. We saved the cost of a subscription and could set capacity and approval rules for each room.</p>
+      <details>
+        <summary>Watch the 45-second walkthrough</summary>
         <video controls playsinline preload="none" poster="/portfolio/videos/park-book.webp" aria-label="How to reserve a room in Park Book" aria-describedby="park-caption" src="/portfolio/videos/park-book.mp4"></video>
-        <p id="park-caption">45-second silent walkthrough · Sample booking</p>
-      </div>
+        <p id="park-caption">This silent demo follows a sample booking for four people. By December 2026, Park Book had logged 1,230 booking records.</p>
+      </details>
+      <details>
+        <summary>How the booking system works</summary>
+        <p>I built the calendar and forms with React, TypeScript and Tailwind CSS. When a member selects “Reserve your seat,” the Next.js server checks their session with NextAuth and validates the form with Zod.</p>
+        <p>For the four-person meeting in the demo, the server checks that Bowie seats at least four and that no confirmed or pending booking overlaps the requested hour.</p>
+        <p>Prisma saves the booking in PostgreSQL. The room’s rules determine whether it needs approval. Resend handles confirmation emails.</p>
+        <small>Based on the February 2026 build</small>
+      </details>
     </article>
     <article>
       <small>Finite Computer</small>

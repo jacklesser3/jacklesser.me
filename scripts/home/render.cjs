@@ -1,4 +1,7 @@
 const fs=require('fs'),root=process.cwd()+'/src/components/portfolio/',read=f=>fs.readFileSync(f,'utf8'),old=read(__dirname+'/hero.html'),data=f=>JSON.parse(read(root+f+'.json')),vid=data('videos'),details=data('photoDetails'),pics=data('photos'),photos=Object.values(pics).flat().filter((v,i,a)=>a.findIndex(x=>x.src===v.src)===i)
+// Reuse the rendered links and SVGs from the shared socialLinks component.
+const socialRow = read('out/connect/index.html').match(/<nav[^>]*data-social-row="true"[^>]*>([\s\S]*?)<\/nav>/)
+if (!socialRow) throw new Error("Missing contact page social links")
 const chapters=require('./chapters.json')
 const asset=f=>'data:'+({woff2:'font/woff2',jpg:'image/jpeg',webp:'image/webp'}[f.split('.').pop()])+';base64,'+fs.readFileSync(f).toString('base64')
 vid.Tangents.sort((a,b)=>Number(b.id==='Ev57R9u_tps')-Number(a.id==='Ev57R9u_tps'))
@@ -58,7 +61,7 @@ ${read(__dirname+'/ending.html')}
 <article><img loading="lazy" decoding="async" src="/portfolio/photos/takeover-panel-exchange.webp" alt="Panelists in conversation at Takeover"><h2>Freedom technology<i>.</i></h2><p>I organize Austin Bitcoin Club and Sovereign AI Club. I’m drawn to people who want to hold their own money, run their own AI models, and teach each other how.</p><a href="https://jacklesser.me/freedom-tech">Explore freedom technology ↗</a></article>
 <article class="practice"><img loading="lazy" decoding="async" src="/portfolio/photos/teaching-rooftop.webp" alt="Jack teaching a rooftop yoga class"><h2>Freedom from technology<i>.</i></h2><p>When I teach yoga, we put our phones away. We pay attention to the breath, the body, and the people sharing the space.</p><a href="https://jacklesser.me/freedom-from-tech">Explore the practice ↗</a></article>
 </section>
-${read(__dirname+'/closing.html')}
+${read(__dirname+'/closing.html').replace('SOCIAL_ICONS',socialRow[1])}
 <dialog aria-label="Photo archive" id="viewer"><nav><button onclick="showPhoto(idx-1,collection)">← Prev</button><output></output><button onclick="showPhoto(idx+1,collection)">Next →</button><button onclick="viewer.close()">Close ×</button></nav><img id="large" alt="Selected photograph"><p id="info"></p><small id="eventName"></small></dialog>
 <script>const photos=${JSON.stringify(photos.map(x=>{let d=details[x.src]||{};if(x.src.endsWith('/if26-02-IMG_4725.webp'))return ['/portfolio/photos/sf-twilight.webp','The Golden Gate Bridge at twilight.','San Francisco · 2026']
  return [x.src,d.bio||x.alt,[d.event,d.date].filter(Boolean).join(' · ')]}))};let idx=0,collection=photos,swipe

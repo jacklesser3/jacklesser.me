@@ -59,7 +59,19 @@ export default function ConnectPage() {
             );
           })}
         </nav>
-        <footer className={styles.footer}><a href="/">Explore my work <span aria-hidden="true">↗</span></a><a href="/" className={styles.monogram} aria-label="Jack Lesser — main site">JL</a></footer>
+        <footer className={styles.footer}>
+          <nav className={styles.socialRow} aria-label="Email and social profiles" data-social-row="true">
+            {socialLinks.map(({name, href, icon}) => (
+              <a key={name} href={href} aria-label={name} title={name}
+                target={name === "Email" ? undefined : "_blank"}
+                rel={name === "Email" ? undefined : "noopener noreferrer"}>
+                {icon}
+              </a>
+            ))}
+          </nav>
+          <a href="/">Explore my work <span aria-hidden="true">↗</span></a>
+          <a href="/" className={styles.monogram} aria-label="Jack Lesser — main site">JL</a>
+        </footer>
       </div>
     </div>
   );

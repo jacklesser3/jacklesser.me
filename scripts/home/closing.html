@@ -8,11 +8,11 @@
 #contact nav a:last-child{justify-self:end}
 #contact nav a{font-size:16px}
 #contact svg{position:static;margin:0;width:166px;height:auto;color:#efc583}
-#contact path{stroke-dasharray:1;stroke-dashoffset:0}
+#contact nav path{stroke-dasharray:1;stroke-dashoffset:0}
 @media(prefers-reduced-motion:no-preference){
- body:not(.motionPaused) #contact:not(.signed) path{stroke-dashoffset:1}
- body:not(.motionPaused) #contact.signed path{transition:stroke-dashoffset 1.8s ease-in-out}
- #contact.signed path+path{transition-delay:.8s}
+ body:not(.motionPaused) #contact:not(.signed) nav path{stroke-dashoffset:1}
+ body:not(.motionPaused) #contact.signed nav path{transition:stroke-dashoffset 1.8s ease-in-out}
+ #contact.signed nav path+path{transition-delay:.8s}
 }
 @media(max-width:700px){
  #contact{padding:76px 5% 28px}
@@ -20,13 +20,20 @@
  #contact nav svg,#contact nav a:last-child{justify-self:center}
  #contact nav a{font-size:14px}
 }
+#contact .social-row{display:flex;flex-direction:row;gap:0;padding:0;justify-content:center;width:min(100%,380px);margin-top:-12px}
+#contact .social-row a{display:grid;place-items:center;flex:1;min-width:0;min-height:44px;color:#efc583;font:25px/1 D;border-radius:50%}
+#contact .social-row svg{width:21px;height:21px;color:inherit}
+#contact .social-row a:hover{background:#efc58320}
+#contact .social-row a:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.winter #contact .social-row a{color:var(--gold)}
+.winter #contact .social-row a:hover{background:#10294412}
 </style>
 <footer id="contact">
  <div class="available">Open to full-time opportunities</div>
  <h2>Let’s connect<i>.</i></h2>
  <p>I’m looking for a full-time role shaping how an organization shows up in its content, campaigns, and live events.</p>
  <div class="next"><a class="mail" href="https://calendar.app.google/hKvSSjyopDpg6aE1A" target="_blank" rel="noopener">Book a call</a><a href="https://jacklesser.me/documents/Jack_Lesser_2026_Resume.pdf">View résumé ↗</a></div>
- <nav aria-label="Contact and social links">
+ <nav aria-label="Contact and Timeless">
   <svg viewBox="0 0 270 94" role="img" aria-label="Jack Lesser" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
    <path pathLength="1" d="M8 35 Q38 13 76 16 Q50 15 47 25 C41 49 29 90 12 80 C-5 67 45 54 56 52 C59 39 42 51 47 58 Q50 62 60 45 Q52 70 72 48 C69 39 56 65 73 56 L84 47 C113 9 92 4 83 38 L76 60 Q85 45 90 45 L81 53 Q85 64 109 51"/>
    <path pathLength="1" d="M109 54 C142 37 165 -8 144 11 C123 29 134 53 109 78 Q102 84 115 70 Q128 55 165 72 Q194 84 255 60 M139 56 C155 52 158 40 146 48 C127 67 166 56 169 43 C155 46 178 57 159 59 Q177 54 184 42 C170 46 195 59 173 60 L193 53 C207 39 187 44 187 55 Q188 65 212 44 L206 57 Q215 45 222 46 Q220 55 259 41"/>
@@ -34,6 +41,7 @@
   <a href="mailto:jacklesser44@gmail.com">jacklesser44@gmail.com ↗</a>
   <a href="https://jacklesser.me/timeless">Timeless ↗</a>
  </nav>
+ <div class="social-row" role="navigation" aria-label="Email and social profiles">SOCIAL_ICONS</div>
 </footer>
 <script>
 new IntersectionObserver(([entry],observer)=>{

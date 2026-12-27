@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" class="winter">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Write or dictate a first draft, mark words for later and revisit them in your notebook.">
+  <title>Writer’s Block</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="correct.js"></script>
+  <script defer src="topics.js"></script>
+  <script defer src="speech-format.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main id="studio" class="editor-shell">
+  <header>
+    <h1>Writer’s Block<span>.</span></h1>
+    <div class="writing-actions"><button id="notebook" aria-haspopup="dialog">Notebook</button><button id="inspiration" aria-controls="prompt" aria-expanded="false">Inspiration</button>
+      <button id="second" aria-expanded="false" aria-controls="review">Second draft</button>
+    </div>
+    <div class="tools">
+      <button id="season" type="button"></button>
+      <button id="dictate" aria-pressed="false" title="Start English dictation on this device">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <rect x="9" y="2" width="6" height="12" rx="3"/>
+          <path d="M5 10a7 7 0 0 0 14 0M12 17v5M9 22h6"/>
+        </svg>
+        <span id="mic-label">Dictate</span>
+      </button>
+      <button id="immersive-toggle">Focus</button>
+      <details>
+        <summary aria-label="Writing settings" title="Writing settings">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7h4m5 0h11M2 17h11m5 0h4"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+        </summary>
+        <div class="menu">
+          <label class="flow">Flow mode<input id="flow" type="checkbox" role="switch" aria-describedby="flow-help"></label>
+          <small id="flow-help">Turn on to edit freely. When off, pressing delete marks the word for your second draft instead.</small>
+          <label class="flow">Key sounds<input id="keys" type="checkbox" role="switch" checked></label>
+          <small>Press ⌘ ; to check the word at your cursor. Return accepts the first suggestion.</small>
+          <small>Dictation downloads English models on first use (about 130 MB). Speech and drafts stay in your browser.</small>
+          <a href="https://github.com/jacklesser3/writers-block" target="_blank" rel="noopener">Source code ↗</a>
+          <label>Paper<select id="paper-style"><option value="plain">Plain</option><option value="lined">Lined</option><option value="grid">Grid</option></select></label>
+          <label>Font<select id="font-style"><option value="serif">Serif</option><option value="sans">Sans serif</option><option selected value="mono">Typewriter</option></select></label>
+          <label>Session intention<input id="session-intention" maxlength="90" placeholder="What’s on your mind?"></label>
+          <div><span id="character-count">0</span> characters</div>
+
+        </div>
+      </details>
+    </div>
+  </header>
+  <div id="review" hidden>
+    <span id="progress" role="status"></span>
+    <div id="review-tools">
+      <button id="prev-mark" aria-label="Previous marked word">←</button>
+      <button id="next-mark" aria-label="Next marked word">→</button>
+      <button id="resolve">Mark reviewed</button>
+    </div>
+  </div>
+  <div class="page">
+    <aside id="prompt" hidden><p id="prompt-text" aria-live="polite"></p><button id="shuffle-prompt">Another ↻</button><button id="dismiss" aria-label="Hide prompt">×</button></aside>
+    <div id="editor-frame" data-paper="plain" data-font="mono">
+      <div id="editor" contenteditable="true" spellcheck="true" data-placeholder="Begin anywhere…" aria-label="Writing editor" role="textbox" aria-multiline="true"></div>
+    </div>
+  </div>
+  <div id="recovery" hidden><span role="status">Page scrapped</span><button id="restore">Undo</button><button id="forget" aria-label="Discard saved page">×</button></div>
+  <div id="corrections" hidden>
+    <strong id="issue" role="status"></strong>
+    <div id="choices"></div>
+    <button id="skip">Skip</button>
+    <button id="close-check" aria-label="Close spelling">×</button>
+  </div>
+  <div id="voice-status" role="status" hidden></div>
+  <footer>
+    <span id="word-count"></span>
+    <time id="session-duration" title="Session duration"></time>
+    <span id="save-status">Saved locally</span>
+    <button id="spell" title="Check document · ⌘ ; fixes the current word" aria-keyshortcuts="Meta+; Control+;">Spelling</button>
+    <button id="clear-draft" title="Cross out this page and start over">Scrap page</button>
+    <button id="export-draft" title="Download plain text">Export ↓</button>
+  </footer>
+</main>
+<dialog id="book" aria-labelledby="book-heading">
+  <div class="book-head">
+    <h2 id="book-heading">Notebook<span>.</span></h2>
+    <button id="new-page">+ New draft</button>
+    <button id="close-book" aria-label="Close notebook">×</button>
+  </div>
+  <select id="contents" aria-label="Jump to draft"></select>
+  <article id="leaf">
+    <div id="page-date"></div>
+    <label for="page-title" class="title-label">Draft title</label><input id="page-title" maxlength="80" aria-label="Draft title" placeholder="Untitled draft">
+    <div id="excerpt"></div>
+  </article>
+  <div class="book-nav">
+    <button id="previous" aria-label="Previous draft">←</button>
+    <span id="page-number" aria-live="polite"></span>
+    <button id="following" aria-label="Next draft">→</button>
+    <button id="resume">Open draft</button>
+  </div>
+  <small>Saved in this browser on this device. Export a copy to keep it elsewhere.</small>
+</dialog>
+</body>
+</html>

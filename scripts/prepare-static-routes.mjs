@@ -41,7 +41,8 @@ for (const file of await readdir("out", { recursive: true })) {
     html = html.replace(/<\/head>/i, '<link rel="stylesheet" href="/season.css"><script defer src="/season.js"></script></head>');
     await writeFile(destination, html);
   }
-  if (html.includes(measurementId)) continue;
+  // Keep the writing surface free of third-party analytics scripts.
+  if (file === "writersblock/index.html" || html.includes(measurementId)) continue;
   if (!/<\/head>/i.test(html)) throw new Error(`Missing head in ${file}`);
   await writeFile(destination, html.replace(/<\/head>/i, analytics + "\n</head>"));
 }

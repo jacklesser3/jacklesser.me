@@ -1,0 +1,16 @@
+Writer’s Block — third-party assets
+
+Vosk Browser 0.0.8 by Ciaran O'Reilly and contributors and Vosk by Alpha Cephei, Apache 2.0. See vosk-license.txt.
+https://github.com/ccoreilly/vosk-browser
+https://github.com/alphacep/vosk-api
+The US English small 0.15 model is repackaged from ZIP into tar.gz with the root renamed model.
+https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+
+Transformers.js 3.8.1 by Hugging Face and the following ONNX model distributions are Apache 2.0. See transformers-license.txt.
+https://github.com/huggingface/transformers.js
+https://huggingface.co/Xenova/all-MiniLM-L6-v2
+https://huggingface.co/Xenova/whisper-tiny.en
+ONNX Runtime by Microsoft and Whisper by OpenAI are MIT licensed. See onnx-license.txt and whisper-license.txt.
+
+DM Sans, Barlow Condensed and Cormorant Garamond are distributed under the SIL Open Font License. See OFL-*.txt.
+nspell, is-buffer and dictionary-en licensing is included in spelling-licenses.txt.

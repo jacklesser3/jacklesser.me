@@ -48,12 +48,7 @@ ${[0,2,1].map((i,position)=>{
 }).join('')}</div>
 <section class="caption">Live experiences and moments I’ve captured.<button onclick="openArchive()">Browse all ${photos.length} photographs　→</button></section>
 ${read(__dirname+'/places.html')}
-${read(__dirname+'/ai.html')
-  .replace('PARK_RESERVATIONS_DIAGRAM',read(__dirname+'/park-reservations.html'))
-  .replace('AGENT_CAMP_DIAGRAM',read(__dirname+'/agent-camp.html'))
-  .replace('MEDIA_ENGINE_DIAGRAM',read(__dirname+'/media-engine.html'))
-  .replace('WRITERS_BLOCK_DIAGRAM',read(__dirname+'/writers-block.html'))
-  .replace('STACK_DIAGRAMS',read(__dirname+'/stack-diagrams.html'))}
+${read(__dirname+'/ai.html')}
 ${read(__dirname+'/experience.html')}
 ${read(__dirname+'/ending.html')}
 <section class="intro" id="approach" tabindex="-1"><article><figure class="cinema"><img loading="lazy" data-index="0" src="/portfolio/photos/gfts-dinner.webp" alt="Guests gathering under warm lights at the Global Freedom Tech Summit dinner"><video muted playsinline loop preload="none" poster="/reel/soul.jpg" data-index="1" src="/reel/soul.mp4"></video><video muted playsinline loop preload="none" poster="/reel/time.jpg" data-index="2" src="/reel/time.mp4"></video></figure><small>Vibes Architecture</small><h2>It starts with<br>how it feels<i>.</i></h2>
@@ -103,7 +98,7 @@ s=s.replaceAll('Bitcoin Takeover','Takeover')
 const tags = read('out/index.html').match(/<meta (?:property|name)="(?:og:|twitter:|description|robots)[^>]*>|<link rel="(?:canonical|icon|apple-touch-icon)"[^>]*>/g)
 s=s.replace('</head>', tags.join('\n')+'</head>')
 
-s=s.replace('</head>', `
+const siteHead = `
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZ5S3RRH03"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -111,14 +106,26 @@ function gtag() { window.dataLayer.push(arguments); }
 gtag('js', new Date());
 gtag('config', 'G-WZ5S3RRH03');
 </script>
-</head>`)
-s=s.replace('</head>',`<script>
+<script>
 try {
   document.documentElement.classList.toggle('winter',localStorage.getItem('portfolio-theme') !== 'dark')
 } catch { document.documentElement.classList.add('winter') }
 </script>
 <link rel="stylesheet" href="/season.css">
 <script defer src="/season.js"></script>
-</head>`)
+ `
+s=s.replace('</head>',siteHead+'</head>')
 for(const photo of photos) fs.accessSync('out'+photo.src)
 fs.writeFileSync('out/index.html',s+read(__dirname+'/flow.html')+read(__dirname+'/season.html')+'</body></html>')
+
+const architecture = read(__dirname+'/architecture.html')
+  .replace('ARCHITECTURE_HEAD',siteHead + read(__dirname+'/architecture-style.html')
+    .replace('BARLOW_FONT',asset('src/app/fonts/barlow-condensed-500.woff2'))
+    .replace('DM_FONT',asset('src/app/fonts/dm-sans.woff2')))
+  .replace('PARK_RESERVATIONS_DIAGRAM',read(__dirname+'/park-reservations.html'))
+  .replace('AGENT_CAMP_DIAGRAM',read(__dirname+'/agent-camp.html'))
+  .replace('MEDIA_ENGINE_DIAGRAM',read(__dirname+'/media-engine.html'))
+  .replace('WRITERS_BLOCK_DIAGRAM',read(__dirname+'/writers-block.html'))
+  .replace('STACK_DIAGRAMS',read(__dirname+'/stack-diagrams.html'))
+fs.mkdirSync('out/architecture',{recursive:true})
+fs.writeFileSync('out/architecture/index.html',architecture)

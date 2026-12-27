@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI project architecture | Jack Lesser</title>
+ARCHITECTURE_HEAD
+</head><body>
+<header><a href="/#ai">← Jack Lesser</a><button id="season" type="button"></button></header>
+<main id="ai">
+  <h1>AI project architecture<span>.</span></h1>
+  <nav aria-label="Case studies">
+    <a href="#park-stack">Park Reservations</a>
+    <a href="#camp-stack">Agent Camp</a>
+    <a href="#media-stack">Media Engine</a>
+    <a href="#wb-stack">Writer’s Block</a>
+  </nav>
+  <article data-project="park-stack">
+    <h2>Park Reservations</h2>
+    <p>I used AI to build Park Book in-house, saving Bitcoin Park over $6,000 in subscription costs. Our internal AI agents can now book any of 13 spaces across Austin and Nashville directly for members and guests, reducing back-and-forth with staff.</p>
+    PARK_RESERVATIONS_DIAGRAM
+    <details>
+        <summary>Watch the 45-second walkthrough</summary>
+        <video controls playsinline preload="none" poster="/portfolio/videos/park-book.webp" aria-label="How to reserve a room in Park Book" aria-describedby="park-caption" src="/portfolio/videos/park-book.mp4"></video>
+        <p id="park-caption">This silent demo follows a sample booking for four people. By December 2026, Park Book had logged 1,230 booking records.</p>
+      </details>
+  </article>
+  <article data-project="camp-stack">
+    <h2>Agent Camp</h2>
+    <p>I collaborate with Finite Computer to facilitate Agent Camp. We partner with nonprofits like Atlas Network to run two-day, hands-on AI workshops. I teach team leaders to automate recurring tasks with AI agents so they can reclaim time in their workday.</p>
+    AGENT_CAMP_DIAGRAM
+    <details>
+        <summary>How I coached team leaders</summary>
+        <p>Each leader chose a task from their own week and stayed at the keyboard while I coached them through it. I wanted them to know how to fix a bad result on their own the following Monday.</p>
+        <p>We used Hermes, an AI agent hosted by Finite Computer. I showed leaders how to give it a sample of good work, review its first draft and refine the instructions. Once the process worked, they could save it as a reusable skill.</p>
+      </details>
+  </article>
+  <article data-project="media-stack">
+    <h2>Media Engine</h2>
+    <p>I keep coming back to the same few podcasts. Each time I hear something different. I built Timeless to turn those observations into essays, videos and a library I can share.</p>
+    MEDIA_ENGINE_DIAGRAM
+    <a class="studio-link" href="/timeless/">Explore Timeless ↗</a>
+        <details id="bookshelf">
+          <summary>Case study · The Bookshelf</summary>
+          <video controls playsinline preload="none" poster="/portfolio/bookshelf.jpg" aria-label="The Bookshelf — 35-second tour of three Timeless books and their highlighted passages" width="1080" height="1080" style="display:block;width:100%;height:auto;aspect-ratio:1;margin:16px 0" src="/portfolio/videos/bookshelf.mp4"></video>
+          <script>
+            document.getElementById('bookshelf').addEventListener('toggle', function () {
+              if (!this.open) this.querySelector('video').pause()
+            })
+          </script>
+          <p>Once an essay slips down the newsletter feed, how does anyone find it again? I turned 19 pieces into books you can browse by their spines, pull off the shelf and read.</p>
+          <p>I wrote a Python script to keep the headings and paragraphs from my Substack posts and strip out signup prompts. Each book has an ID that connects its 3D model on the shelf to the text you read inside.</p>
+          <a href="/shelf/">Open The Bookshelf ↗</a>
+        </details>
+  </article>
+  <article data-project="wb-stack">
+    <h2>Writer’s Block</h2>
+    <p>How do you get to the second sentence if you keep rewriting the first? I built a typewriter that lets me talk through an idea or write it down. When I try to delete a word, it flashes red and waits for me in my second draft. If it looks like a typo, I get spelling suggestions first.</p>
+    WRITERS_BLOCK_DIAGRAM
+    <a class="studio-link" href="/writersblock/">Try Writer’s Block ↗</a>
+  </article>
+  <h3 class="ai-heading">AI-assisted content production<i>.</i></h3>
+  <div class="ai-uses">
+    <article>
+      <h4>Editorial research &amp; automation</h4>
+      <p>I schedule AI agents to monitor news feeds and flag duplicate stories. Editors start each morning with a shortlist of stories and links to the original sources.</p>
+      <details>
+        <summary>See the news scanner’s results</summary>
+        <p>On October 5, 2026, the scanner screened 50 items and selected three. Further research added seven stories, giving editors ten drafts to review. A story with an unverifiable source was left out.</p><a href="https://tangentsdaily.substack.com/" target="_blank" rel="noopener">Read Tangents Daily ↗</a>
+      </details>
+    </article>
+    <article>
+      <h4>Photography &amp; thumbnail design</h4>
+      <p>I shoot original photos and use generative AI to design YouTube thumbnails. Producers can quickly compare layouts and choose how to feature each guest.</p>
+      <details>
+        <summary>View three thumbnail examples</summary>
+        <div class="thumbnail-examples">
+          <figure>
+            <figcaption>Tangents</figcaption>
+            <button type="button" aria-label="Enlarge Tangents thumbnail" aria-haspopup="dialog"><img src="/portfolio/videos/tangents-full-stack-energy-thumbnail.webp" alt="Full Stack Energy with Stephen Barbour" loading="lazy"></button>
+          </figure>
+          <figure>
+            <figcaption>Imagine IF</figcaption>
+            <button type="button" aria-label="Enlarge Imagine IF thumbnail" aria-haspopup="dialog"><img src="/portfolio/videos/imagine-if-stories-move-money.webp" alt="Stories Move Money with Scott Harrison" loading="lazy"></button>
+          </figure>
+          <figure>
+            <figcaption>Takeover</figcaption>
+            <button type="button" aria-label="Enlarge Takeover thumbnail" aria-haspopup="dialog"><img src="/portfolio/videos/takeover-converging-technologies.webp" alt="Converging Technologies panel with Marty Bent, Andre Neves, Christopher David and Derek Ross" loading="lazy"></button>
+          </figure>
+        </div>
+        <dialog id="thumbnail-viewer" aria-label="Enlarged thumbnail">
+          <form method="dialog"><button type="submit">Close ×</button></form>
+          <img alt="">
+        </dialog>
+        <script>
+        (() => {
+          const viewer = document.getElementById('thumbnail-viewer')
+          const image = viewer.querySelector('img')
+          for (const button of document.querySelectorAll('#ai .thumbnail-examples button')) {
+            button.addEventListener('click', () => {
+              const source = button.querySelector('img')
+              image.src = source.src
+              image.alt = source.alt
+              viewer.showModal()
+            })
+          }
+          viewer.addEventListener('click', event => {
+            if (event.target === viewer || event.target === image) viewer.close()
+          })
+        })()
+        </script>
+      </details>
+    </article>
+    <article>
+      <h4>Short-form video production</h4>
+      <p>I use AI to find highlights in long-form interviews, then check the transcript against the recording. Editors can cut social clips faster and keep each quote in context.</p>
+      <a href="#chapter-3">Watch a Tangents segment ↑</a>
+    </article>
+  </div>
+</main>
+STACK_DIAGRAMS
+</body></html>

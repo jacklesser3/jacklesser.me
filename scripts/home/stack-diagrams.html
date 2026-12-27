@@ -1,38 +1,38 @@
 <script>
 {
-  const controls = [...document.querySelectorAll('#ai .stack-toggle')]
-  const figureFor = button => document.getElementById(button.getAttribute('aria-controls'))
-  function setDiagram(button, open) {
-    const figure = figureFor(button)
-    figure.hidden = !open
-    button.setAttribute('aria-expanded', String(open))
-    button.textContent = open ? 'Collapse diagram ↑' : 'See how it works ↓'
-    const group = figure.closest('details')
-    if (open && group) group.open = true
-  }
-  function openLinkedDiagram() {
-    const selected = controls.find(button => location.hash === '#' + figureFor(button).id)
-    if (selected) for (const button of controls) setDiagram(button, button === selected)
-    if (['#media-engine','#bookshelf'].includes(location.hash)) {
-      document.querySelector('#media-engine').closest('details').open = true
-      if (location.hash === '#bookshelf') document.getElementById('bookshelf').open = true
+  const projects = document.querySelectorAll('[data-project]')
+  const links = document.querySelectorAll('#ai nav a')
+  function selectProject() {
+    const hash = location.hash
+    const selected = [...links].find(link => link.hash === hash) ||
+      (['#media-engine','#bookshelf'].includes(hash) ? links[2] : links[0])
+    for (const link of links) {
+      if (selected === link) link.setAttribute('aria-current','page')
+      else link.removeAttribute('aria-current')
     }
-  }
-  for (const button of controls) {
-    const figure = figureFor(button)
-    function collapse() {
-      setDiagram(button, false)
-      if (location.hash === '#' + figure.id) history.replaceState(null, '', location.pathname + location.search + '#ai')
-      button.focus({preventScroll:true})
-      button.scrollIntoView({block:'center'})
+    for (const project of projects) {
+      project.hidden = '#' + project.dataset.project !== selected.hash
+      if (project.hidden) project.querySelectorAll('video').forEach(video => video.pause())
     }
-    button.addEventListener('click', () => {
-      if (!figure.hidden) return collapse()
-      for (const other of controls) setDiagram(other, other === button)
-      history.replaceState(null, '', '#' + figure.id)
-      figure.scrollIntoView({block:'start'})
-    })
-    figure.querySelector('.stack-close').addEventListener('click',collapse)
+    if (hash === '#bookshelf') document.getElementById('bookshelf').open = true
+    else window.scrollTo(0,0)
+  }
+  selectProject()
+  window.addEventListener('hashchange', selectProject)
+  for (const figure of document.querySelectorAll('.stack-diagram')) {
+    const close = figure.querySelector('.stack-close')
+    const toggle = document.createElement('button')
+    toggle.className = 'stack-toggle'
+    toggle.setAttribute('aria-controls',figure.id)
+    figure.before(toggle)
+    function expand(open) {
+      figure.hidden = !open
+      toggle.setAttribute('aria-expanded',String(open))
+      toggle.textContent = open ? 'Collapse diagram ↑' : 'See how it works ↓'
+    }
+    expand(true)
+    toggle.onclick = () => expand(figure.hidden)
+    close.onclick = () => { expand(false); toggle.focus() }
     const methods = figure.querySelectorAll('.wb-switch button')
     for (const method of methods) method.addEventListener('click', () => {
       for (const choice of methods) {
@@ -41,8 +41,6 @@
       }
     })
   }
-  openLinkedDiagram()
-  window.addEventListener('hashchange', openLinkedDiagram)
 }
 </script>
 <style>

@@ -153,7 +153,7 @@ endobj
 endobj
 13 0 obj
 <<
-/Length 24237
+/Length 24277
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -294,7 +294,7 @@ BT 1 0 0 1 62 468.4 Tm /F3+0 10.2 Tf 12.24 TL (Designed quarterly AI Hack for Fr
 .282353 .403922 .513725 rg
 BT 1 0 0 1 50 455.1 Tm /F3+0 8.6 Tf 10.32 TL (\001) Tj T* ET
 .105882 .160784 .235294 rg
-BT 1 0 0 1 62 455.1 Tm /F3+0 10.2 Tf 12.24 TL (Built Park Book to manage bookings for 13 spaces, saving $6,000+ in annual subscription costs.) Tj T* ET
+BT 1 0 0 1 62 455.1 Tm /F3+0 10.2 Tf 12.24 TL 93.99 Tz (Built Park Book to manage bookings for 13 spaces across 2 Park locations, saving $6,000+ in annual subscription costs.) Tj 100 Tz T* ET
 .282353 .403922 .513725 rg
 BT 1 0 0 1 46 438.4 Tm /F3+0 10.2 Tf 12.24 TL (Marketing & Design) Tj T* ET
 .282353 .403922 .513725 rg
@@ -640,18 +640,18 @@ xref
 0000001742 00000 n 
 0000001935 00000 n 
 0000002137 00000 n 
-0000026428 00000 n 
-0000026487 00000 n 
-0000026595 00000 n 
-0000027231 00000 n 
-0000027469 00000 n 
-0000041090 00000 n 
-0000041852 00000 n 
-0000042550 00000 n 
-0000042779 00000 n 
-0000049519 00000 n 
-0000050296 00000 n 
-0000053760 00000 n 
+0000026468 00000 n 
+0000026527 00000 n 
+0000026635 00000 n 
+0000027271 00000 n 
+0000027509 00000 n 
+0000041130 00000 n 
+0000041892 00000 n 
+0000042590 00000 n 
+0000042819 00000 n 
+0000049559 00000 n 
+0000050336 00000 n 
+0000053800 00000 n 
 trailer
 <<
 /Size 26
@@ -660,5 +660,5 @@ trailer
 /ID [ <afe0017e7477c3fd323106fe8b69525e> <afe0017e7477c3fd323106fe8b69525e> ]
 >>
 startxref
-54096
+54136
 %%EOF

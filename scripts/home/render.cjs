@@ -104,5 +104,13 @@ gtag('js', new Date());
 gtag('config', 'G-WZ5S3RRH03');
 </script>
 </head>`)
+s=s.replace('</head>',`<script>
+try {
+  document.documentElement.classList.toggle('winter',localStorage.getItem('portfolio-theme') !== 'dark')
+} catch { document.documentElement.classList.add('winter') }
+</script>
+<link rel="stylesheet" href="/season.css">
+<script defer src="/season.js"></script>
+</head>`)
 for(const photo of photos) fs.accessSync('out'+photo.src)
 fs.writeFileSync('out/index.html',s+read(__dirname+'/flow.html')+read(__dirname+'/season.html')+'</body></html>')

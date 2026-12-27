@@ -45,9 +45,10 @@ main header nav{margin-left:auto}
  #approach h3 .sigil,#approach h3 button[aria-pressed=true],
  #contact nav a,#contact svg,#contact .available,#page-top i,#page-top a[aria-current],
  #thumbnail-viewer button,#reel-player button,#reel-player summary,
- #viewer button,#archive button,section i:not(.screen i)){color:var(--gold)}
+ #viewer button,#archive button,section i:where(:not(.screen i, summary i))){color:var(--gold)}
 .winter :is(.line,.project,.pillar,.behind,.flow,#ai article,#experience,#experience li,
  #experience article a,#experience summary i,#archive nav,details a){border-color:var(--rule)}
+.winter #experience summary i{border-color:var(--gold)}
 .winter #experience summary:is(:hover,:focus-visible) i,
 .winter #experience details[open] i{color:white}
 .winter #ai .architecture-flow li::after,.winter .available::before{background:var(--gold)}
@@ -86,10 +87,7 @@ main header nav{margin-left:auto}
   .winter main::before{background:linear-gradient(#edf6fff2,#edf6ffd9 32%,#edf6ff40 48%,#edf6fffa 66%),url(/portfolio/photos/peru-winter.webp) center 47%/cover}
   .winter main .portfolio-paths{background:linear-gradient(#eef6ffbd,#eef6ffed 12%)}
 }
-</style>
-<link rel="stylesheet" href="/season.css">
-<script src="/season.js"></script>
-<style>
+
 #page-top #season{width:58px;height:30px;padding:0 8px}
 #page-top #season::before{inset:-7px 0}
 #page-top #season svg{width:14px;height:14px}

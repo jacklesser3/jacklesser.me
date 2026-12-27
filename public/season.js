@@ -26,7 +26,7 @@
    button.title=light?'Switch to dark mode':'Switch to light mode'
 
  }
- try{apply(localStorage.getItem('portfolio-theme')==='light')}catch{apply(false)}
+ try{apply(localStorage.getItem('portfolio-theme')!=='dark')}catch{apply(true)}
  // Keep the same constellation as the theme changes. The mountain layer
  // and these particles sit behind the portrait and typography.
  if(home){

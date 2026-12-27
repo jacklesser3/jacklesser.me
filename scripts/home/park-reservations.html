@@ -1,0 +1,63 @@
+<figure id="park-stack" class="stack-diagram" aria-labelledby="park-heading" hidden>
+  <figcaption>
+    <div><small>Park Reservations · February 2026 build</small><h4 id="park-heading">Can four people book Bowie at 10?</h4></div>
+    <div class="wb-switch" role="group" aria-label="Choose a booking scenario">
+      <button type="button" aria-pressed="true" aria-controls="park-free">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg>Available
+      </button>
+      <button type="button" aria-pressed="false" aria-controls="park-busy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Conflict
+      </button>
+    </div>
+  </figcaption>
+  <div aria-live="polite">
+    <div id="park-free">
+      <div class="wb-route">
+        <div class="wb-source">
+          <svg class="wb-wave" viewBox="0 0 100 42" aria-hidden="true"><rect x="8" y="5" width="50" height="34" rx="4"/><path d="M8 15h50M19 2v7m28-7v7M17 23h5m8 0h5m8 0h5M17 31h5m8 0h5m8 0h5"/></svg>
+          <b>Room request</b>A member selects Bowie in Austin for four people, from 10 to 11 a.m.
+        </div>
+        <div class="wb-branches">
+          <div class="wb-line">
+            <div><b>NextAuth</b>Checks that the member is signed in.</div>
+            <div><b>Zod</b>Checks the room, time and guest count on the server.</div>
+          </div>
+          <div class="wb-line">
+            <div><b>Room capacity</b>Bowie seats six. The group of four fits.</div>
+            <div><b>Availability</b>No confirmed or pending booking overlaps the hour.</div>
+          </div>
+        </div>
+        <div class="wb-paper"><span>Sample confirmation</span>Bowie · Austin<br>10:00 – 11:00 a.m.<br>4 guests · 6 seats<br><br>✓ Confirmed</div>
+      </div>
+      <div class="wb-note">I built the calendar with React, TypeScript and Tailwind CSS. The Next.js API applies the room’s approval rules. Prisma saves the reservation and its status in PostgreSQL.</div>
+      <div class="wb-store">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <div><b>Confirmation · Resend</b>For an instant booking, Resend emails the member. They can reschedule or cancel in My Bookings.</div>
+      </div>
+    </div>
+    <div id="park-busy" hidden>
+      <div class="wb-route">
+        <div class="wb-source">
+          <svg class="wb-wave" viewBox="0 0 100 42" aria-hidden="true"><path d="M4 4h80M4 1v6m40-6v6m40-6v6"/><rect x="4" y="11" width="52" height="10" rx="2"/><rect x="30" y="26" width="54" height="10" rx="2"/></svg>
+          <b>Same request</b>Four people still need Bowie from 10 to 11 a.m. Another group has requested part of that hour.
+        </div>
+        <div class="wb-branches">
+          <div class="wb-line">
+            <div><b>Member + form</b>NextAuth and Zod accept the request details.</div>
+            <div><b>Capacity</b>The room still has enough seats.</div>
+          </div>
+          <div class="wb-line">
+            <div><b>Pending request</b>Another booking runs from 10:30 to 11:30 a.m.</div>
+            <div><b>Next.js API</b>The last 30 minutes overlap. Pending bookings count too.</div>
+          </div>
+        </div>
+        <div class="wb-paper"><span>Sample conflict</span>Requested<br>10:00 – 11:00 a.m.<br>Pending<br>10:30 – 11:30 a.m.<br><br>Time unavailable</div>
+      </div>
+      <div class="wb-store">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/></svg>
+        <div><b>Choose another time</b>The server rejects the overlapping request before it creates a second reservation. The member can try a different room or time.</div>
+      </div>
+    </div>
+  </div>
+  <button class="stack-close" type="button">Collapse diagram ↑</button>
+</figure>

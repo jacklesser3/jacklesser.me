@@ -11,19 +11,9 @@
         <video controls playsinline preload="none" poster="/portfolio/videos/park-book.webp" aria-label="How to reserve a room in Park Book" aria-describedby="park-caption" src="/portfolio/videos/park-book.mp4"></video>
         <p id="park-caption">This silent demo follows a sample booking for four people. By December 2026, Park Book had logged 1,230 booking records.</p>
       </details>
-      <details>
-        <summary>How the booking system works</summary>
-        <p>In the walkthrough, a member wants to book Bowie in Austin for four people from 10 to 11 a.m. Here’s how Park Book handles that request.</p>
-        <ol class="architecture-flow" aria-label="Reservation system architecture">
-          <li><strong>Room selection</strong>I built the calendar and booking form with React, TypeScript and Tailwind CSS. Selecting “Reserve your seat” sends the meeting details to the Next.js API.</li>
-          <li><strong>Member and form checks</strong>The server uses NextAuth to check that the member is signed in. Zod checks that the request includes the required details in the expected format.</li>
-          <li><strong>Capacity and availability</strong>Bowie seats six, so the group of four fits. The server checks for overlapping bookings, including requests still awaiting approval. If there’s a conflict, it rejects the request.</li>
-          <li><strong>Booking status and storage</strong>The room’s rules determine whether the booking is confirmed immediately or needs approval. The server uses Prisma to save the reservation and its status in PostgreSQL.</li>
-          <li><strong>Confirmation</strong>For an immediately confirmed booking, Resend sends the confirmation email. The member can find the reservation under My Bookings to reschedule or cancel.</li>
-        </ol>
-        <small>Based on the February 2026 build</small>
-      </details>
+      <button class="stack-toggle" type="button" aria-expanded="false" aria-controls="park-stack">See how it works ↓</button>
     </article>
+    PARK_RESERVATIONS_DIAGRAM
     <article>
       <small>Finite Computer</small>
       <h3>Agent Camp</h3>
@@ -33,18 +23,9 @@
         <p>Each leader chose a task from their own week and stayed at the keyboard while I coached them through it. I wanted them to know how to fix a bad result on their own the following Monday.</p>
         <p>We used Hermes, an AI agent hosted by Finite Computer. I showed leaders how to give it a sample of good work, review its first draft and refine the instructions. Once the process worked, they could save it as a reusable skill.</p>
       </details>
-      <details>
-        <summary>See my current agentic job search</summary>
-        <p>I use the same approach in my own job search. I give the agent my résumé and a few constraints, then leave the daily search and verification to it.</p>
-        <ol class="architecture-flow" aria-label="Job search architecture">
-          <li><strong>Codex schedule</strong>Every weekday at 9 a.m., Codex starts a search for postings added since the last successful check.</li>
-          <li><strong>Firecrawl search</strong>The agent looks for full-time roles across five cities and remote jobs open to U.S. applicants.</li>
-          <li><strong>Résumé matching</strong>The agent compares job requirements with my experience. For example, it can connect an AI training role to my work leading technology adoption at Deloitte.</li>
-          <li><strong>Verification and history</strong>It checks the employer’s careers page or application portal and skips roles in previous alerts or my application log.</li>
-          <li><strong>My shortlist</strong>Only new, verified matches trigger an alert. I see up to eight roles, each with a direct link and a reason it fits. I decide where to apply and handle outreach myself.</li>
-        </ol>
-      </details>
+      <button class="stack-toggle" type="button" aria-expanded="false" aria-controls="camp-stack">See how it works ↓</button>
     </article>
+    AGENT_CAMP_DIAGRAM
   </div>
   <h3 class="ai-heading">AI-assisted content production<i>.</i></h3>
   <div class="ai-uses">

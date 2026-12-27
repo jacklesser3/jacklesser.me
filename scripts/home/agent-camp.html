@@ -1,0 +1,62 @@
+<figure id="camp-stack" class="stack-diagram" aria-labelledby="camp-heading" hidden>
+  <figcaption>
+    <div><small>Agent Camp</small><h4 id="camp-heading">From a weekly task to a reusable skill</h4></div>
+    <div class="wb-switch" role="group" aria-label="Choose an agent workflow">
+      <button type="button" aria-pressed="true" aria-controls="camp-workshop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M12 16v5m-5 0h10m-9-11 3 2 5-5"/></svg>Workshop
+      </button>
+      <button type="button" aria-pressed="false" aria-controls="camp-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Job search
+      </button>
+    </div>
+  </figcaption>
+  <div aria-live="polite">
+    <div id="camp-workshop">
+      <div class="wb-route">
+        <div class="wb-source">
+          <svg class="wb-wave" viewBox="0 0 100 42" aria-hidden="true"><rect x="4" y="3" width="55" height="32" rx="3"/><path d="M1 39h62M12 13l6 5-6 5m12 0h12"/></svg>
+          <b>Pick a real task</b>Each leader chooses something they do every week. I coach while they stay at the keyboard.
+        </div>
+        <div class="wb-branches">
+          <div class="wb-line">
+            <div><b>Example</b>The leader brings a sample of work they trust.</div>
+            <div><b>Instructions</b>We describe the audience, format and details to keep.</div>
+          </div>
+          <div class="wb-line">
+            <div><b>Hermes</b>The agent, hosted by Finite Computer, drafts a first version.</div>
+            <div><b>Human review</b>The leader compares it with the example and revises the instructions.</div>
+          </div>
+        </div>
+        <div class="wb-paper"><span>Example skill</span>Weekly update<br><br>Summarize decisions.<br>List action items.<br>Flag missing owners.</div>
+      </div>
+      <div class="wb-store">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3 6m-3 3v-6h6M9 11l3 3 4-5"/></svg>
+        <div><b>Run it again</b>Once the result holds up, the leader saves the instructions as a Hermes skill. My goal is for them to spot and fix a weak draft on their own the following Monday.</div>
+      </div>
+    </div>
+    <div id="camp-search" hidden>
+      <div class="wb-route">
+        <div class="wb-source">
+          <svg class="wb-wave" viewBox="0 0 100 42" aria-hidden="true"><circle cx="26" cy="21" r="18"/><path d="M26 8v13l10 5M54 10h28M54 21h21M54 32h14"/></svg>
+          <b>Codex schedule</b>At 9 a.m. each weekday, my agent looks for roles posted since the last successful check.
+        </div>
+        <div class="wb-branches">
+          <div class="wb-line">
+            <div><b>Firecrawl</b>Finds full-time roles in five cities and remote jobs open to U.S. applicants.</div>
+            <div><b>Listing check</b>The agent checks each opening on the employer’s site or application portal.</div>
+          </div>
+          <div class="wb-line">
+            <div><b>Résumé match</b>Codex compares requirements with my experience.</div>
+            <div><b>History check</b>It skips roles in earlier alerts and my application log.</div>
+          </div>
+        </div>
+        <div class="wb-paper"><span>Example match</span>AI training lead<br><br>Relevant work<br>Technology adoption at Deloitte<br><br>Verified opening</div>
+      </div>
+      <div class="wb-store">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 6 2 2 4-4m-6 9 2 2 4-4m-6 9 2 2 4-4M11 6h10M11 13h10M11 20h10"/></svg>
+        <div><b>My shortlist</b>I use the same review process in my own job search. I get up to eight new, verified matches with links and reasons. I decide where to apply and handle outreach myself.</div>
+      </div>
+    </div>
+  </div>
+  <button class="stack-close" type="button">Collapse diagram ↑</button>
+</figure>

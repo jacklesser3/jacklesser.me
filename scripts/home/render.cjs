@@ -49,6 +49,8 @@ ${[0,2,1].map((i,position)=>{
 <section class="caption">Live experiences and moments I’ve captured.<button onclick="openArchive()">Browse all ${photos.length} photographs　→</button></section>
 ${read(__dirname+'/places.html')}
 ${read(__dirname+'/ai.html')
+  .replace('PARK_RESERVATIONS_DIAGRAM',read(__dirname+'/park-reservations.html'))
+  .replace('AGENT_CAMP_DIAGRAM',read(__dirname+'/agent-camp.html'))
   .replace('MEDIA_ENGINE_DIAGRAM',read(__dirname+'/media-engine.html'))
   .replace('WRITERS_BLOCK_DIAGRAM',read(__dirname+'/writers-block.html'))
   .replace('STACK_DIAGRAMS',read(__dirname+'/stack-diagrams.html'))}

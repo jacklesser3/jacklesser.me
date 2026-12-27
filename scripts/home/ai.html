@@ -121,18 +121,9 @@
         <h3>Writer’s Block</h3>
         <p>How do you get to the second sentence if you keep rewriting the first? I built a typewriter that lets me talk through an idea or write it down. When I try to delete a word, it flashes red and waits for me in my second draft. If it looks like a typo, I get spelling suggestions first.</p>
         <a class="studio-link" href="/writersblock/">Try Writer’s Block ↗</a>
-        <details>
-          <summary>How speech becomes a first draft</summary>
-          <p>I wanted to see words as I spoke, even if I paused halfway through a sentence. I split the work between three models that run in the browser.</p>
-          <ol class="architecture-flow" aria-label="Dictation architecture">
-            <li><strong>Live text · Vosk</strong>An AudioWorklet captures short pieces of speech. Vosk puts its first guess on the page in lighter ink.</li>
-            <li><strong>Transcription · Whisper</strong>Whisper listens to a longer stretch of the recording to refine the wording and punctuation. If I’ve already edited a passage, the app leaves my changes alone.</li>
-            <li><strong>Paragraphs · MiniLM</strong>The app compares each sentence with the ideas in nearby sentences. It starts a paragraph when the subject appears to change. I can pause to think without automatically starting a new one.</li>
-            <li><strong>Notebook · Browser storage</strong>My drafts and review marks stay in the browser. I can export a text file to take a draft with me.</li>
-          </ol>
-          <a href="https://github.com/jacklesser3/writers-block">Explore the code and architecture on GitHub ↗</a>
-        </details>
+        <a class="wb-jump" href="#wb-stack">See how it works ↓</a>
       </article>
     </div>
+    WRITERS_BLOCK_DIAGRAM
   </details>
 </section>

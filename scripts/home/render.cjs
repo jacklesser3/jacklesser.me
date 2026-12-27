@@ -48,7 +48,7 @@ ${[0,2,1].map((i,position)=>{
 }).join('')}</div>
 <section class="caption">Live experiences and moments I’ve captured.<button onclick="openArchive()">Browse all ${photos.length} photographs　→</button></section>
 ${read(__dirname+'/places.html')}
-${read(__dirname+'/ai.html')}
+${read(__dirname+'/ai.html').replace('WRITERS_BLOCK_DIAGRAM',read(__dirname+'/writers-block.html'))}
 ${read(__dirname+'/experience.html')}
 ${read(__dirname+'/ending.html')}
 <section class="intro" id="approach" tabindex="-1"><article><figure class="cinema"><img loading="lazy" data-index="0" src="/portfolio/photos/gfts-dinner.webp" alt="Guests gathering under warm lights at the Global Freedom Tech Summit dinner"><video muted playsinline loop preload="none" poster="/reel/soul.jpg" data-index="1" src="/reel/soul.mp4"></video><video muted playsinline loop preload="none" poster="/reel/time.jpg" data-index="2" src="/reel/time.mp4"></video></figure><small>Vibes Architecture</small><h2>It starts with<br>how it feels<i>.</i></h2>

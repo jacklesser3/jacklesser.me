@@ -1,7 +1,7 @@
 // Preserve both extensionless URLs and existing .html URLs on GitHub Pages.
 // Next's export also creates route directories for RSC payloads; an index
 // document prevents those directories from masking their sibling HTML pages.
-import { readdir, copyFile, mkdir } from "node:fs/promises";
+import { readdir, copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 async function visit(dir, route = "") {
@@ -19,3 +19,23 @@ await visit("src/app");
 
 // The cinematic homepage is a standalone document with its own motion and audio.
 await import("./home/render.cjs");
+
+// Standalone HTML bypasses the Next layout. Cover the final export, including
+// new nested pages, while preserving the layout and homepage integrations.
+const measurementId = "G-WZ5S3RRH03";
+const analytics = `<script async src="https://www.googletagmanager.com/gtag/js?id=${measurementId}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', '${measurementId}');
+</script>`;
+
+for (const file of await readdir("out", { recursive: true })) {
+  if (!/\.html?$/i.test(file)) continue;
+  const destination = path.join("out", file);
+  const html = await readFile(destination, "utf8");
+  if (html.includes(measurementId)) continue;
+  if (!/<\/head>/i.test(html)) throw new Error(`Missing head in ${file}`);
+  await writeFile(destination, html.replace(/<\/head>/i, analytics + "\n</head>"));
+}

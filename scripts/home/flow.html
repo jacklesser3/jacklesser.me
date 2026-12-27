@@ -17,6 +17,11 @@ main header nav{gap:clamp(14px,2vw,36px)}
 #ai .ai-projects h3,#ai .ai-heading{font:clamp(32px,3.1vw,60px)/1.08 B}
 #ai .ai-projects h3{margin-top:12px}
 #ai details video{display:block;width:100%;aspect-ratio:16/9;margin-top:10px}
+#ai .architecture-flow{list-style:none;margin:20px 0 0;padding:0;color:#d0d9e2;font:clamp(16px,1.14vw,22px)/1.5 D}
+#ai .architecture-flow li{position:relative;padding:0 0 20px 28px}
+#ai .architecture-flow li:not(:last-child)::before{content:"";position:absolute;left:5px;top:12px;height:100%;border-left:1px solid #efc58377}
+#ai .architecture-flow li::after{content:"";position:absolute;left:1px;top:8px;width:9px;height:9px;border-radius:50%;background:#efc583}
+#ai .architecture-flow strong{display:block;color:#efc583;font:inherit;margin-bottom:3px}
 #ai .ai-projects details p{font:clamp(16px,1.14vw,22px)/1.5 D;margin:10px 0}
 #ai .ai-heading{margin:clamp(28px,4vw,68px) 0 24px}
 #ai h4{font:clamp(25px,2.1vw,38px)/1.12 B}
@@ -24,7 +29,16 @@ main header nav{gap:clamp(14px,2vw,36px)}
 #ai .ai-uses p,#experience .tools{font:clamp(16px,1.14vw,22px)/1.5 D}
 #ai .ai-uses a,#ai details{margin-top:auto}
 #ai summary,#ai .ai-uses a{color:#efc583;cursor:pointer;font:16px/1.45 D;padding:8px 0}
-#ai details img{aspect-ratio:auto;margin-top:10px}
+#ai .thumbnail-examples{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:12px 0 0}
+#ai .thumbnail-examples figure{margin:0;padding:0;min-width:0}
+#ai .thumbnail-examples figcaption{color:#efc583;font:14px/1.5 D;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+#ai .thumbnail-examples button{display:block;width:100%;cursor:zoom-in}
+#ai .thumbnail-examples img,#thumbnail-viewer img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+#thumbnail-viewer{margin:auto;padding:0;width:min(92vw,1280px);max-width:none;border:0;color:#fff;background:transparent}
+#thumbnail-viewer::backdrop{background:#071426ed}
+#thumbnail-viewer form{text-align:right}
+#thumbnail-viewer button{color:#efc583;font:18px D;min-height:44px}
+#thumbnail-viewer img{max-height:76vh;cursor:zoom-out}
 #ai .ai-uses:has(details[open]) article{display:block}
 #experience .tools{margin:32px 0 0;max-width:none}
 #experience .tools b,.chapter p.outcome{color:#efc583}

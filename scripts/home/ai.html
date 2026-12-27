@@ -13,26 +13,36 @@
       </details>
       <details>
         <summary>How the booking system works</summary>
-        <p>I built the calendar and forms with React, TypeScript and Tailwind CSS. When a member selects “Reserve your seat,” the Next.js server checks their session with NextAuth and validates the form with Zod.</p>
-        <p>For the four-person meeting in the demo, the server checks that Bowie seats at least four and that no confirmed or pending booking overlaps the requested hour.</p>
-        <p>Prisma saves the booking in PostgreSQL. The room’s rules determine whether it needs approval. Resend handles confirmation emails.</p>
+        <p>In the walkthrough, a member wants to book Bowie in Austin for four people from 10 to 11 a.m. Here’s how Park Book handles that request.</p>
+        <ol class="architecture-flow" aria-label="Reservation system architecture">
+          <li><strong>Room selection</strong>I built the calendar and booking form with React, TypeScript and Tailwind CSS. Selecting “Reserve your seat” sends the meeting details to the Next.js API.</li>
+          <li><strong>Member and form checks</strong>The server uses NextAuth to check that the member is signed in. Zod checks that the request includes the required details in the expected format.</li>
+          <li><strong>Capacity and availability</strong>Bowie seats six, so the group of four fits. The server checks for overlapping bookings, including requests still awaiting approval. If there’s a conflict, it rejects the request.</li>
+          <li><strong>Booking status and storage</strong>The room’s rules determine whether the booking is confirmed immediately or needs approval. The server uses Prisma to save the reservation and its status in PostgreSQL.</li>
+          <li><strong>Confirmation</strong>For an immediately confirmed booking, Resend sends the confirmation email. The member can find the reservation under My Bookings to reschedule or cancel.</li>
+        </ol>
         <small>Based on the February 2026 build</small>
       </details>
     </article>
     <article>
-      <small>Atlas Network</small>
+      <small>Finite Computer</small>
       <h3>Agent Camp</h3>
-      <p>I worked with Atlas Network to lead a two-day, hands-on AI workshop for team leaders. I taught them to automate recurring tasks with AI agents so they could reclaim time in their workday.</p>
+      <p>I work with Finite Computer to facilitate Agent Camp. We partner with nonprofits like Atlas Network to run two-day, hands-on AI workshops. I teach team leaders to automate recurring tasks with AI agents so they can reclaim time in their workday.</p>
       <details>
         <summary>How I coached team leaders</summary>
         <p>Each leader chose a task from their own week and stayed at the keyboard while I coached them through it. I wanted them to know how to fix a bad result on their own the following Monday.</p>
         <p>We used Hermes, an AI agent hosted by Finite Computer. I showed leaders how to give it a sample of good work, review its first draft and refine the instructions. Once the process worked, they could save it as a reusable skill.</p>
       </details>
       <details>
-        <summary>See my Firecrawl job search</summary>
-        <p>I applied the same approach to my own job search. Every weekday at 9 a.m., an agent compares new full-time openings against my résumé. It covers five cities and remote roles open to U.S. applicants.</p>
-        <p>I set it up to use Firecrawl to find openings, then check each listing on the employer’s careers site. It filters out previous alerts and applications I’ve logged and only alerts me when it finds a new, verified match.</p>
-        <p>I get up to eight roles at a time, each with a direct application link and a specific reason it fits my experience. For an AI training role, for example, it might point to my work helping teams adopt new technology at Deloitte. I decide where to apply and handle outreach myself.</p>
+        <summary>See my current agentic job search</summary>
+        <p>I use the same approach in my own job search. I give the agent my résumé and a few constraints, then leave the daily search and verification to it.</p>
+        <ol class="architecture-flow" aria-label="Job search architecture">
+          <li><strong>Codex schedule</strong>Every weekday at 9 a.m., Codex starts a search for postings added since the last successful check.</li>
+          <li><strong>Firecrawl search</strong>The agent looks for full-time roles across five cities and remote jobs open to U.S. applicants.</li>
+          <li><strong>Résumé matching</strong>The agent compares job requirements with my experience. For example, it can connect an AI training role to my work leading technology adoption at Deloitte.</li>
+          <li><strong>Verification and history</strong>It checks the employer’s careers page or application portal and skips roles in previous alerts or my application log.</li>
+          <li><strong>My shortlist</strong>Only new, verified matches trigger an alert. I see up to eight roles, each with a direct link and a reason it fits. I decide where to apply and handle outreach myself.</li>
+        </ol>
       </details>
     </article>
   </div>
@@ -50,8 +60,42 @@
       <h4>Photography &amp; thumbnail design</h4>
       <p>I shoot original photos and use generative AI to design YouTube thumbnails. Producers can quickly compare layouts and choose how to feature each guest.</p>
       <details>
-        <summary>View a guest thumbnail</summary>
-        <img src="/portfolio/videos/tangents-full-stack-energy-thumbnail.webp" alt="Full Stack Energy with Stephen Barbour, a Tangents Weekly guest thumbnail" loading="lazy">
+        <summary>View three thumbnail examples</summary>
+        <div class="thumbnail-examples">
+          <figure>
+            <figcaption>Tangents</figcaption>
+            <button type="button" aria-label="Enlarge Tangents thumbnail" aria-haspopup="dialog"><img src="/portfolio/videos/tangents-full-stack-energy-thumbnail.webp" alt="Full Stack Energy with Stephen Barbour" loading="lazy"></button>
+          </figure>
+          <figure>
+            <figcaption>Imagine IF</figcaption>
+            <button type="button" aria-label="Enlarge Imagine IF thumbnail" aria-haspopup="dialog"><img src="/portfolio/videos/imagine-if-stories-move-money.webp" alt="Stories Move Money with Scott Harrison" loading="lazy"></button>
+          </figure>
+          <figure>
+            <figcaption>Takeover</figcaption>
+            <button type="button" aria-label="Enlarge Takeover thumbnail" aria-haspopup="dialog"><img src="/portfolio/videos/takeover-converging-technologies.webp" alt="Converging Technologies panel with Marty Bent, Andre Neves, Christopher David and Derek Ross" loading="lazy"></button>
+          </figure>
+        </div>
+        <dialog id="thumbnail-viewer" aria-label="Enlarged thumbnail">
+          <form method="dialog"><button type="submit">Close ×</button></form>
+          <img alt="">
+        </dialog>
+        <script>
+        (() => {
+          const viewer = document.getElementById('thumbnail-viewer')
+          const image = viewer.querySelector('img')
+          for (const button of document.querySelectorAll('#ai .thumbnail-examples button')) {
+            button.addEventListener('click', () => {
+              const source = button.querySelector('img')
+              image.src = source.src
+              image.alt = source.alt
+              viewer.showModal()
+            })
+          }
+          viewer.addEventListener('click', event => {
+            if (event.target === viewer || event.target === image) viewer.close()
+          })
+        })()
+        </script>
       </details>
     </article>
     <article>

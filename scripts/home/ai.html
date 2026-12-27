@@ -107,23 +107,35 @@
   <details class="ai-more">
     <summary><span>See more AI projects</span><span>See less</span></summary>
     <div class="ai-projects">
-      <article>
-        <small>Bitcoin Park</small>
+      <article id="media-engine">
+        <small>Timeless</small>
         <h3>Media Engine</h3>
-        <p>I built a prototype that turns a Riverside recording into a five- to seven-minute teleprompter script, an article and social posts. Editors can review the drafts alongside a list of claims to verify and questions the interview left unanswered.</p>
-        <details>
-          <summary>How I turn an interview into a story</summary>
-          <p>I give Claude the transcript, the audience and the facts I’ve confirmed. It suggests an angle, drafts the story and flags gaps in the reporting. If the transcript includes timestamps, it also points editors to clips they can check against the recording before publishing.</p>
+        <p>I keep coming back to the same few podcasts. Each time I hear something different. I built Timeless to turn those observations into essays, videos and a library I can share.</p>
+        <a class="studio-link" href="/timeless/">Explore Timeless ↗</a>
+        <details id="bookshelf">
+          <summary>Case study · The Bookshelf</summary>
+          <video controls playsinline preload="none" poster="/portfolio/bookshelf.jpg" aria-label="The Bookshelf — 35-second tour of three Timeless books and their highlighted passages" width="1080" height="1080" style="display:block;width:100%;height:auto;aspect-ratio:1;margin:16px 0" src="/portfolio/videos/bookshelf.mp4"></video>
+          <script>
+            document.getElementById('bookshelf').addEventListener('toggle', function () {
+              if (!this.open) this.querySelector('video').pause()
+            })
+          </script>
+          <p>Once an essay slips down the newsletter feed, how does anyone find it again? I turned 19 pieces into books you can browse by their spines, pull off the shelf and read.</p>
+          <p>I wrote a Python script to clean up my Substack RSS export, keeping headings and paragraphs while removing subscription prompts. A TypeScript catalog pairs each piece with a cover, dimensions and a link to the original. React handles the reader and Three.js brings the shelf to life in the browser.</p>
+          <a href="/shelf/">Open The Bookshelf ↗</a>
         </details>
+        <button class="stack-toggle" type="button" aria-expanded="false" aria-controls="media-stack">See how it works ↓</button>
       </article>
+      MEDIA_ENGINE_DIAGRAM
       <article>
         <small>Open source</small>
         <h3>Writer’s Block</h3>
         <p>How do you get to the second sentence if you keep rewriting the first? I built a typewriter that lets me talk through an idea or write it down. When I try to delete a word, it flashes red and waits for me in my second draft. If it looks like a typo, I get spelling suggestions first.</p>
         <a class="studio-link" href="/writersblock/">Try Writer’s Block ↗</a>
-        <a class="wb-jump" href="#wb-stack">See how it works ↓</a>
+        <button class="stack-toggle" type="button" aria-expanded="false" aria-controls="wb-stack">See how it works ↓</button>
       </article>
+      WRITERS_BLOCK_DIAGRAM
     </div>
-    WRITERS_BLOCK_DIAGRAM
+    STACK_DIAGRAMS
   </details>
 </section>

@@ -1,0 +1,70 @@
+<figure id="media-stack" class="stack-diagram" aria-labelledby="media-heading" hidden>
+  <figcaption>
+    <div><small>Media Engine</small><h4 id="media-heading">From a podcast to a bookshelf</h4></div>
+    <div class="wb-switch" role="group" aria-label="Choose a Media Engine workflow">
+      <button type="button" aria-pressed="true" aria-controls="media-publish">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-9v14m5-17v20m5-16v12m4-9v6"/></svg>Timeless
+      </button>
+      <button type="button" aria-pressed="false" aria-controls="media-shelf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M4 18V4h4v14zm5 0V2h4v16zm8-13 4 12-4 1-4-12z"/></svg>The Bookshelf
+      </button>
+    </div>
+  </figcaption>
+  <div aria-live="polite">
+    <div id="media-publish">
+      <div class="wb-route">
+        <div class="wb-source">
+          <svg class="wb-wave" viewBox="0 0 136 42" aria-hidden="true"><path d="M2 19v4m6-10v16m6-21v26m6-18v10m6-16v22m6-28v34m6-25v16m6-11v6m6-9v12m6-17v22m6-30v38m6-34v30m6-24v18m6-13v8m6-10v12m6-20v28m6-25v22m6-16v10m6-18v26m6-21v16m6-11v6m6-8v10m6-7v4"/></svg>
+          <b>Podcast + notes</b>I use AI to find passages, then listen back before choosing an idea.
+        </div>
+        <div class="wb-branches">
+          <div class="wb-line">
+            <div><b>My reflection</b>I write an essay and choose moments for short videos.</div>
+            <div><b>Substack + YouTube</b>I publish the essay and video.</div>
+          </div>
+          <div class="wb-line">
+            <div><b>HTML + CSS</b>I lay out thumbnails and reading guides.</div>
+            <div><b>Node.js + Puppeteer</b>Scripts render images and PDFs.</div>
+          </div>
+        </div>
+        <div class="wb-paper stack-output">
+          <img loading="lazy" src="/shelf-covers/naval.jpg" alt="Cover of the Naval Ravikant podcast reflection" width="1024" height="576">
+          <b>Next.js</b>One page brings the conversation, reflection and reading guide together.
+        </div>
+      </div>
+      <div class="wb-store">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l4 4v16H5V2zm8 0v5h5M9 12h6m-6 4h4"/></svg>
+        <div><b>One idea I followed</b>If life is a single-player game, where does that leave the people around us?</div>
+        <a href="/naval-podcast.html">Read my reflection ↗</a>
+      </div>
+    </div>
+    <div id="media-shelf" hidden>
+      <div class="wb-route">
+        <div class="wb-source">
+          <svg class="wb-wave" viewBox="0 0 100 42" aria-hidden="true"><path d="M5 39V5h10v34zm10 0V2h12v37zm12 0V9h8v30zm12-32 12 29-9 3L31 10zM2 40h58M8 12h4m6 17h6"/></svg>
+          <b>Timeless archive</b>I wanted readers to find older pieces after they left the newsletter feed.
+        </div>
+        <div class="wb-branches">
+          <div class="wb-line">
+            <div><b>Python + RSS</b>I extract headings and paragraphs and remove signup prompts.</div>
+            <div><b>React</b>The reader lays out the text on pages you can turn.</div>
+          </div>
+          <div class="wb-line">
+            <div><b>TypeScript</b>A catalog assigns each book a cover, size and source link.</div>
+            <div><b>Three.js</b>Each entry becomes a 3D book you can pull off the shelf.</div>
+          </div>
+        </div>
+        <div class="wb-paper stack-output">
+          <img loading="lazy" src="/portfolio/bookshelf.jpg" alt="Timeless books in the interactive shelf" width="1080" height="1080">
+          <b>The Bookshelf</b>Pick a spine to open the piece and revisit the original source.
+        </div>
+      </div>
+      <div class="wb-store">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+        <div><b>19 pieces in one library</b>The same essay can be read on the shelf or opened on its original page.</div>
+        <a href="/shelf/">Browse the books ↗</a>
+      </div>
+    </div>
+  </div>
+  <button class="stack-close" type="button">Collapse diagram ↑</button>
+</figure>

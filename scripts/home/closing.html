@@ -3,7 +3,9 @@
 #contact h2{font-size:clamp(48px,7.5vw,140px);max-width:13em;text-wrap:balance;text-shadow:0 3px 24px #07122480}
 #contact .mail{padding:15px 26px;background:#efc583;color:#11243a;border-radius:100px}
 
-#contact nav{width:100%;margin-top:7vw;gap:20px;justify-content:space-between}
+#contact nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-items:center;width:100%;margin-top:7vw;gap:20px}
+#contact nav svg{justify-self:start}
+#contact nav a:last-child{justify-self:end}
 #contact nav a{font-size:16px}
 #contact svg{position:static;margin:0;width:166px;height:auto;color:#efc583}
 #contact path{stroke-dasharray:1;stroke-dashoffset:0}
@@ -12,7 +14,12 @@
  body:not(.motionPaused) #contact.signed path{transition:stroke-dashoffset 1.8s ease-in-out}
  #contact.signed path+path{transition-delay:.8s}
 }
-@media(max-width:700px){#contact{padding:76px 5% 28px}#contact nav{display:grid;grid-template-columns:1fr auto;text-align:left;gap:24px 6px}#contact nav a{font-size:14px}#contact svg{grid-column:1/-1;justify-self:center}}
+@media(max-width:700px){
+ #contact{padding:76px 5% 28px}
+ #contact nav{grid-template-columns:1fr;gap:10px}
+ #contact nav svg,#contact nav a:last-child{justify-self:center}
+ #contact nav a{font-size:14px}
+}
 </style>
 <footer id="contact">
  <div class="available">Open to full-time opportunities</div>

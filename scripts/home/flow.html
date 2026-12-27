@@ -25,7 +25,10 @@ main header nav{gap:clamp(14px,2vw,36px)}
 #ai .ai-projects details p{font:clamp(16px,1.14vw,22px)/1.5 D;margin:10px 0}
 #ai .ai-heading{margin:clamp(28px,4vw,68px) 0 24px}
 #ai h4{font:clamp(25px,2.1vw,38px)/1.12 B}
-#ai .ai-uses article{display:flex;flex-direction:column}
+#ai .ai-uses article,#ai .ai-projects article{display:flex;flex-direction:column}
+/* Keep each pair together without pushing the other column down when a panel opens. */
+#ai .ai-projects details{margin-top:0}
+#ai .ai-projects:not(:has(details[open])) details:first-of-type{margin-top:auto}
 #ai .ai-uses p,#experience .tools{font:clamp(16px,1.14vw,22px)/1.5 D}
 #ai .ai-uses a,#ai details{margin-top:auto}
 #ai summary,#ai .ai-uses a{color:#efc583;cursor:pointer;font:16px/1.45 D;padding:8px 0}

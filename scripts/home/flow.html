@@ -39,6 +39,10 @@ main header nav{gap:clamp(14px,2vw,36px)}
 #thumbnail-viewer form{text-align:right}
 #thumbnail-viewer button{color:#efc583;font:18px D;min-height:44px}
 #thumbnail-viewer img{max-height:76vh;cursor:zoom-out}
+#ai .ai-more{margin-top:24px}
+#ai .ai-more>summary{width:fit-content;margin:0 auto 16px}
+#ai .ai-more:not([open])>summary span:last-child,
+#ai .ai-more[open]>summary span:first-child{display:none}
 #ai .ai-uses:has(details[open]) article{display:block}
 #experience .tools{margin:32px 0 0;max-width:none}
 #experience .tools b,.chapter p.outcome{color:#efc583}

@@ -51,6 +51,35 @@
  #experience dd{font-size:14px;margin:0}
  #experience dd b{margin:0 0 4px;font-size:15px}
 }
+
+#experience ol{position:relative;margin:24px 0}
+#experience ol:before{content:"";position:absolute;inset:0 auto 0 16px;width:1px;background:linear-gradient(transparent,#efc58388 15% 85%,transparent)}
+#experience ol li{border:0;position:relative;transition:opacity .25s}
+#experience ol li+li:before{content:"";position:absolute;inset:0 0 auto 54px;height:1px;background:linear-gradient(#efc58340,#efc58340)}
+#experience ol summary,#experience ol li.education{display:grid;grid-template-columns:18% 29% 1fr 44px;gap:2.5%;padding:30px 6px 30px 54px;align-items:center;position:relative}
+#experience ol small{font:14px/1.4 D;letter-spacing:0;text-transform:none}
+#experience .position{font:16px/1.4 D}
+#experience .position strong{display:block;font:clamp(28px,2.45vw,48px)/1.1 B;margin-bottom:6px}
+#experience .scope{font:16px/1.5 D;opacity:.8;text-wrap:pretty}
+#experience .mark{position:absolute;top:50%;left:16px;transform:translate(-50%,-50%);background:#acb5be;border-radius:50%;width:9px;height:9px;display:grid;place-content:center}
+#experience li:first-child .mark{background:var(--gold)}
+#experience .mark em{display:flex;align-items:center;justify-content:center;background:white;color:#102139;font:bold 18px Arial;width:32px;height:32px;border-radius:100%;transform:scale(0);transition:transform .23s}
+#experience li:first-child em{background:#f7931a;color:white}
+#experience li:is(:hover,:focus-within) em,#experience details[open] em{transform:scale(1)}
+#experience ol dl{margin-left:54px}
+@media(hover:hover){
+#experience ol:has(li:hover) li:not(:hover){opacity:.58}
+#experience li:hover{background:radial-gradient(440px circle at var(--x) var(--y),#efc58313,transparent)}
+}
+@media(max-width:950px){
+#experience ol summary,#experience ol li.education{grid-template-columns:1fr;gap:8px;padding:24px 0 24px 46px}
+#experience .position{padding-right:48px}
+#experience ol summary i{position:absolute;right:0;top:45px}
+#experience ol dl{margin-left:46px}
+#experience .mark{top:36px}
+}
+@media(hover:none){#experience .mark em{transform:scale(.85)}}
+@media(prefers-reduced-motion:reduce){#experience .mark em,#experience ol li{transition:none}}
 </style>
 <section id="experience" aria-labelledby="journey-heading">
  <article>
@@ -80,11 +109,9 @@
   </svg>
  </article>
  <ol>
-  <li><details id="bitcoin-park-results" open>
+  <li><details id="bitcoin-park-results">
    <summary>
-    <span class="employer"><small>Apr 2025 – Present</small><strong>Bitcoin Park</strong></span>
-    <span class="role"><b>General Manager · Operations Lead &amp; Chief of Staff</b>
-     <span>I run Austin operations, produce summits, build campaigns, and lead editorial for Tangents Daily. I also used AI to build a member reservation tool for Bitcoin Park.</span></span>
+    <span class="mark" aria-hidden="true"><em>₿</em></span><small>Apr 2025 – Present</small><span class="position"><strong>Bitcoin Park</strong>General Manager · Operations Lead &amp; Chief of Staff</span><span class="scope">I run Austin operations, produce summits, build campaigns, and lead editorial for Tangents Daily. I also used AI to build a member reservation tool for Bitcoin Park.</span>
     <i aria-hidden="true"></i>
    </summary>
    <dl>
@@ -95,9 +122,7 @@
   </details></li>
   <li><details>
    <summary>
-    <span class="employer"><small>Jul 2021 – Apr 2025</small><strong>Deloitte</strong></span>
-    <span class="role"><b>Human Capital Analyst → Consultant</b>
-     <span>I led training for technology rollouts and helped global teams redesign HR processes.</span></span>
+    <span class="mark" aria-hidden="true"><em>D<span style="color:#86bc25">.</span></em></span><small>Jul 2021 – Apr 2025</small><span class="position"><strong>Deloitte</strong>Human Capital Analyst → Consultant</span><span class="scope">I led training for technology rollouts and helped global teams redesign HR processes.</span>
     <i aria-hidden="true"></i>
    </summary>
    <dl>
@@ -107,8 +132,7 @@
    </dl>
   </details></li>
   <li class="education">
-   <span class="employer"><small>2017 – 2021</small><strong>Indiana University</strong></span>
-   <span class="role"><b>Kelley School of Business</b><span>Bachelor’s degree in Marketing and Digital Media</span></span>
+   <span class="mark" aria-hidden="true"><em><img src="/iu.ico" alt="" width="20" height="20" style="width:20px;height:20px;object-fit:contain;position:static;display:block;border-radius:2px"></em></span><small>Education</small><span class="position"><strong>Indiana University</strong>Kelley School of Business</span><span class="scope">Bachelor’s degree in Marketing and Digital Media · 2017–2021</span>
   </li>
  </ol>
 <p class="tools"><b>Tools</b> &nbsp; Riverside · Restream · Adobe Lightroom · Affinity · Canva · Asana · Codex · Claude Code · Hermes</p>
@@ -116,6 +140,11 @@
 
 <script>
 {
+ document.querySelectorAll('#experience ol li').forEach(item=>item.onpointermove=e=>{
+ const box=item.getBoundingClientRect()
+ item.style.setProperty('--x', e.clientX-box.left+'px')
+ item.style.setProperty('--y', e.clientY-box.top+'px')
+ })
  const resultsLinks = document.querySelectorAll('main a[href="#experience"]');
  const results = document.getElementById('bitcoin-park-results');
  function revealResults() { results.open = true; }

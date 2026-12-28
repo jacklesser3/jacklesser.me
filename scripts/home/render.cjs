@@ -98,6 +98,16 @@ s=s.replaceAll('Bitcoin Takeover','Takeover')
 const tags = read('out/index.html').match(/<meta (?:property|name)="(?:og:|twitter:|description|robots)[^>]*>|<link rel="(?:canonical|icon|apple-touch-icon)"[^>]*>/g)
 s=s.replace('</head>', tags.join('\n')+'</head>')
 
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Jack Lesser",
+  url: "https://jacklesser.me/",
+  description: "I help organizations build their brands through content and live events.",
+  sameAs: Array.from(socialRow[1].matchAll(/href="(https:\/\/[^"]+)"/g), match => match[1]),
+}
+s=s.replace('</head>', '<script type="application/ld+json">'+JSON.stringify(person).replace(/</g, '\\u003c')+'</script></head>')
+
 const siteHead = `
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZ5S3RRH03"></script>
 <script>

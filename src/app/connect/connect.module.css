@@ -67,7 +67,7 @@
 }
 
 .footer { flex-wrap: wrap; row-gap: 4px; }
-.socialRow { flex: 0 0 100%; display: flex; justify-content: space-evenly; }
+.socialRow { min-width: 0; flex: 0 0 100%; display: flex; justify-content: space-evenly; }
 .socialRow a { display: grid; place-items: center; width: 44px; height: 44px; font-size: 23px; }
 .socialRow svg { width: 20px; height: 20px; }
 .socialRow a:hover { color: #205782; text-decoration: none; background: #1935530c; border-radius: 50%; }

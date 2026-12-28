@@ -156,3 +156,14 @@
   .shelf-stage > header div a { min-height: 32px }
   .shelf-stage > header { height: 74px }
 }
+
+/* Leave the volume controls unobstructed. Scroll away with the shelf. */
+body:has(.shelf-library) #season.reading-theme {
+  position: absolute;
+  top: calc(clamp(74px,14svh,126px) + 12px);
+  right: 5%;
+  bottom: auto;
+}
+@media(max-width:540px) {
+  body:has(.shelf-library) #season.reading-theme { top: 86px }
+}

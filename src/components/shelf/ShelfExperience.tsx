@@ -94,7 +94,7 @@ export default function ShelfExperience() {
         />
       </div>
       <section id="shelf-volumes" tabIndex={-1} className="shelf-index">
-        <Link href="/" className="mb-4 inline-flex min-h-11 items-center text-inherit underline motion-safe:hidden">← jacklesser.me</Link>
+        <a href="/" className="mb-4 inline-flex min-h-11 items-center text-inherit underline motion-safe:hidden">← jacklesser.me</a>
         <h1 className="text-4xl motion-safe:hidden">The Shelf</h1>
         <div className="shelf-index-heading">
           <h2>Volume index<span>.</span></h2>

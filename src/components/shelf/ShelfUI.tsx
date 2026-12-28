@@ -93,7 +93,7 @@ export function ShelfUI({
   return (
     <div className="shelf-ui shelf-stage" data-mode={mode}>
       <header>
-        {browsing ? <Link className="shelf-brand" href="/">Jack Lesser<span>.</span></Link> :
+        {browsing ? <a className="shelf-brand" href="/">Jack Lesser<span>.</span></a> :
           <button ref={closeButton} onClick={onClose}>← Back to shelf</button>}
         <h1>The Shelf<span>.</span></h1>
         <div><Link href="/timeless">Timeless</Link><a href="#shelf-volumes">Index ↓</a></div>

@@ -4,10 +4,6 @@
   const links = document.querySelectorAll('#ai nav a')
   function selectProject() {
     const hash = location.hash
-    if (hash === '#camp-stack') {
-      location.replace('/#agent-camp')
-      return
-    }
     const target = ['#media-engine','#bookshelf'].includes(hash) ? '#media-stack' : hash
     const selected = [...links].find(link => link.hash === target) || links[0]
     for (const link of links) {

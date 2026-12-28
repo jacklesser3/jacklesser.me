@@ -11,13 +11,13 @@
         <a href="/architecture/#park-stack" target="_blank" rel="noopener" aria-label="View Park Reservations architecture in a new tab">View architecture ↗</a>
       </div>
     </article>
-    <article>
-      <small>Tangents</small>
-      <h3>Content Production</h3>
-      <p class="impact">From news research to published clips</p>
-      <p>I built a news scanner for Tangents Daily. For the weekly show, I use AI to find interview highlights and design thumbnails. I check each clip against the recording.</p>
+    <article id="agent-camp">
+      <small>Finite Computer · Workshop coaching</small>
+      <h3>Agent Camp</h3>
+      <p class="impact">15 participants in a two-day workshop</p>
+      <p>I coached nonprofit leaders at Agent Camp, helping them turn recurring tasks into reusable AI skills and check the results on their own.</p>
       <div class="project-links">
-        <a href="/architecture/#content-stack" target="_blank" rel="noopener">Explore the workflow ↗</a>
+        <a href="/architecture/#camp-stack" target="_blank" rel="noopener">See how I coached participants ↗</a>
       </div>
     </article>
     <article>
@@ -41,16 +41,10 @@
       </div>
     </article>
   </div>
-  <article id="agent-camp">
-    <small>Team training · Finite Computer</small>
-    <h3>Agent Camp</h3>
-    <p>I helped coach 15 participants at Agent Camp, a two-day workshop with Finite Computer. Each participant brought a recurring task. I helped them turn it into a reusable Hermes skill, check the results and revise the instructions.</p>
-  </article>
 </section>
 <script>
   function forwardCaseStudy() {
-    if (location.hash === '#camp-stack') location.replace('/#agent-camp')
-    if (['#park-stack','#content-stack','#media-stack','#wb-stack','#media-engine','#bookshelf'].includes(location.hash))
+    if (['#camp-stack','#park-stack','#content-stack','#media-stack','#wb-stack','#media-engine','#bookshelf'].includes(location.hash))
       location.replace('/architecture/' + location.hash)
   }
   forwardCaseStudy()

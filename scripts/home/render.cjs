@@ -31,12 +31,27 @@ dialog{background:#10243b;color:white;border:0;padding:20px;margin:auto;width:mi
 <section class="line" id="projects"><h2>Selected work<i>.</i></h2><p>I produce live events and create campaign assets before, during, and after each one, from launch copy and newsletters to live coverage and recap videos.</p></section>
 ${[0,2,1].map((i,position)=>{
  const name=['Imagine IF','Bitcoin Park','Tangents'][i]
- const [v,...more]=vid[name]
+ const [, ...more]=vid[name]
  const {location,headline,body,roles,credit,poster}=chapters[i]
  return `<section class="project chapter" id="chapter-${i+1}">
  <article><small>0${position+1}　 /　 ${location}</small><h3>${name}<i>.</i></h3>
  <p>${headline}</p><button class="behind" aria-expanded="false" aria-controls="story-${i}">${i === 2 ? "Production process &amp; results" : "My role &amp; results"} <i>＋</i></button></article>
- <figure><a class="play screen" href="https://youtu.be/${v.id}" aria-label="Play ${v.title} on YouTube, ${v.duration}">${i===1?'<img class="panel" src="/portfolio/videos/YRZhk4Fbhrc.webp" alt="">':'<video muted loop playsinline aria-hidden="true" preload="none" poster="/reel/'+(i?'haley':'opening')+'-preview.jpg" data-clip="/reel/'+(i?'haley':'opening')+'-preview.mp4"></video>'}<b><i aria-hidden="true"></i><em>${i?v.title:'The Future Is Imagined'}</em><small>${v.duration}</small></b></a><figcaption>${i?v.subtitle:'Day 1 opening film · Cultivator'}</figcaption></figure>
+ <figure class="deck" aria-label="${name} videos" aria-roledescription="carousel">
+  <div class="cards">${vid[name].map((item,j)=>{
+    const title = !i && !j ? 'The Future Is Imagined' : item.title
+    const caption = !i && !j ? 'Day 1 opening film · Cultivator' : item.subtitle
+    const clip = !j && i!==1 ? (i?'haley-preview':'opening-preview') : item.id
+    return `<a class="play screen" draggable="false" data-offset="${j}" data-caption="${caption}" href="https://youtu.be/${item.id}" aria-label="Play ${title} on YouTube, ${item.duration}">
+      <video muted loop playsinline aria-hidden="true" preload="none" poster="/reel/${clip}.jpg" data-clip="/reel/${clip}.mp4"></video>
+      <b><i aria-hidden="true"></i><em>${title}</em><small>${item.duration}</small></b></a>`
+  }).join('')}</div>
+  <div class="transport">
+    <div class="track">${vid[name].map(item=>`<button type="button" aria-label="Show ${item.title}" title="${item.title}"></button>`).join('')}</div>
+    <span></span>
+    <button type="button" class="pause"></button>
+  </div>
+  <figcaption>${i?vid[name][0].subtitle:'Day 1 opening film · Cultivator'}</figcaption>
+ </figure>
  <div class="story" id="story-${i}" hidden><img src="${poster}" loading="lazy" alt="${i === 2 ? 'Tangents Weekly thumbnail for Full Stack Energy with Stephen Barbour' : ''}">
  <article><small>My role</small><p>${body}</p><p class="outcome">${chapters[i].outcome}</p><label>${roles}</label><p class="by">${credit}</p>${i === 2 ? '<p>I built a news scanner for Tangents Daily that screens feeds for relevant stories and flags repeat coverage. A second workflow turns selected sources into drafts and a newsletter preview. The editor verifies the facts and publishes.</p>' : ''}<a href="https://www.youtube.com/${['playlist?list=PLLwxDBDGP_Js','@BitcoinPark/videos','@tangents_d/videos'][i]}">Watch the ${i?'channel':'summit'} ↗</a><details><summary>More from ${name}</summary>${more.map(x=>'<a href="https://youtu.be/'+x.id+'">'+x.title+' ↗<br><label>'+x.subtitle+' · '+x.duration+'</label></a>').join('')}</details></article></div></section>`
 }).join('')}
@@ -126,7 +141,7 @@ try {
  `
 s=s.replace('</head>',siteHead+'</head>')
 for(const photo of photos) fs.accessSync('out'+photo.src)
-fs.writeFileSync('out/index.html',s+read(__dirname+'/flow.html')+read(__dirname+'/season.html')+'</body></html>')
+fs.writeFileSync('out/index.html',s+read(__dirname+'/flow.html')+read(__dirname+'/season.html')+read(__dirname+'/deck.html')+'</body></html>')
 
 const architecture = read(__dirname+'/architecture.html')
   .replace('ARCHITECTURE_HEAD',siteHead + read(__dirname+'/architecture-style.html')

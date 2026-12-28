@@ -97,7 +97,7 @@ body .screen b i{width:34px;height:34px}
   const paused=document.hidden||reduce.matches||document.body.classList.contains('motionPaused')||document.querySelector('dialog[open]')
   for(const card of screens){
    const clip=card.querySelector('video')
-   if(paused||!visible.has(card)){
+   if(paused||!visible.has(card)||(card.hasAttribute('data-offset')&&card.dataset.offset!=='0')){
     clearTimeout(timers.get(card));timers.delete(card)
     clip?.pause()
     if(!clip||reduce.matches||!visible.has(card))card.classList.remove('running')
@@ -117,6 +117,7 @@ body .screen b i{width:34px;height:34px}
   update()
  },{threshold:[0,.4]})
  screens.forEach(card=>io.observe(card))
+ document.addEventListener('deckchange',update)
  const observer=new MutationObserver(update)
  observer.observe(document.body,{attributes:true,attributeFilter:['class']})
  document.querySelectorAll('dialog').forEach(d=>observer.observe(d,{attributes:true,attributeFilter:['open']}))

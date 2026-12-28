@@ -1,0 +1,152 @@
+<style>
+.chapter .deck div{padding:0}
+.chapter .deck .transport span{padding:0;border:0}
+.chapter .deck .screen small{white-space:nowrap;flex:none}
+.chapter .deck .cards{display:block}
+
+.chapter .deck{min-width:0;--accent:var(--gold,#efca91);container-type:inline-size}
+.deck .cards{position:relative;perspective:950px;aspect-ratio:2;touch-action:pan-y pinch-zoom;user-select:none}
+.chapter .cards .screen{
+ position:absolute;inset:0 6%;width:88%;margin:0;border-radius:14px;
+ box-shadow:0 12px 24px -12px #00102991;
+ transition:transform .62s cubic-bezier(.2,.8,.18,1),filter .55s,opacity .45s;
+ transform:scale(.72);opacity:0;pointer-events:none
+}
+.deck .cards .screen[data-offset="0"]{transform:translateX(var(--drag,0px));opacity:1;pointer-events:auto;z-index:3}
+.deck .cards .screen:is([data-offset="-1"],[data-offset="1"]){
+ opacity:1;z-index:2;pointer-events:auto;filter:brightness(.62);
+ transform:translateX(calc(var(--side)*12%)) scale(.89) rotateY(calc(var(--side)*-18deg))
+}
+.deck [data-offset="-1"]{--side:-1}
+.deck [data-offset="1"]{--side:1}
+.deck .cards .screen:not([data-offset="0"]) b{opacity:0}
+.chapter .deck .screen b{transition:opacity .3s;font-size:clamp(16px,4cqw,30px);line-height:1.06}
+.deck .transport,.deck .track{display:flex;align-items:center;gap:8px}
+.deck .transport{margin:18px 6% 0;color:var(--accent)}
+.deck .transport button{background:none;border:0;color:inherit;padding:0;cursor:pointer;height:44px}
+.deck .transport>button{width:44px;font:24px D;border:1px solid currentColor;border-radius:50%}
+.deck .transport>button:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.deck .transport .pause{font:16px D;border:0;width:32px}
+.deck .transport span{font:14px D;font-variant-numeric:tabular-nums;white-space:nowrap}
+.deck .track{flex:1;gap:0}
+.deck .track button{flex:1;position:relative;transition:flex .45s}
+.deck .track button[aria-current=true]{flex:2.2}
+.deck .track button:before,.deck .track button:after{content:"";position:absolute;inset:20px 2px;background:currentColor;border-radius:4px;opacity:.26}
+.deck .track button:after{transform:scaleX(0);transform-origin:left;opacity:1}
+.deck .track button[aria-current=true]:after{animation:deckFill 8s linear both;animation-play-state:paused}
+.deck.cycling .track button[aria-current=true]:after{animation-play-state:running}
+.deck.stopped .track button[aria-current=true]:after,.deck .track button:hover:after{animation:none;transform:none}
+@keyframes deckFill{from{transform:scaleX(.05)}to{transform:scaleX(1)}}
+.chapter .deck figcaption{margin:4px 6% 0;min-height:2.6em}
+.deck.dragging .cards .screen{transition:none}
+@container(max-width:440px){
+ .deck .transport{margin:10px 0 0;gap:5px}
+ .deck .transport span{font-size:12px}
+ .chapter .deck .screen b{gap:5px;padding:5px 7px}
+ .chapter .deck .screen b i{width:25px;height:25px}
+}
+@media(max-width:780px){.chapter .deck{margin-top:24px}}
+@media(prefers-reduced-motion:reduce){.deck *{transition:none!important}}
+</style>
+<script>
+(()=>{
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ document.querySelectorAll('.deck').forEach(deck=>{
+  const cards=deck.querySelector('.cards'), slides=[...cards.children], count=slides.length
+  const bars=[...deck.querySelectorAll('.track button')]
+  const pause=deck.querySelector('.pause')
+  const chapter=deck.closest('.chapter')
+  const caption=deck.querySelector('figcaption')
+  let index=0, visible=false, stopped=reduced.matches, start=null, dragged=false
+  function sync(){
+   const run=visible&&!stopped&&!start&&!document.hidden&&!document.body.classList.contains('motionPaused')&&!document.querySelector('dialog[open]')&&!cards.matches(':focus-within')&&!(matchMedia('(hover:hover)').matches&&chapter.matches(':hover'))
+   deck.classList.toggle('cycling',run)
+   deck.classList.toggle('stopped',stopped)
+   pause.textContent=stopped?'▶':'Ⅱ'
+   pause.setAttribute('aria-label',(stopped?'Resume ':'Pause ')+deck.getAttribute('aria-label'))
+  }
+  function show(n,manual=true){
+   if(manual) stopped=true
+   index=(n+count)%count
+   slides.forEach((slide,j)=>{
+    const offset=(j-index+count)%count
+    slide.dataset.offset=offset>count/2?offset-count:offset
+    slide.tabIndex=offset?-1:0
+    slide.setAttribute('aria-hidden',String(offset!==0))
+    bars[j].setAttribute('aria-current',String(!offset))
+   })
+   caption.textContent=slides[index].dataset.caption
+   deck.querySelector('.transport span').textContent=String(index+1).padStart(2,'0')+' / '+String(count).padStart(2,'0')
+   document.dispatchEvent(new Event('deckchange'))
+   sync()
+  }
+  // Check the pointer on each wheel event, including trackpad momentum.
+  let lastWheel=-Infinity, lastSwitch=-Infinity, distance=0, direction=0
+  cards.addEventListener('wheel',e=>{
+   if(e.ctrlKey||e.metaKey||!e.cancelable)return
+   const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('.screen')
+   if(!hit||!cards.contains(hit))return
+   const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY
+   if(!delta)return
+   e.preventDefault()
+   const sign=Math.sign(delta), now=performance.now()
+   const fresh=now-lastWheel>160||sign!==direction
+   if(fresh)distance=0
+   direction=sign
+   lastWheel=now
+   distance+=Math.abs(delta)*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)
+   if(distance>=32&&(fresh||now-lastSwitch>=440)){
+    lastSwitch=now
+    distance=0
+    show(index+sign)
+   }
+  },{passive:false})
+  pause.onclick=()=>{stopped=!stopped;sync()}
+  bars.forEach((bar,j)=>bar.onclick=()=>show(j))
+  deck.addEventListener('animationend',e=>{if(e.animationName==='deckFill'&&!stopped)show(index+1,false)})
+  deck.onkeydown=e=>{
+   if(!['ArrowRight','ArrowLeft'].includes(e.key))return
+   e.preventDefault()
+   show(index+(e.key==='ArrowRight'?1:-1))
+   slides[index].focus({preventScroll:true})
+  }
+  cards.onclick=e=>{
+   const slide=e.target.closest('.screen')
+   if((dragged&&e.detail)||slide!==slides[index])e.preventDefault()
+   if(!dragged&&slide&&slide!==slides[index])show(slides.indexOf(slide))
+   dragged=false
+  }
+  cards.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return
+   dragged=false
+   start=e.clientX
+   e.target.setPointerCapture(e.pointerId)
+   sync()
+  }
+  cards.onpointermove=e=>{
+   if(start===null||!e.isPrimary)return
+   const dx=e.clientX-start
+   if(Math.abs(dx)>7)dragged=true
+   if(!dragged)return
+   deck.classList.add('dragging')
+   cards.style.setProperty('--drag',Math.max(-65,Math.min(65,dx*.42))+'px')
+  }
+  cards.onpointerup=cards.onpointercancel=e=>{
+   if(start===null||!e.isPrimary)return
+   const dx=e.clientX-start
+   start=null
+   deck.classList.remove('dragging')
+   cards.style.removeProperty('--drag')
+   if(e.type==='pointerup'&&Math.abs(dx)>36)show(index-Math.sign(dx))
+   else sync()
+  }
+  for(const event of ['mouseenter','mouseleave','focusin','focusout'])chapter.addEventListener(event,()=>requestAnimationFrame(sync))
+  document.addEventListener('visibilitychange',sync)
+  reduced.addEventListener('change',()=>{stopped=reduced.matches;sync()})
+  new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']})
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']})
+  new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.85;sync()},{threshold:[0,.85]}).observe(deck)
+  show(0,false)
+ })
+})()
+</script>

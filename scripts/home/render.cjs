@@ -2,6 +2,7 @@ const fs=require('fs'),root=process.cwd()+'/src/components/portfolio/',read=f=>f
 // Reuse the rendered links and SVGs from the shared socialLinks component.
 const socialRow = read('out/connect/index.html').match(/<nav[^>]*data-social-row="true"[^>]*>([\s\S]*?)<\/nav>/)
 if (!socialRow) throw new Error("Missing contact page social links")
+const workOrder=[0,2,1], workNames=['Imagine IF','Bitcoin Park','Tangents']
 const chapters=require('./chapters.json')
 const asset=f=>'data:'+({woff2:'font/woff2',jpg:'image/jpeg',webp:'image/webp'}[f.split('.').pop()])+';base64,'+fs.readFileSync(f).toString('base64')
 vid.Tangents.sort((a,b)=>Number(b.id==='Ev57R9u_tps')-Number(a.id==='Ev57R9u_tps'))
@@ -28,9 +29,15 @@ dialog{background:#10243b;color:white;border:0;padding:20px;margin:auto;width:mi
 @media(max-width:700px){section,.project{display:block;margin:0 5%;padding:32px 0}.intro{padding:34px 0;position:relative}.intro article,.intro summary{width:100%}.intro article{padding-bottom:30px}.intro h3,h3{font-size:32px}.intro h3 small{font-size:13px}.intro h2{max-width:70%}svg{position:absolute;width:26%;right:0;top:37px}h2{font-size:44px}.line{padding:30px 0 18px}.line p{margin-top:12px}.gallery{padding:0 5%;grid-template-columns:1fr 1fr;grid-template-rows:32vw 32vw 45vw;gap:2vw}.gallery button:last-child{grid-column:1/3}.caption{padding:15px 0 36px}.caption button{display:block;margin-top:12px}.project{padding:24px 0}.play{margin-top:24px}#about img{width:100%;aspect-ratio:1.5;margin-bottom:24px}footer{padding:32px 0}dialog nav{gap:8px}}
 </style>
 </div>
+<div class="work-scroll"><div class="work-pin">
 <section class="line" id="projects"><h2>Selected work<i>.</i></h2><p>I produce live events and create campaign assets before, during, and after each one, from launch copy and newsletters to live coverage and recap videos.</p></section>
-${[0,2,1].map((i,position)=>{
- const name=['Imagine IF','Bitcoin Park','Tangents'][i]
+<div class="work-strip" role="group" aria-label="Jump to a project">
+ ${workOrder.map((i,j)=>`<a href="#chapter-${i+1}" style="--slot:${j}"><img src="${chapters[i].poster}" loading="lazy" alt=""><span><small>0${j+1}</small> ${workNames[i]} ↘</span></a>`).join('')}
+</div>
+</div></div>
+${read(__dirname+'/work-strip.html')}
+${workOrder.map((i,position)=>{
+ const name=workNames[i]
  const [, ...more]=vid[name]
  const {location,headline,body,roles,credit,poster}=chapters[i]
  return `<section class="project chapter" id="chapter-${i+1}">

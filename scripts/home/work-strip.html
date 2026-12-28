@@ -1,0 +1,53 @@
+<style>
+body .work-scroll,body .work-pin,body .work-strip{display:block;margin:0;padding:0;width:100%;gap:0}
+body .work-strip{display:grid;grid-template-columns:100%;justify-items:center;padding:3svh 0 6svh}
+.work-scroll{position:relative}
+.work-scroll::after{content:"";display:block;height:125svh}
+.work-pin{position:sticky;top:10svh}
+.work-strip{overflow:clip}
+.work-strip a{
+ grid-area:1/1;position:relative;width:min(54vw,85svh);aspect-ratio:16/10;
+ border-radius:12px;overflow:hidden;box-shadow:0 22px 36px -22px #020a17;
+ --d:calc(var(--slot) - var(--position,0));
+ transform:translateX(calc(var(--d)*106%)) perspective(1200px) rotateY(calc(var(--d)*-22deg)) rotateZ(calc(var(--d)*-4deg));
+}
+.work-strip img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.work-strip a span{color:#fff!important;position:absolute;inset:auto 0 0;padding:18% 6% 5%;background:linear-gradient(transparent,#031125eb);font:clamp(28px,3.5vw,68px)/1 B}
+.work-strip small{font:16px D;color:#efca91;margin-right:10px}
+.work-strip a:focus-visible{outline:3px solid #efca91;outline-offset:4px}
+@media(max-width:700px){.work-strip a{width:78vw;aspect-ratio:5/4}.work-pin{top:13svh}}
+@media(prefers-reduced-motion:reduce),(max-height:600px){
+ .work-scroll::after{display:none}
+ .work-pin{position:static}
+ body .work-strip{display:flex;overflow:auto;gap:20px;padding-inline:7%;scroll-snap-type:x mandatory}
+ .work-strip a{transform:none;flex:none;scroll-snap-align:center}
+}
+</style>
+<script>
+(()=>{
+ const zone=document.querySelector('.work-scroll'), pin=zone.firstElementChild
+ const strip=pin.querySelector('.work-strip'), links=[...strip.children]
+ let pending=false
+ function paint(){
+  pending=false
+  const travel=zone.offsetHeight-pin.offsetHeight
+  if(!travel)return
+  const start=parseFloat(getComputedStyle(pin).top)
+  const progress=Math.max(0,Math.min(1,(start-zone.getBoundingClientRect().top)/travel))
+  strip.style.setProperty('--position',progress*(links.length-1))
+ }
+ function schedule(){
+  if(!pending)requestAnimationFrame(paint)
+  pending=true
+ }
+ links.forEach((link,i)=>link.addEventListener('focus',()=>{
+  if(!link.matches(':focus-visible')||getComputedStyle(pin).position!=='sticky')return
+  const travel=zone.offsetHeight-pin.offsetHeight
+  window.scrollBy({top:zone.getBoundingClientRect().top-parseFloat(getComputedStyle(pin).top)+travel*i/(links.length-1),behavior:'instant'})
+ }))
+ addEventListener('scroll',schedule,{passive:true})
+ addEventListener('resize',schedule)
+ new ResizeObserver(schedule).observe(zone)
+ paint()
+})()
+</script>

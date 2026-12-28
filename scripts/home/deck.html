@@ -133,7 +133,8 @@ body:has(#deck-cinema[open]){overflow:hidden}
    if(e.ctrlKey||e.metaKey||!e.cancelable)return
    const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('.screen')
    if(!hit||!cards.contains(hit))return
-   const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY
+   if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return
+   const delta=e.deltaX
    if(!delta)return
    e.preventDefault()
    const sign=Math.sign(delta), now=performance.now()

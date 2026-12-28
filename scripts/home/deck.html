@@ -5,17 +5,17 @@
 .chapter .deck .cards{display:block}
 
 .chapter .deck{min-width:0;--accent:var(--gold,#efca91);container-type:inline-size}
-.deck .cards{position:relative;perspective:950px;aspect-ratio:2;touch-action:pan-y pinch-zoom;user-select:none}
+.deck .cards{position:relative;perspective:1050px;isolation:isolate;aspect-ratio:2;touch-action:pan-y pinch-zoom;user-select:none}
 .chapter .cards .screen{
  position:absolute;inset:0 6%;width:88%;margin:0;border-radius:14px;
  box-shadow:0 12px 24px -12px #00102991;
  transition:transform .62s cubic-bezier(.2,.8,.18,1),filter .55s,opacity .45s;
  transform:scale(.72);opacity:0;pointer-events:none
 }
-.deck .cards .screen[data-offset="0"]{transform:translateX(var(--drag,0px));opacity:1;pointer-events:auto;z-index:3}
+.deck .cards .screen[data-offset="0"]{transform:translateX(var(--drag,0px)) scale(var(--lift,1));opacity:1;pointer-events:auto;z-index:3}
 .deck .cards .screen:is([data-offset="-1"],[data-offset="1"]){
- opacity:1;z-index:2;pointer-events:auto;filter:brightness(.62);
- transform:translateX(calc(var(--side)*12%)) scale(.89) rotateY(calc(var(--side)*-18deg))
+ opacity:1;z-index:2;pointer-events:auto;filter:brightness(.68) saturate(.8);
+ transform:translateX(calc(var(--side)*13% + var(--trail,0px))) scale(.85) rotateY(calc(var(--side)*-24deg)) rotateZ(calc(var(--side)*3deg))
 }
 .deck [data-offset="-1"]{--side:-1}
 .deck [data-offset="1"]{--side:1}
@@ -30,8 +30,8 @@
 .deck .transport span{font:14px D;font-variant-numeric:tabular-nums;white-space:nowrap}
 .deck .track{flex:1;gap:0}
 .deck .track button{flex:1;position:relative;transition:flex .45s}
-.deck .track button[aria-current=true]{flex:2.2}
-.deck .track button:before,.deck .track button:after{content:"";position:absolute;inset:20px 2px;background:currentColor;border-radius:4px;opacity:.26}
+.deck .track button[aria-current=true]{flex:2.6}
+.deck .track button:before,.deck .track button:after{content:"";position:absolute;inset:21px 3px;background:currentColor;border-radius:4px;opacity:.26}
 .deck .track button:after{transform:scaleX(0);transform-origin:left;opacity:1}
 .deck .track button[aria-current=true]:after{animation:deckFill 8s linear both;animation-play-state:paused}
 .deck.cycling .track button[aria-current=true]:after{animation-play-state:running}
@@ -47,9 +47,41 @@
 }
 @media(max-width:780px){.chapter .deck{margin-top:24px}}
 @media(prefers-reduced-motion:reduce){.deck *{transition:none!important}}
+.chapter .cards .deck-glow{position:absolute;inset:0;width:100%;height:100%;filter:blur(34px) saturate(1.7);opacity:.48;z-index:-1;pointer-events:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .chapter .cards .screen[data-offset="0"]:hover{--lift:1.035}
+ .chapter .cards .screen:not([data-offset="0"]):hover{filter:brightness(1)}
+}
+body:has(#deck-cinema[open]){overflow:hidden}
+#deck-cinema{color:white;background:transparent;width:min(94vw,150vh,1340px);max-width:none;padding:0;overflow:visible}
+#deck-cinema::backdrop{background:#030d1bf2;backdrop-filter:blur(14px)}
+#deck-cinema iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#071320}
+#deck-cinema header{padding:0 0 16px;display:flex;gap:16px;border:0}
+#deck-cinema strong{font:clamp(20px,3vw,36px)/1.08 B}
+#deck-cinema button{white-space:nowrap;min-height:44px}
+#deck-cinema a{display:inline-block;color:#efca91;margin-top:15px}
+@media(prefers-reduced-motion:reduce){.deck-glow{display:none}}
 </style>
+<dialog id="deck-cinema" aria-label="Video player">
+ <header><strong></strong><button type="button" autofocus>Close ×</button></header>
+ <iframe title="Video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+ <a target="_blank" rel="noopener">Watch on YouTube ↗</a>
+</dialog>
 <script>
 (()=>{
+ const cinema=document.querySelector('#deck-cinema')
+ const player=cinema.querySelector('iframe')
+ function play(slide){
+  const id=new URL(slide.href).pathname.slice(1)
+  player.title=slide.querySelector('em').textContent
+  cinema.querySelector('strong').textContent=player.title
+  cinema.querySelector('a').href=slide.href
+  player.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0'
+  cinema.showModal()
+ }
+ cinema.querySelector('button').onclick=()=>cinema.close()
+ cinema.onclick=e=>{if(e.target===cinema)cinema.close()}
+ cinema.onclose=()=>player.removeAttribute('src')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  document.querySelectorAll('.deck').forEach(deck=>{
   const cards=deck.querySelector('.cards'), slides=[...cards.children], count=slides.length
@@ -57,7 +89,22 @@
   const pause=deck.querySelector('.pause')
   const chapter=deck.closest('.chapter')
   const caption=deck.querySelector('figcaption')
-  let index=0, visible=false, stopped=reduced.matches, start=null, dragged=false
+  const glow=document.createElement('canvas')
+  glow.width=12
+  glow.height=7
+  glow.className='deck-glow'
+  glow.setAttribute('aria-hidden','true')
+  cards.append(glow)
+  const ctx=glow.getContext('2d')
+  for(const slide of slides){
+   const video=slide.querySelector('video')
+   const paint=()=>{
+    if(slide.dataset.offset==='0'&&video.readyState>=2&&!reduced.matches)ctx.drawImage(video,0,0,12,7)
+   }
+   video.addEventListener('timeupdate',paint)
+   video.addEventListener('playing',paint)
+  }
+  let index=0, visible=false, stopped=reduced.matches, start=null, dragged=false, startTime=0
   function sync(){
    const run=visible&&!stopped&&!start&&!document.hidden&&!document.body.classList.contains('motionPaused')&&!document.querySelector('dialog[open]')&&!cards.matches(':focus-within')&&!(matchMedia('(hover:hover)').matches&&chapter.matches(':hover'))
    deck.classList.toggle('cycling',run)
@@ -112,13 +159,16 @@
   }
   cards.onclick=e=>{
    const slide=e.target.closest('.screen')
-   if((dragged&&e.detail)||slide!==slides[index])e.preventDefault()
+   if(!slide||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+   e.preventDefault()
+   if((!dragged||!e.detail)&&slide===slides[index])play(slide)
    if(!dragged&&slide&&slide!==slides[index])show(slides.indexOf(slide))
    dragged=false
   }
   cards.onpointerdown=e=>{
    if(!e.isPrimary||e.button!==0)return
    dragged=false
+   startTime=e.timeStamp
    start=e.clientX
    e.target.setPointerCapture(e.pointerId)
    sync()
@@ -129,6 +179,7 @@
    if(Math.abs(dx)>7)dragged=true
    if(!dragged)return
    deck.classList.add('dragging')
+   cards.style.setProperty('--trail',Math.max(-24,Math.min(24,dx*.16))+'px')
    cards.style.setProperty('--drag',Math.max(-65,Math.min(65,dx*.42))+'px')
   }
   cards.onpointerup=cards.onpointercancel=e=>{
@@ -137,7 +188,9 @@
    start=null
    deck.classList.remove('dragging')
    cards.style.removeProperty('--drag')
-   if(e.type==='pointerup'&&Math.abs(dx)>36)show(index-Math.sign(dx))
+   cards.style.removeProperty('--trail')
+   const speed=Math.abs(dx)/Math.max(1,e.timeStamp-startTime)
+   if(e.type==='pointerup'&&(Math.abs(dx)>36||Math.abs(dx)>15&&speed>.5))show(index-Math.sign(dx))
    else sync()
   }
   for(const event of ['mouseenter','mouseleave','focusin','focusout'])chapter.addEventListener(event,()=>requestAnimationFrame(sync))

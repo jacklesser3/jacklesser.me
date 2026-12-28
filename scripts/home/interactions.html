@@ -154,7 +154,7 @@ for(const control of document.querySelectorAll('.reel-toggle,#practice-toggle,#c
 const header=$('main header'), links=header.querySelector('nav')
 const slot=document.createElement('div')
 slot.setAttribute('aria-hidden','true')
-const destinations=Array.from(links.querySelectorAll('a'),link=>[link,$(link.hash)])
+const destinations=Array.from(links.querySelectorAll('a[href^="#"]'),link=>[link,$(link.hash)])
 function syncMenu(){
  const fixed=header.id==='page-top'
  if(scrollY>0&&!fixed){
@@ -181,7 +181,7 @@ function syncMenu(){
 }
 links.onclick=e=>{
  const link=e.target.closest('a')
- if(!link)return
+ if(!link?.hash)return
  const section=$(link.hash)
  section.tabIndex=-1
  section.focus({preventScroll:true})

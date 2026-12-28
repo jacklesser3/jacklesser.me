@@ -154,3 +154,18 @@ const architecture = read(__dirname+'/architecture.html')
   .replace('STACK_DIAGRAMS',read(__dirname+'/stack-diagrams.html'))
 fs.mkdirSync('out/architecture',{recursive:true})
 fs.writeFileSync('out/architecture/index.html',architecture)
+
+// Reuse the home navigation. The shared theme script supplies the switch on secondary pages.
+const hireHeader = hero.match(/<header>[\s\S]*?<\/header>/)[0]
+  .replace(/<button id="season".*?<\/button>/, '')
+  .replaceAll('href="#','href="/#')
+  .replace('href="/work-with-me/"','href="/work-with-me/" aria-current="page"')
+const hire = read(__dirname+'/hire.html')
+  .replace('HIRE_HEADER',hireHeader)
+  .replace('HIRE_HEAD',siteHead)
+  .replace('BARLOW_FONT',asset('src/app/fonts/barlow-condensed-500.woff2'))
+  .replace('DM_FONT',asset('src/app/fonts/dm-sans.woff2'))
+  .replace('SOCIAL_ICONS',socialRow[1])
+  .replace('SIGNATURE',read(__dirname+'/closing.html').match(/<svg viewBox="0 0 270 94"[\s\S]*?<\/svg>/)[0])
+fs.mkdirSync('out/work-with-me',{recursive:true})
+fs.writeFileSync('out/work-with-me/index.html',hire)

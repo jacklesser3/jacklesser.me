@@ -4,6 +4,7 @@ const socialRow = read('out/connect/index.html').match(/<nav[^>]*data-social-row
 if (!socialRow) throw new Error("Missing contact page social links")
 const workOrder=[0,2,1], workNames=['Imagine IF','Bitcoin Park','Tangents']
 const chapters=require('./chapters.json')
+const workImages=['/portfolio/photos/if26-hash-hashemian.webp',chapters[1].poster,chapters[2].poster]
 const asset=f=>'data:'+({woff2:'font/woff2',jpg:'image/jpeg',webp:'image/webp'}[f.split('.').pop()])+';base64,'+fs.readFileSync(f).toString('base64')
 vid.Tangents.sort((a,b)=>Number(b.id==='Ev57R9u_tps')-Number(a.id==='Ev57R9u_tps'))
 const hero=old.replace('SKILLS_OVERVIEW',read(__dirname+'/skills.html')).replace('BARLOW_FONT',asset('src/app/fonts/barlow-condensed-500.woff2'))
@@ -32,7 +33,7 @@ dialog{background:#10243b;color:white;border:0;padding:20px;margin:auto;width:mi
 <div class="work-scroll"><div class="work-pin">
 <section class="line" id="projects"><h2>Selected work<i>.</i></h2><p>I produce live events and create campaign assets before, during, and after each one, from launch copy and newsletters to live coverage and recap videos.</p></section>
 <div class="work-strip" role="group" aria-label="Jump to a project">
- ${workOrder.map((i,j)=>`<a href="#chapter-${i+1}" style="--slot:${j}"><img src="${chapters[i].poster}" loading="lazy" alt=""><span><small>0${j+1}</small> ${workNames[i]} ↘</span></a>`).join('')}
+ ${workOrder.map((i,j)=>`<a href="#chapter-${i+1}" ><img src="${workImages[i]}" loading="lazy" alt=""><span><small>0${j+1}</small> ${workNames[i]} ↘</span></a>`).join('')}
 </div>
 </div></div>
 ${read(__dirname+'/work-strip.html')}

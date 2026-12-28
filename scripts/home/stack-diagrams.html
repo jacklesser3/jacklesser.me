@@ -4,8 +4,12 @@
   const links = document.querySelectorAll('#ai nav a')
   function selectProject() {
     const hash = location.hash
-    const selected = [...links].find(link => link.hash === hash) ||
-      (['#media-engine','#bookshelf'].includes(hash) ? links[2] : links[0])
+    if (hash === '#camp-stack') {
+      location.replace('/#agent-camp')
+      return
+    }
+    const target = ['#media-engine','#bookshelf'].includes(hash) ? '#media-stack' : hash
+    const selected = [...links].find(link => link.hash === target) || links[0]
     for (const link of links) {
       if (selected === link) link.setAttribute('aria-current','page')
       else link.removeAttribute('aria-current')

@@ -10,7 +10,7 @@ ARCHITECTURE_HEAD
   <h1>AI project architecture<span>.</span></h1>
   <nav aria-label="Case studies">
     <a href="#park-stack">Park Reservations</a>
-    <a href="#camp-stack">Agent Camp</a>
+    <a href="#content-stack">Content Production</a>
     <a href="#media-stack">Media Engine</a>
     <a href="#wb-stack">Writer’s Block</a>
   </nav>
@@ -25,49 +25,12 @@ ARCHITECTURE_HEAD
         <p id="park-caption">This silent demo follows a sample booking for four people.</p>
       </details>
   </article>
-  <article data-project="camp-stack">
-    <h2>Agent Camp</h2>
-    <p class="impact">15 managers and full-time employees trained</p>
-    <p>With Finite Computer, I run two-day workshops for nonprofits like Atlas Network. Each leader brings one recurring task and learns how to turn it into a reusable Hermes skill.</p>
-    AGENT_CAMP_DIAGRAM
-    <details>
-        <summary>How I coached team leaders</summary>
-        <p>Each leader chose a task from their own week and stayed at the keyboard while I coached them through it. I wanted them to know how to fix a bad result on their own the following Monday.</p>
-        <p>We used Hermes, an AI agent hosted by Finite Computer. I showed leaders how to give it a sample of good work, review its first draft and refine the instructions. Once the process worked, they could save it as a reusable skill.</p>
-      </details>
-  </article>
-  <article data-project="media-stack">
-    <h2>Media Engine</h2>
-    <p class="impact">34K+ YouTube views from 3 months of uploads</p>
-    <p>I published videos and Shorts on <a href="https://www.youtube.com/@timeless.practice">Timeless</a> from April 18 to July 26, 2026. By December 27, the channel had 34,747 lifetime views.</p>
-    <p>I turned my Substack archive into an interactive bookshelf with reflections on seven podcast episodes and two speeches, plus ten standalone essays. Readers can open any piece directly from its spine.</p>
-    MEDIA_ENGINE_DIAGRAM
-    <a class="studio-link" href="/timeless/">Explore Timeless ↗</a>
-        <details id="bookshelf">
-          <summary>Case study · The Bookshelf</summary>
-          <video controls playsinline preload="none" poster="/portfolio/bookshelf.jpg" aria-label="The Bookshelf — 35-second tour of three Timeless books and their highlighted passages" width="1080" height="1080" style="display:block;width:100%;height:auto;aspect-ratio:1;margin:16px 0" src="/portfolio/videos/bookshelf.mp4"></video>
-          <script>
-            document.getElementById('bookshelf').addEventListener('toggle', function () {
-              if (!this.open) this.querySelector('video').pause()
-            })
-          </script>
-          <p>Once an essay slips down the newsletter feed, how does anyone find it again? I turned 19 pieces into books you can browse by their spines, pull off the shelf and read.</p>
-          <p>I wrote a Python script to keep the headings and paragraphs from my Substack posts and strip out signup prompts. Each book has an ID that connects its 3D model on the shelf to the text you read inside.</p>
-          <a href="/shelf/">Open The Bookshelf ↗</a>
-        </details>
-  </article>
-  <article data-project="wb-stack">
-    <h2>Writer’s Block</h2>
-    <p class="impact">“Keep writing” ranked among the top 4 strategies</p>
-    <p>In a <a href="https://digitalcommons.unf.edu/unf_faculty_publications/1069/">survey of 146 writers</a>, pushing through the block by continuing to write ranked among the four most useful strategies. That’s the idea behind the red ribbon. When I try to delete a word, it turns red so I can keep writing and revisit it in my second draft.</p>
-    <p>I built a typewriter that keeps voice recordings on the writer’s device. Vosk shows words as you speak and Whisper refines the transcript. Drafts stay in the browser, so you can revisit edits without creating an account.</p>
-    WRITERS_BLOCK_DIAGRAM
-    <a class="studio-link" href="/writersblock/">Try Writer’s Block ↗</a>
-  </article>
-  <h3 class="ai-heading">AI-assisted content production<i>.</i></h3>
+  <article data-project="content-stack">
+  <h2>AI-assisted content production</h2>
+  <p>For Tangents, I use AI to sort through news and find moments worth sharing from interviews. I check the sources, choose the clips and design the thumbnails.</p>
   <div class="ai-uses">
     <article>
-      <h4>Editorial research &amp; automation</h4>
+      <h3>Editorial research &amp; automation</h3>
       <p>I schedule AI agents to monitor news feeds and flag duplicate stories. Editors start each morning with a shortlist of stories and links to the original sources.</p>
       <details>
         <summary>See the news scanner’s results</summary>
@@ -75,7 +38,7 @@ ARCHITECTURE_HEAD
       </details>
     </article>
     <article>
-      <h4>Photography &amp; thumbnail design</h4>
+      <h3>Photography &amp; thumbnail design</h3>
       <p>I shoot original photos and use generative AI to design YouTube thumbnails. Producers can quickly compare layouts and choose how to feature each guest.</p>
       <details>
         <summary>View three thumbnail examples</summary>
@@ -117,12 +80,41 @@ ARCHITECTURE_HEAD
       </details>
     </article>
     <article>
-      <h4>Short-form video production</h4>
+      <h3>Short-form video production</h3>
       <p>I use AI to find highlights in long-form interviews, then check the transcript against the recording. I keep the surrounding context with each clip so editors can check the quote.</p>
       <p>In the three months leading up to Imagine IF 2026, the full media portfolio, including Tangents, recorded 193.7K combined social impressions and podcast downloads.</p>
       <a href="/#chapter-3">Watch a Tangents segment ↗</a>
     </article>
   </div>
+  </article>
+  <article data-project="media-stack">
+    <h2>Media Engine</h2>
+    <p class="impact">34K+ YouTube views from 3 months of uploads</p>
+    <p>I published videos and Shorts on <a href="https://www.youtube.com/@timeless.practice">Timeless</a> from April 18 to July 26, 2026. By December 27, the channel had 34,747 lifetime views.</p>
+    <p>I turned my Substack archive into an interactive bookshelf with reflections on seven podcast episodes and two speeches, plus ten standalone essays. Readers can open any piece directly from its spine.</p>
+    MEDIA_ENGINE_DIAGRAM
+    <a class="studio-link" href="/timeless/">Explore Timeless ↗</a>
+        <details id="bookshelf">
+          <summary>Case study · The Bookshelf</summary>
+          <video controls playsinline preload="none" poster="/portfolio/bookshelf.jpg" aria-label="The Bookshelf — 35-second tour of three Timeless books and their highlighted passages" width="1080" height="1080" style="display:block;width:100%;height:auto;aspect-ratio:1;margin:16px 0" src="/portfolio/videos/bookshelf.mp4"></video>
+          <script>
+            document.getElementById('bookshelf').addEventListener('toggle', function () {
+              if (!this.open) this.querySelector('video').pause()
+            })
+          </script>
+          <p>Once an essay slips down the newsletter feed, how does anyone find it again? I turned 19 pieces into books you can browse by their spines, pull off the shelf and read.</p>
+          <p>I wrote a Python script to keep the headings and paragraphs from my Substack posts and strip out signup prompts. Each book has an ID that connects its 3D model on the shelf to the text you read inside.</p>
+          <a href="/shelf/">Open The Bookshelf ↗</a>
+        </details>
+  </article>
+  <article data-project="wb-stack">
+    <h2>Writer’s Block</h2>
+    <p class="impact">“Keep writing” ranked among the top 4 strategies</p>
+    <p>In a <a href="https://digitalcommons.unf.edu/unf_faculty_publications/1069/">survey of 146 writers</a>, pushing through the block by continuing to write ranked among the four most useful strategies. That’s the idea behind the red ribbon. When I try to delete a word, it turns red so I can keep writing and revisit it in my second draft.</p>
+    <p>I built a typewriter that keeps voice recordings on the writer’s device. Vosk shows words as you speak and Whisper refines the transcript. Drafts stay in the browser, so you can revisit edits without creating an account.</p>
+    WRITERS_BLOCK_DIAGRAM
+    <a class="studio-link" href="/writersblock/">Try Writer’s Block ↗</a>
+  </article>
 </main>
 STACK_DIAGRAMS
 </body></html>

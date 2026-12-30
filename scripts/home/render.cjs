@@ -113,8 +113,8 @@ large.ontouchend=e=>{
  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(end.clientY-swipe.clientY))showPhoto(idx+(dx<0?1:-1),collection)
  swipe=null
 }</script>`
-s=s.replace('REEL_DATA','/reel/jack-lesser-2026.mp4?v=valley')
-s=s.replace('SUBTITLE_DATA','/reel/captions.vtt?v=panel26')
+const reelPlayer = '<iframe title="Jack Lesser | 2026 Reel" data-src="https://www.youtube-nocookie.com/embed/P1GTG0VrSxI?autoplay=1&amp;playsinline=1&amp;rel=0" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+s=s.replace('REEL_PLAYER',reelPlayer)
 s+=read(__dirname+'/spotlight.html')+read(__dirname+'/morph.html')+read(__dirname+'/shapes.html')+read(__dirname+'/approach.html')+read(__dirname+'/interactions.html')
 s=s.replaceAll('Bitcoin Takeover','Takeover')
 // Keep the portfolio metadata and icons from Next's static export.
@@ -168,6 +168,7 @@ const hireHeader = hero.match(/<header>[\s\S]*?<\/header>/)[0]
   .replaceAll('href="#','href="/#')
   .replace('href="/work-with-me/"','href="/work-with-me/" aria-current="page"')
 const hire = read(__dirname+'/hire.html')
+  .replace('REEL_PLAYER',reelPlayer)
   .replace('HIRE_HEADER',hireHeader)
   .replace('HIRE_HEAD',siteHead)
   .replace('BARLOW_FONT',asset('src/app/fonts/barlow-condensed-500.woff2'))

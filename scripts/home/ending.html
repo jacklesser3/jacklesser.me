@@ -4,17 +4,16 @@
 {
  const reel = document.querySelector('#reel-player')
  const trigger = document.querySelector('.reel-toggle')
- const video = reel.querySelector('video')
+ const player = reel.querySelector('iframe')
  trigger.addEventListener('click', () => {
   reel.showModal()
-  if (!video.src) video.src = 'REEL_DATA'
-  video.play().catch(() => video.focus())
+  player.src = player.dataset.src
  })
  reel.addEventListener('click', event => {
   if (event.target === reel) reel.close()
  })
  reel.addEventListener('close', () => {
-  video.pause()
+  player.removeAttribute('src')
   reel.querySelector('details').open = false
   trigger.focus({preventScroll:true})
  })

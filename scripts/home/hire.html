@@ -110,7 +110,7 @@ body:has(dialog[open]){overflow:hidden}
 dialog{max-width:95vw;margin:auto;width:min(94vw,140vh);background:#081c31;border:0;color:white;border-radius:16px;padding:0}
 dialog::backdrop{background:#041222df;backdrop-filter:blur(16px)}
 dialog button{float:right;padding:12px 18px}
-dialog video{width:100%;max-height:80vh;display:block}
+dialog iframe{border:0;aspect-ratio:16/9;width:100%;max-height:80vh;display:block}
 @media(min-width:1700px){.hero{min-height:700px}}
 @media(max-width:1050px){
  .hero{min-height:480px}
@@ -204,7 +204,7 @@ HIRE_HEADER
  </section>
 </main>
 <footer>SIGNATURE <a href="mailto:jacklesser44@gmail.com">jacklesser44@gmail.com</a><nav aria-label="Email and social profiles">SOCIAL_ICONS</nav><a href="/#experience">Experience ↗</a></footer>
-<dialog aria-label="Jack Lesser’s reel"><button>Close ×</button><video controls playsinline preload="none" src="/reel/jack-lesser-2026.mp4"><track default kind="captions" srclang="en" label="English" src="/reel/captions.vtt"></video></dialog>
+<dialog aria-label="Jack Lesser’s reel"><button>Close ×</button>REEL_PLAYER</dialog>
 <script>
 addEventListener('DOMContentLoaded',()=>{
  const toggle=document.querySelector('#season')
@@ -235,7 +235,7 @@ for(const tab of tabs)tab.onclick=()=>{
   document.getElementById(button.getAttribute('aria-controls')).hidden=!active
  }
 }
-const preview=document.querySelector('.watch video'),modal=document.querySelector('dialog'),movie=modal.querySelector('video')
+const preview=document.querySelector('.watch video'),modal=document.querySelector('dialog'),movie=modal.querySelector('iframe')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let visible=false
 function sync(){
@@ -245,8 +245,8 @@ function sync(){
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(preview)
 document.addEventListener('visibilitychange',sync)
 reduced.onchange=sync
-document.querySelector('.watch').onclick=()=>{modal.showModal();sync();movie.play().catch(()=>{})}
+document.querySelector('.watch').onclick=()=>{modal.showModal();sync();movie.src=movie.dataset.src}
 modal.querySelector('button').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
-modal.onclose=()=>{movie.pause();sync()}
+modal.onclose=()=>{movie.removeAttribute('src');sync()}
 </script></body></html>

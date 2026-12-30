@@ -93,7 +93,7 @@ body:has(#reel-player[open]){overflow:hidden}
 #reel-player::backdrop{background:#030e1acc;backdrop-filter:blur(6px)}
 #reel-player form{text-align:right;padding:0 16px}
 #reel-player button,#reel-player summary{color:#efc583;font:15px D;cursor:pointer;padding:12px 4px}
-#reel-player video{display:block;width:100%;aspect-ratio:16/9;background:#071426}
+#reel-player iframe{display:block;border:0;width:100%;aspect-ratio:16/9;background:#071426}
 #reel-player details{padding:0 16px}
 #reel-player p{font:14px/1.45 D;max-width:68ch;margin:0 0 16px}
 @media(prefers-reduced-motion:no-preference){
@@ -126,7 +126,7 @@ body:has(#reel-player[open]){overflow:hidden}
  #reel-player button,#reel-player summary,#viewer button,#ai summary,.chapter summary{min-height:44px}
  #reel-player button{padding-inline:12px}
  #reel-player{max-height:95svh;overflow:auto}
- #reel-player video{max-height:calc(95svh - 104px)}
+ #reel-player iframe{max-height:calc(95svh - 104px)}
 }
 @media(max-width:600px){
  main .personal-reel{width:min(100%,max(245px,36svh))}

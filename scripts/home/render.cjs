@@ -69,7 +69,7 @@ ${workOrder.map((i,position)=>{
  const responsive=feature?' srcset="/portfolio/photos/if26-stage-feature-1200.webp 1200w, /portfolio/photos/if26-stage-feature.webp 2400w" sizes="(max-width:700px) 90vw, 60vw"':''
  return '<button onclick="showPhoto('+photos.indexOf(x)+')"><img loading="lazy" decoding="async" alt="'+x.alt+'" src="'+x.src+'"'+responsive+'></button>'
 }).join('')}</div>
-<section class="caption">Live experiences and moments I’ve captured.<button onclick="openArchive()">Browse all ${photos.length} photographs　→</button></section>
+<section class="caption">Live experiences and moments I’ve captured.<button onclick="openArchive()">See more　→</button></section>
 ${read(__dirname+'/places.html')}
 ${read(__dirname+'/ai.html')}
 ${read(__dirname+'/experience.html')}
